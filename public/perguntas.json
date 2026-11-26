@@ -1,0 +1,790 @@
+{
+  "temas": {
+    "1": "Futebol Nacional",
+    "2": "Futebol Internacional",
+    "3": "Futebol de Seleções",
+    "4": "Pontos Corridos"
+  },
+  "perguntas": [
+    {
+      "id": 61,
+      "tema": 1,
+      "pergunta": "Qual time venceu o Brasileirão de 2021?",
+      "opcoes": {
+        "A": "Flamengo",
+        "B": "Palmeiras",
+        "C": "Atlético-MG",
+        "D": "São Paulo"
+      },
+      "correta": "C",
+      "audio": "/audios/pergunta_061.mp3"
+    },
+    {
+      "id": 58,
+      "tema": 1,
+      "pergunta": "Qual clube paulista foi campeão brasileiro pela primeira vez em 1990?",
+      "opcoes": {
+        "A": "Palmeiras",
+        "B": "Santos",
+        "C": "Corinthians",
+        "D": "São Paulo"
+      },
+      "correta": "C",
+      "audio": "/audios/pergunta_058.mp3"
+    },
+    {
+      "id": 101,
+      "tema": 1,
+      "pergunta": "Qual clube brasileiro conquistou o tricampeonato consecutivo do Brasileirão entre 2006 e 2008?",
+      "opcoes": {
+        "A": "Flamengo",
+        "B": "São Paulo",
+        "C": "Cruzeiro",
+        "D": "Internacional"
+      },
+      "correta": "B",
+      "audio": "/audios/pergunta_101.mp3"
+    },
+    {
+      "id": 102,
+      "tema": 1,
+      "pergunta": "Qual time venceu o Campeonato Brasileiro de 2024?",
+      "opcoes": {
+        "A": "Botafogo",
+        "B": "Palmeiras",
+        "C": "Flamengo",
+        "D": "Fortaleza"
+      },
+      "correta": "A",
+      "audio": "/audios/pergunta_102.mp3"
+    },
+    {
+      "id": 104,
+      "tema": 1,
+      "pergunta": "Em qual estádio ocorreu o famoso gol de placa de Pelé contra o Fluminense em 1961?",
+      "opcoes": {
+        "A": "Vila Belmiro",
+        "B": "Pacaembu",
+        "C": "Maracanã",
+        "D": "Morumbi"
+      },
+      "correta": "C",
+      "audio": "/audios/pergunta_104.mp3"
+    },
+    {
+      "id": 105,
+      "tema": 1,
+      "pergunta": "Qual clube brasileiro é conhecido pelo apelido de Imortal Tricolor?",
+      "opcoes": {
+        "A": "Bahia",
+        "B": "São Paulo",
+        "C": "Fluminense",
+        "D": "Grêmio"
+      },
+      "correta": "D",
+      "audio": "/audios/pergunta_105.mp3"
+    },
+    {
+      "id": 106,
+      "tema": 1,
+      "pergunta": "Qual jogador é o maior artilheiro da história do Campeonato Brasileiro?",
+      "opcoes": {
+        "A": "Romário",
+        "B": "Roberto Dinamite",
+        "C": "Fred",
+        "D": "Edmundo"
+      },
+      "correta": "B",
+      "audio": "/audios/pergunta_106.mp3"
+    },
+    {
+      "id": 107,
+      "tema": 1,
+      "pergunta": "Qual time conquistou a Copa do Brasil de 2023 de forma inédita?",
+      "opcoes": {
+        "A": "São Paulo",
+        "B": "Flamengo",
+        "C": "Corinthians",
+        "D": "Botafogo"
+      },
+      "correta": "A",
+      "audio": "/audios/pergunta_107.mp3"
+    },
+    {
+      "id": 108,
+      "tema": 1,
+      "pergunta": "Qual clube detém o recorde de títulos do Campeonato Brasileiro unificado pela CBF?",
+      "opcoes": {
+        "A": "Flamengo",
+        "B": "Santos",
+        "C": "Palmeiras",
+        "D": "Corinthians"
+      },
+      "correta": "C",
+      "audio": "/audios/pergunta_108.mp3"
+    },
+    {
+      "id": 109,
+      "tema": 1,
+      "pergunta": "Qual clube brasileiro venceu a Copa Libertadores de 2023 no Maracanã?",
+      "opcoes": {
+        "A": "Flamengo",
+        "B": "Fluminense",
+        "C": "Palmeiras",
+        "D": "Internacional"
+      },
+      "correta": "B",
+      "audio": "/audios/pergunta_109.mp3"
+    },
+    {
+      "id": 110,
+      "tema": 1,
+      "pergunta": "Qual apelido é tradicionalmente dado ao estádio da Vila Belmiro?",
+      "opcoes": {
+        "A": "Caldeirão do Diabo",
+        "B": "Alçapão da Vila",
+        "C": "Arena da Baixada",
+        "D": "Gigante da Pampulha"
+      },
+      "correta": "B",
+      "audio": "/audios/pergunta_110.mp3"
+    },
+    {
+      "id": 111,
+      "tema": 1,
+      "pergunta": "Qual clube mineiro é o maior vencedor da história da Copa do Brasil?",
+      "opcoes": {
+        "A": "Atlético-MG",
+        "B": "América-MG",
+        "C": "Cruzeiro",
+        "D": "Tombense"
+      },
+      "correta": "C",
+      "audio": "/audios/pergunta_111.mp3"
+    },
+    {
+      "id": 112,
+      "tema": 1,
+      "pergunta": "Qual jogador marcou os dois gols do Flamengo na virada da final da Libertadores de 2019?",
+      "opcoes": {
+        "A": "Bruno Henrique",
+        "B": "Arrascaeta",
+        "C": "Everton Ribeiro",
+        "D": "Gabigol"
+      },
+      "correta": "D",
+      "audio": "/audios/pergunta_112.mp3"
+    },
+    {
+      "id": 113,
+      "tema": 1,
+      "pergunta": "Qual time brasileiro conquistou a Copa Libertadores de 2024 em Buenos Aires?",
+      "opcoes": {
+        "A": "Atlético-MG",
+        "B": "Botafogo",
+        "C": "Palmeiras",
+        "D": "Flamengo"
+      },
+      "correta": "B",
+      "audio": "/audios/pergunta_113.mp3"
+    },
+    {
+      "id": 114,
+      "tema": 1,
+      "pergunta": "Qual técnico português comandou o Palmeiras nas conquistas da Libertadores de 2020 e 2021?",
+      "opcoes": {
+        "A": "Jorge Jesus",
+        "B": "Artur Jorge",
+        "C": "Abel Ferreira",
+        "D": "Luís Castro"
+      },
+      "correta": "C",
+      "audio": "/audios/pergunta_114.mp3"
+    },
+    {
+      "id": 35,
+      "tema": 2,
+      "pergunta": "Qual time inglês tem como símbolo um galo?",
+      "opcoes": {
+        "A": "Aston Villa",
+        "B": "Chelsea",
+        "C": "Tottenham",
+        "D": "Crystal Palace"
+      },
+      "correta": "C",
+      "audio": "/audios/pergunta_035.mp3"
+    },
+    {
+      "id": 33,
+      "tema": 2,
+      "pergunta": "Qual clube é o único na história a vencer a Liga dos Campeões da UEFA três vezes consecutivas na era moderna (pós-1992)?",
+      "opcoes": {
+        "A": "Ajax",
+        "B": "Bayern de Munique",
+        "C": "Milan",
+        "D": "Real Madrid"
+      },
+      "correta": "D",
+      "audio": "/audios/pergunta_033.mp3"
+    },
+    {
+      "id": 201,
+      "tema": 2,
+      "pergunta": "Qual jogador é o maior artilheiro da história da UEFA Champions League?",
+      "opcoes": {
+        "A": "Lionel Messi",
+        "B": "Cristiano Ronaldo",
+        "C": "Robert Lewandowski",
+        "D": "Karim Benzema"
+      },
+      "correta": "B",
+      "audio": "/audios/pergunta_201.mp3"
+    },
+    {
+      "id": 202,
+      "tema": 2,
+      "pergunta": "Em qual estádio manda seus jogos o Boca Juniors da Argentina?",
+      "opcoes": {
+        "A": "Monumental de Núñez",
+        "B": "La Bombonera",
+        "C": "El Cilindro",
+        "D": "Libertadores de América"
+      },
+      "correta": "B",
+      "audio": "/audios/pergunta_202.mp3"
+    },
+    {
+      "id": 203,
+      "tema": 2,
+      "pergunta": "Qual clube inglês conquistou a Premier League de 2015-16 em uma das maiores zebras da história?",
+      "opcoes": {
+        "A": "Leicester City",
+        "B": "West Ham",
+        "C": "Newcastle",
+        "D": "Everton"
+      },
+      "correta": "A",
+      "audio": "/audios/pergunta_203.mp3"
+    },
+    {
+      "id": 204,
+      "tema": 2,
+      "pergunta": "Qual clube italiano é conhecido pelo apelido de Velha Senhora?",
+      "opcoes": {
+        "A": "Milan",
+        "B": "Inter de Milão",
+        "C": "Roma",
+        "D": "Juventus"
+      },
+      "correta": "D",
+      "audio": "/audios/pergunta_204.mp3"
+    },
+    {
+      "id": 205,
+      "tema": 2,
+      "pergunta": "Qual clube espanhol manda seus jogos no estádio Camp Nou?",
+      "opcoes": {
+        "A": "Real Madrid",
+        "B": "Atlético de Madrid",
+        "C": "Barcelona",
+        "D": "Valencia"
+      },
+      "correta": "C",
+      "audio": "/audios/pergunta_205.mp3"
+    },
+    {
+      "id": 206,
+      "tema": 2,
+      "pergunta": "Qual clube alemão detém o maior número de títulos da Bundesliga?",
+      "opcoes": {
+        "A": "Borussia Dortmund",
+        "B": "Bayern de Munique",
+        "C": "Bayer Leverkusen",
+        "D": "Schalke 04"
+      },
+      "correta": "B",
+      "audio": "/audios/pergunta_206.mp3"
+    },
+    {
+      "id": 207,
+      "tema": 2,
+      "pergunta": "Qual clube inglês conquistou a Tríplice Coroa (Premier League, Copa da Inglaterra e Champions League) em 2022-23?",
+      "opcoes": {
+        "A": "Liverpool",
+        "B": "Arsenal",
+        "C": "Chelsea",
+        "D": "Manchester City"
+      },
+      "correta": "D",
+      "audio": "/audios/pergunta_207.mp3"
+    },
+    {
+      "id": 208,
+      "tema": 2,
+      "pergunta": "Qual jogador conquistou 8 vezes a Bola de Ouro?",
+      "opcoes": {
+        "A": "Cristiano Ronaldo",
+        "B": "Pelé",
+        "C": "Lionel Messi",
+        "D": "Johan Cruyff"
+      },
+      "correta": "C",
+      "audio": "/audios/pergunta_208.mp3"
+    },
+    {
+      "id": 209,
+      "tema": 2,
+      "pergunta": "Qual estádio histórico é a casa do Liverpool na Inglaterra?",
+      "opcoes": {
+        "A": "Old Trafford",
+        "B": "Stamford Bridge",
+        "C": "Anfield",
+        "D": "Emirates Stadium"
+      },
+      "correta": "C",
+      "audio": "/audios/pergunta_209.mp3"
+    },
+    {
+      "id": 210,
+      "tema": 2,
+      "pergunta": "Qual clube português venceu a Champions League de 2003-04 comandado por José Mourinho?",
+      "opcoes": {
+        "A": "Benfica",
+        "B": "Porto",
+        "C": "Sporting",
+        "D": "Braga"
+      },
+      "correta": "B",
+      "audio": "/audios/pergunta_210.mp3"
+    },
+    {
+      "id": 211,
+      "tema": 2,
+      "pergunta": "Qual atacante brasileiro conquistou o prêmio FIFA The Best de 2024 atuando pelo Real Madrid?",
+      "opcoes": {
+        "A": "Rodrygo",
+        "B": "Neymar",
+        "C": "Vinícius Júnior",
+        "D": "Raphinha"
+      },
+      "correta": "C",
+      "audio": "/audios/pergunta_211.mp3"
+    },
+    {
+      "id": 212,
+      "tema": 2,
+      "pergunta": "Qual clube francês manda seus jogos no estádio Parc des Princes?",
+      "opcoes": {
+        "A": "Olympique de Marselha",
+        "B": "Lyon",
+        "C": "Monaco",
+        "D": "Paris Saint-Germain"
+      },
+      "correta": "D",
+      "audio": "/audios/pergunta_212.mp3"
+    },
+    {
+      "id": 213,
+      "tema": 2,
+      "pergunta": "Qual time venceu a final da Liga dos Campeões da UEFA de 2023-24 em Wembley?",
+      "opcoes": {
+        "A": "Borussia Dortmund",
+        "B": "Real Madrid",
+        "C": "Bayern de Munique",
+        "D": "Manchester City"
+      },
+      "correta": "B",
+      "audio": "/audios/pergunta_213.mp3"
+    },
+    {
+      "id": 178,
+      "tema": 3,
+      "pergunta": "Qual dessas seleções nunca ganhou a Copa do Mundo?",
+      "opcoes": {
+        "A": "Inglaterra",
+        "B": "Holanda",
+        "C": "Uruguai",
+        "D": "Espanha"
+      },
+      "correta": "B",
+      "audio": "/audios/pergunta_178.mp3"
+    },
+    {
+      "id": 151,
+      "tema": 3,
+      "pergunta": "Descubra o jogador: Instituto de Córdoba -> Palermo -> Juventus -> Roma",
+      "opcoes": {
+        "A": "Lautaro Martínez",
+        "B": "Ángel Di María",
+        "C": "Paulo Dybala",
+        "D": "Julián Álvarez"
+      },
+      "correta": "C",
+      "audio": "/audios/pergunta_151.mp3"
+    },
+    {
+      "id": 301,
+      "tema": 3,
+      "pergunta": "Qual seleção venceu a primeira Copa do Mundo da história, em 1930?",
+      "opcoes": {
+        "A": "Brasil",
+        "B": "Argentina",
+        "C": "Itália",
+        "D": "Uruguai"
+      },
+      "correta": "D",
+      "audio": "/audios/pergunta_301.mp3"
+    },
+    {
+      "id": 302,
+      "tema": 3,
+      "pergunta": "Em qual ano o Brasil conquistou o pentacampeonato mundial no Japão e na Coreia do Sul?",
+      "opcoes": {
+        "A": "1994",
+        "B": "1998",
+        "C": "2002",
+        "D": "2006"
+      },
+      "correta": "C",
+      "audio": "/audios/pergunta_302.mp3"
+    },
+    {
+      "id": 303,
+      "tema": 3,
+      "pergunta": "Qual jogador é o maior artilheiro da história das Copas do Mundo masculinas?",
+      "opcoes": {
+        "A": "Ronaldo Fenômeno",
+        "B": "Miroslav Klose",
+        "C": "Pelé",
+        "D": "Kylian Mbappé"
+      },
+      "correta": "B",
+      "audio": "/audios/pergunta_303.mp3"
+    },
+    {
+      "id": 304,
+      "tema": 3,
+      "pergunta": "Qual seleção venceu a Copa do Mundo de 2022 no Catar?",
+      "opcoes": {
+        "A": "França",
+        "B": "Brasil",
+        "C": "Croácia",
+        "D": "Argentina"
+      },
+      "correta": "D",
+      "audio": "/audios/pergunta_304.mp3"
+    },
+    {
+      "id": 305,
+      "tema": 3,
+      "pergunta": "Qual seleção europeia venceu a Eurocopa de 2024 na Alemanha?",
+      "opcoes": {
+        "A": "Inglaterra",
+        "B": "França",
+        "C": "Espanha",
+        "D": "Alemanha"
+      },
+      "correta": "C",
+      "audio": "/audios/pergunta_305.mp3"
+    },
+    {
+      "id": 306,
+      "tema": 3,
+      "pergunta": "Qual jogador marcou três gols na final da Copa do Mundo de 2022 pela França?",
+      "opcoes": {
+        "A": "Antoine Griezmann",
+        "B": "Olivier Giroud",
+        "C": "Kylian Mbappé",
+        "D": "Ousmane Dembélé"
+      },
+      "correta": "C",
+      "audio": "/audios/pergunta_306.mp3"
+    },
+    {
+      "id": 307,
+      "tema": 3,
+      "pergunta": "Quem é o único jogador da história a conquistar três Copas do Mundo?",
+      "opcoes": {
+        "A": "Diego Maradona",
+        "B": "Cafu",
+        "C": "Pelé",
+        "D": "Franz Beckenbauer"
+      },
+      "correta": "C",
+      "audio": "/audios/pergunta_307.mp3"
+    },
+    {
+      "id": 308,
+      "tema": 3,
+      "pergunta": "Qual país sediou a Copa do Mundo de 2010, marcada pelo som das vuvuzelas?",
+      "opcoes": {
+        "A": "Brasil",
+        "B": "Alemanha",
+        "C": "África do Sul",
+        "D": "Rússia"
+      },
+      "correta": "C",
+      "audio": "/audios/pergunta_308.mp3"
+    },
+    {
+      "id": 309,
+      "tema": 3,
+      "pergunta": "Qual seleção europeia é apelidada de La Roja?",
+      "opcoes": {
+        "A": "Portugal",
+        "B": "Espanha",
+        "C": "Bélgica",
+        "D": "Suíça"
+      },
+      "correta": "B",
+      "audio": "/audios/pergunta_309.mp3"
+    },
+    {
+      "id": 310,
+      "tema": 3,
+      "pergunta": "Quem marcou o gol do título da Espanha na final da Copa do Mundo de 2010?",
+      "opcoes": {
+        "A": "Xavi",
+        "B": "David Villa",
+        "C": "Fernando Torres",
+        "D": "Andrés Iniesta"
+      },
+      "correta": "D",
+      "audio": "/audios/pergunta_310.mp3"
+    },
+    {
+      "id": 311,
+      "tema": 3,
+      "pergunta": "Em qual ano a Seleção Brasileira conquistou sua primeira medalha de ouro olímpica no futebol masculino?",
+      "opcoes": {
+        "A": "2008",
+        "B": "2012",
+        "C": "2016",
+        "D": "2020"
+      },
+      "correta": "C",
+      "audio": "/audios/pergunta_311.mp3"
+    },
+    {
+      "id": 312,
+      "tema": 3,
+      "pergunta": "Qual seleção conquistou a Copa América de 2024 nos Estados Unidos?",
+      "opcoes": {
+        "A": "Colômbia",
+        "B": "Argentina",
+        "C": "Uruguai",
+        "D": "Brasil"
+      },
+      "correta": "B",
+      "audio": "/audios/pergunta_312.mp3"
+    },
+    {
+      "id": 313,
+      "tema": 3,
+      "pergunta": "Qual goleiro brilhou nas disputas de pênaltis pela Argentina na Copa do Mundo de 2022?",
+      "opcoes": {
+        "A": "Franco Armani",
+        "B": "Emiliano Martínez",
+        "C": "Sergio Romero",
+        "D": "Gerónimo Rulli"
+      },
+      "correta": "B",
+      "audio": "/audios/pergunta_313.mp3"
+    },
+    {
+      "id": 103,
+      "tema": 4,
+      "pergunta": "Descubra o jogador: Santos -> Real Madrid -> Manchester City -> Juventus -> Flamengo",
+      "opcoes": {
+        "A": "Robinho",
+        "B": "Danilo",
+        "C": "Rodrygo",
+        "D": "Éder Militão"
+      },
+      "correta": "B",
+      "audio": "/audios/pergunta_103.mp3"
+    },
+    {
+      "id": 127,
+      "tema": 4,
+      "pergunta": "Descubra o jogador: Fluminense -> Porto -> Barcelona -> Chelsea",
+      "opcoes": {
+        "A": "David Luiz",
+        "B": "Alex",
+        "C": "Deco",
+        "D": "Ramires"
+      },
+      "correta": "C",
+      "audio": "/audios/pergunta_127.mp3"
+    },
+    {
+      "id": 401,
+      "tema": 4,
+      "pergunta": "Descubra o jogador: Santos -> Barcelona -> Paris Saint-Germain -> Al-Hilal",
+      "opcoes": {
+        "A": "Neymar",
+        "B": "Philippe Coutinho",
+        "C": "Lucas Moura",
+        "D": "Malcom"
+      },
+      "correta": "A",
+      "audio": "/audios/pergunta_401.mp3"
+    },
+    {
+      "id": 402,
+      "tema": 4,
+      "pergunta": "Descubra o jogador: Grêmio -> Paris Saint-Germain -> Barcelona -> Milan -> Flamengo",
+      "opcoes": {
+        "A": "Rivaldo",
+        "B": "Ronaldinho Gaúcho",
+        "C": "Kaká",
+        "D": "Adriano"
+      },
+      "correta": "B",
+      "audio": "/audios/pergunta_402.mp3"
+    },
+    {
+      "id": 403,
+      "tema": 4,
+      "pergunta": "Descubra o jogador: Cruzeiro -> PSV -> Barcelona -> Inter de Milão -> Real Madrid",
+      "opcoes": {
+        "A": "Romário",
+        "B": "Ronaldo Fenômeno",
+        "C": "Rivaldo",
+        "D": "Kaká"
+      },
+      "correta": "B",
+      "audio": "/audios/pergunta_403.mp3"
+    },
+    {
+      "id": 404,
+      "tema": 4,
+      "pergunta": "Descubra o jogador: Sporting -> Manchester United -> Real Madrid -> Juventus",
+      "opcoes": {
+        "A": "Luís Figo",
+        "B": "Nani",
+        "C": "Bruno Fernandes",
+        "D": "Cristiano Ronaldo"
+      },
+      "correta": "D",
+      "audio": "/audios/pergunta_404.mp3"
+    },
+    {
+      "id": 405,
+      "tema": 4,
+      "pergunta": "Descubra o jogador: São Paulo -> Milan -> Real Madrid -> Orlando City",
+      "opcoes": {
+        "A": "Kaká",
+        "B": "Cafu",
+        "C": "Serginho",
+        "D": "Alexandre Pato"
+      },
+      "correta": "A",
+      "audio": "/audios/pergunta_405.mp3"
+    },
+    {
+      "id": 406,
+      "tema": 4,
+      "pergunta": "Descubra o jogador: Internacional -> Roma -> Liverpool",
+      "opcoes": {
+        "A": "Fabinho",
+        "B": "Roberto Firmino",
+        "C": "Alisson Becker",
+        "D": "Lucas Leiva"
+      },
+      "correta": "C",
+      "audio": "/audios/pergunta_406.mp3"
+    },
+    {
+      "id": 407,
+      "tema": 4,
+      "pergunta": "Descubra o jogador: Vasco -> Inter de Milão -> Liverpool -> Barcelona -> Bayern de Munique",
+      "opcoes": {
+        "A": "Philippe Coutinho",
+        "B": "Paulinho",
+        "C": "Douglas Costa",
+        "D": "Juninho Pernambucano"
+      },
+      "correta": "A",
+      "audio": "/audios/pergunta_407.mp3"
+    },
+    {
+      "id": 408,
+      "tema": 4,
+      "pergunta": "Descubra o jogador: São Paulo -> Real Madrid -> Manchester United",
+      "opcoes": {
+        "A": "Antony",
+        "B": "Casemiro",
+        "C": "Éder Militão",
+        "D": "Lucas Moura"
+      },
+      "correta": "B",
+      "audio": "/audios/pergunta_408.mp3"
+    },
+    {
+      "id": 409,
+      "tema": 4,
+      "pergunta": "Descubra o jogador: Flamengo -> Inter de Milão -> Roma -> Corinthians",
+      "opcoes": {
+        "A": "Adriano Imperador",
+        "B": "Júlio César",
+        "C": "Maicon",
+        "D": "Gabigol"
+      },
+      "correta": "A",
+      "audio": "/audios/pergunta_409.mp3"
+    },
+    {
+      "id": 410,
+      "tema": 4,
+      "pergunta": "Quantos pontos uma equipe ganha por vitória no sistema atual de pontos corridos?",
+      "opcoes": {
+        "A": "1 ponto",
+        "B": "2 pontos",
+        "C": "3 pontos",
+        "D": "4 pontos"
+      },
+      "correta": "C",
+      "audio": "/audios/pergunta_410.mp3"
+    },
+    {
+      "id": 411,
+      "tema": 4,
+      "pergunta": "Quantas rodadas tem um campeonato de pontos corridos com 20 clubes em turno e returno?",
+      "opcoes": {
+        "A": "34 rodadas",
+        "B": "36 rodadas",
+        "C": "38 rodadas",
+        "D": "40 rodadas"
+      },
+      "correta": "C",
+      "audio": "/audios/pergunta_411.mp3"
+    },
+    {
+      "id": 412,
+      "tema": 4,
+      "pergunta": "Em que ano o Campeonato Brasileiro passou a ser disputado definitivamente no formato de pontos corridos?",
+      "opcoes": {
+        "A": "1999",
+        "B": "2001",
+        "C": "2003",
+        "D": "2005"
+      },
+      "correta": "C",
+      "audio": "/audios/pergunta_412.mp3"
+    },
+    {
+      "id": 413,
+      "tema": 4,
+      "pergunta": "Qual clube foi o primeiro campeão brasileiro na era dos pontos corridos, em 2003?",
+      "opcoes": {
+        "A": "Santos",
+        "B": "Cruzeiro",
+        "C": "São Paulo",
+        "D": "Athletico-PR"
+      },
+      "correta": "B",
+      "audio": "/audios/pergunta_413.mp3"
+    }
+  ]
+}
