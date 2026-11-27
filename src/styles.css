@@ -2842,3 +2842,324 @@ textarea {
   letter-spacing: 0.6px;
   box-shadow: 0 0 22px rgba(249, 115, 22, 0.55);
 }
+
+/* ==================== MODO SOLO (1P RECORDE + HALL DA FAMA) ==================== */
+.record-mini-badge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(250, 204, 21, 0.16);
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  color: #fde047;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 900;
+}
+
+.player-solo-pickable {
+  cursor: pointer;
+}
+
+.player-solo-selected {
+  border-color: #facc15 !important;
+  box-shadow: 0 0 22px rgba(250, 204, 21, 0.45);
+  background: rgba(250, 204, 21, 0.08);
+}
+
+.solo-picked-pill {
+  background: rgba(250, 204, 21, 0.22) !important;
+  border-color: #facc15 !important;
+  color: #fef08a !important;
+}
+
+.solo-banner-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.solo-player-card {
+  justify-content: flex-start;
+}
+
+.solo-streak-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f97316, #dc2626);
+  color: #fff;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 900;
+}
+
+.solo-lives-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.life-heart {
+  font-size: 1.35rem;
+  line-height: 1;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.life-lost {
+  opacity: 0.35;
+  transform: scale(0.85);
+}
+
+.solo-mode-tag {
+  margin-left: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  color: #cbd5e1;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.solo-led-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+}
+
+.solo-led-screen.record-beating {
+  border-color: #facc15;
+  box-shadow: 0 0 32px rgba(250, 204, 21, 0.4);
+}
+
+.solo-led-pair {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.solo-record-divider {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #fde047;
+}
+
+.solo-stage-main {
+  flex: 1;
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px 22px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.solo-ready-layout {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  gap: 20px;
+  align-items: start;
+}
+
+.solo-ready-layout:has(> :only-child) {
+  grid-template-columns: minmax(0, 680px);
+  justify-content: center;
+}
+
+.hall-of-fame-card {
+  padding: 20px;
+  border-radius: 22px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 2px solid rgba(250, 204, 21, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hall-of-fame-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: #fde047;
+}
+
+.hof-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.hof-modal-list {
+  margin-top: 6px;
+  max-width: 440px;
+}
+
+.hof-row {
+  display: grid;
+  grid-template-columns: 36px 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(2, 6, 23, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  font-size: 0.92rem;
+}
+
+.hof-row.hof-first {
+  border-color: rgba(250, 204, 21, 0.65);
+  background: rgba(250, 204, 21, 0.12);
+}
+
+.hof-rank {
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 900;
+  color: #facc15;
+}
+
+.hof-name {
+  font-weight: 800;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hof-streak {
+  font-size: 0.82rem;
+  color: #fb923c;
+  font-weight: 800;
+}
+
+.hof-score {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 1.05rem;
+  color: #4ade80;
+}
+
+.solo-card-wrap {
+  width: min(760px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.solo-descubra-card {
+  max-width: 980px;
+}
+
+.solo-feedback-strip {
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 900;
+  text-align: center;
+}
+
+.solo-feedback-strip.ok {
+  background: rgba(22, 163, 74, 0.25);
+  border: 2px solid #22c55e;
+  color: #bbf7d0;
+}
+
+.solo-feedback-strip.err {
+  background: rgba(220, 38, 38, 0.25);
+  border: 2px solid #ef4444;
+  color: #fecaca;
+}
+
+.solo-choices-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.solo-choice-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 2px solid rgba(148, 163, 184, 0.3);
+  background: rgba(2, 6, 23, 0.72);
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.14s, border-color 0.14s, background 0.14s;
+}
+
+.solo-choice-btn:hover:not(:disabled),
+.solo-choice-btn.option-focused {
+  border-color: #fde047;
+  background: rgba(56, 189, 248, 0.2);
+  transform: scale(1.02);
+}
+
+.solo-choice-btn.option-correct {
+  background: rgba(22, 163, 74, 0.85);
+  border-color: #bbf7d0;
+  box-shadow: 0 0 24px rgba(34, 197, 94, 0.6);
+}
+
+.solo-choice-btn.option-wrong {
+  background: rgba(220, 38, 38, 0.85);
+  border-color: #fecaca;
+}
+
+.solo-choice-btn.option-dim {
+  opacity: 0.45;
+}
+
+.solo-choice-letter {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #38bdf8;
+  color: #0f172a;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.solo-choice-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.solo-choice-info strong {
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+.solo-choice-info span {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+
+.solo-gameover-card {
+  max-width: 560px;
+}
+
+@media (max-width: 860px) {
+  .solo-banner-grid,
+  .solo-ready-layout,
+  .solo-choices-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -37,7 +37,7 @@ export interface DescubraMeBank {
   jogadores: DescubraMePlayer[];
 }
 
-export type GameMode = 'menu' | 'board' | 'descubra' | 'x1' | 'cards';
+export type GameMode = 'menu' | 'board' | 'descubra' | 'descubra_solo' | 'x1' | 'x1_solo' | 'cards';
 
 export type InputMode = 'joystick' | 'keyboard';
 

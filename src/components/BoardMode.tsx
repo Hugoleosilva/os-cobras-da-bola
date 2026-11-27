@@ -21,10 +21,16 @@ import {
 import { BOARD_SPACES, FINISH_INDEX, TOTAL_NUMBERED_SPACES } from '../data/boardPath';
 import { QuestionDeck, rollFairDice } from '../utils/deck';
 import { soundEngine } from '../utils/sound';
+import {
+  BoardSoloRecordEntry,
+  getBestBoardSoloTurns,
+  getBoardSoloRecords,
+  saveBoardSoloRecord,
+} from '../utils/records';
 import { GamepadPressEvent } from '../hooks/useGamepads';
 import { Dice3D } from './Dice3D';
 import { QuestionCard } from './QuestionCard';
-import { BoardSidePlayerCard } from './ElectronicScoreboard';
+import { BoardSidePlayerCard, LedScoreDisplay } from './ElectronicScoreboard';
 
 interface BoardModeProps {
   questions: Question[];
@@ -63,8 +69,16 @@ export const BoardMode: React.FC<BoardModeProps> = ({
   onExit,
 }) => {
   const deckRef = useRef<QuestionDeck>(new QuestionDeck(questions));
+  const isSolo = players.length === 1;
   const [positions, setPositions] = useState<number[]>(() => players.map(() => 0));
   const [correctCounts, setCorrectCounts] = useState<number[]>(() => players.map(() => 0));
+  const [soloTurns, setSoloTurns] = useState(0);
+  const [soloTotalQuestions, setSoloTotalQuestions] = useState(0);
+  const [bestBoardTurns, setBestBoardTurns] = useState<number | null>(() => getBestBoardSoloTurns());
+  const [soloBoardRecords, setSoloBoardRecords] = useState<BoardSoloRecordEntry[]>(() =>
+    getBoardSoloRecords()
+  );
+  const [isNewSoloRecord, setIsNewSoloRecord] = useState(false);
   const [turnIndex, setTurnIndex] = useState(0);
   const [phase, setPhase] = useState<BoardPhase>('ready_roll');
 
@@ -143,6 +157,7 @@ export const BoardMode: React.FC<BoardModeProps> = ({
   // Rolar dado animado
   const handleRollDice = useCallback(() => {
     if (phase !== 'ready_roll') return;
+    if (isSolo) setSoloTurns((t) => t + 1);
     setPhase('rolling');
     setBannerMsg('Girando o dado...');
 
@@ -220,15 +235,31 @@ export const BoardMode: React.FC<BoardModeProps> = ({
       setPhase('result');
 
       const correctAnswerText = activeQuestion.opcoes[activeQuestion.correta];
+      const nextSoloTotal = soloTotalQuestions + 1;
+      if (isSolo) setSoloTotalQuestions(nextSoloTotal);
 
       if (ok) {
         soundEngine.playCorrect();
+        const nextHits = (correctCounts[turnIndex] ?? 0) + 1;
         setCorrectCounts((prev) => prev.map((c, i) => (i === turnIndex ? c + 1 : c)));
 
         const arrivedAtFinish = positions[turnIndex] >= FINISH_INDEX;
         if (arrivedAtFinish) {
           setBannerMsg(`GOL DE TÍTULO! ${currentPlayer.name} É CAMPEÃO!`);
           schedule(() => {
+            if (isSolo) {
+              const acc = nextSoloTotal > 0 ? Math.round((nextHits / nextSoloTotal) * 100) : 100;
+              const saved = saveBoardSoloRecord({
+                playerName: currentPlayer.name,
+                turns: Math.max(1, soloTurns),
+                hits: nextHits,
+                totalQuestions: nextSoloTotal,
+                accuracy: acc,
+              });
+              setIsNewSoloRecord(saved.isNewRecord);
+              setSoloBoardRecords(saved.topRecords);
+              setBestBoardTurns(getBestBoardSoloTurns());
+            }
             setWinnerIndex(turnIndex);
             setPhase('victory');
             soundEngine.playVictory();
@@ -277,7 +308,19 @@ export const BoardMode: React.FC<BoardModeProps> = ({
         }, 2600);
       }
     },
-    [phase, activeQuestion, positions, turnIndex, currentPlayer, originPos, players.length]
+    [
+      phase,
+      activeQuestion,
+      positions,
+      turnIndex,
+      currentPlayer,
+      originPos,
+      players.length,
+      isSolo,
+      soloTurns,
+      soloTotalQuestions,
+      correctCounts,
+    ]
   );
 
   const handleRestart = () => {
@@ -286,6 +329,9 @@ export const BoardMode: React.FC<BoardModeProps> = ({
     deckRef.current.reset();
     setPositions(players.map(() => 0));
     setCorrectCounts(players.map(() => 0));
+    setSoloTurns(0);
+    setSoloTotalQuestions(0);
+    setIsNewSoloRecord(false);
     setTurnIndex(0);
     setPhase('ready_roll');
     setDiceValue(1);
@@ -664,21 +710,52 @@ export const BoardMode: React.FC<BoardModeProps> = ({
             </svg>
           </div>
 
-          {/* Coluna Direita (Jogador 2 / Jogador 4) */}
+          {/* Coluna Direita (Jogador 2 / Jogador 4 — ou Painel de Recorde no Modo 1P Solo!) */}
           <aside className="board-side-column">
-            {rightPlayers.map(({ player, index }) => (
-              <BoardSidePlayerCard
-                key={player.id}
-                player={player}
-                playerNumber={index + 1}
-                position={positions[index]}
-                totalSpaces={FINISH_INDEX}
-                correctCount={correctCounts[index]}
-                isTurn={index === turnIndex && phase !== 'victory'}
-                side="right"
-                compact={players.length > 2}
-              />
-            ))}
+            {isSolo ? (
+              <div className="board-side-card board-solo-record-card">
+                <div className="side-turn-pill" style={{ background: '#f59e0b', color: '#0f172a' }}>
+                  MODO SOLO
+                </div>
+                <div className="side-arcade-name eb-name-right" style={{ marginTop: 6 }}>
+                  DESAFIO
+                </div>
+                <div className="side-led-panel">
+                  <LedScoreDisplay value={soloTurns} minDigits={2} height={60} label="JOGADAS" />
+                </div>
+                <div className="side-led-panel">
+                  <LedScoreDisplay
+                    value={bestBoardTurns ?? 0}
+                    minDigits={2}
+                    height={52}
+                    color="#facc15"
+                    label={bestBoardTurns ? '🏆 RECORDE' : 'SEM RECORDE'}
+                  />
+                </div>
+                <div className="side-stats-row">
+                  <span className="side-hits-tag">
+                    🎯{' '}
+                    {soloTotalQuestions > 0
+                      ? `${Math.round(((correctCounts[0] ?? 0) / soloTotalQuestions) * 100)}% acertos`
+                      : '0% acertos'}
+                  </span>
+                </div>
+              </div>
+            ) : (
+              rightPlayers.map(({ player, index }) => (
+                <BoardSidePlayerCard
+                  key={player.id}
+                  player={player}
+                  playerNumber={index + 1}
+                  position={positions[index]}
+                  totalSpaces={FINISH_INDEX}
+                  correctCount={correctCounts[index]}
+                  isTurn={index === turnIndex && phase !== 'victory'}
+                  side="right"
+                  compact={players.length > 2}
+                />
+              ))
+            )}
           </aside>
         </div>
 
@@ -787,11 +864,33 @@ export const BoardMode: React.FC<BoardModeProps> = ({
       {/* Modal de Vitória */}
       {phase === 'victory' && winnerIndex !== null && (
         <div className="victory-overlay">
-          <div className="victory-card animate-pop">
+          <div className="victory-card animate-pop solo-gameover-card">
             <Crown size={76} color="#facc15" fill="#fde047" />
-            <span className="victory-eyebrow">CAMPEÃO DO TABULEIRO</span>
+            <span className="victory-eyebrow">
+              {isSolo
+                ? isNewSoloRecord
+                  ? '🔥 NOVO RECORDE NO TABULEIRO SOLO!'
+                  : 'TABULEIRO SOLO CONCLUÍDO!'
+                : 'CAMPEÃO DO TABULEIRO'}
+            </span>
             <h1 style={{ color: players[winnerIndex].color }}>{players[winnerIndex].name}</h1>
-            <p>Chegou ao gol final após {TOTAL_NUMBERED_SPACES} casas e provou que é Cobra da Bola!</p>
+            <p>
+              {isSolo
+                ? `Completou as ${TOTAL_NUMBERED_SPACES} casas em ${soloTurns} jogadas (${correctCounts[0]}/${soloTotalQuestions} acertos)!`
+                : `Chegou ao gol final após ${TOTAL_NUMBERED_SPACES} casas e provou que é Cobra da Bola!`}
+            </p>
+            {isSolo && soloBoardRecords.length > 0 && (
+              <div className="hof-list hof-modal-list">
+                {soloBoardRecords.map((rec, i) => (
+                  <div key={rec.id} className={`hof-row ${i === 0 ? 'hof-first' : ''}`}>
+                    <span className="hof-rank">#{i + 1}</span>
+                    <span className="hof-name">{rec.playerName}</span>
+                    <span className="hof-streak">🎯 {rec.accuracy}%</span>
+                    <strong className="hof-score">{rec.turns} jog.</strong>
+                  </div>
+                ))}
+              </div>
+            )}
             <div className="victory-actions">
               <button type="button" className="btn-start-mode btn-start-board" onClick={handleRestart}>
                 JOGAR NOVAMENTE

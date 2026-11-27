@@ -15,6 +15,8 @@ import { MenuScreen } from './components/MenuScreen';
 import { BoardMode } from './components/BoardMode';
 import { BuzzerMode } from './components/BuzzerMode';
 import { DescubraMeMode } from './components/DescubraMeMode';
+import { SoloX1Mode } from './components/SoloX1Mode';
+import { SoloDescubraMode } from './components/SoloDescubraMode';
 import { CardsManager } from './components/CardsManager';
 
 const CUSTOM_CARDS_KEY = 'cobras_da_bola_custom_cards_v1';
@@ -57,6 +59,9 @@ export default function App() {
 
   const [players, setPlayers] = useState<PlayerConfig[]>(loadSavedPlayers);
   const [playerCount, setPlayerCount] = useState<number>(2);
+  const [soloPlayerIndex, setSoloPlayerIndex] = useState<number>(0);
+  const [descubraSolo, setDescubraSolo] = useState<boolean>(false);
+  const [x1Solo, setX1Solo] = useState<boolean>(false);
   const [inputMode, setInputMode] = useState<InputMode>('joystick');
   const [x1TargetScore, setX1TargetScore] = useState<10 | 15 | 20>(10);
   const [x1ChallengesEnabled, setX1ChallengesEnabled] = useState<boolean>(true);
@@ -194,7 +199,12 @@ export default function App() {
   }
 
   if (mode === 'board') {
-    const boardPlayers = players.slice(0, playerCount).map((p) => ({
+    const selectedBoardPlayers =
+      playerCount === 1
+        ? [players[soloPlayerIndex] || players[0]]
+        : players.slice(0, playerCount);
+
+    const boardPlayers = selectedBoardPlayers.map((p) => ({
       ...p,
       gamepadIndex: gamepads.length >= playerCount ? p.gamepadIndex : null,
     }));
@@ -259,6 +269,46 @@ export default function App() {
     );
   }
 
+  if (mode === 'descubra_solo') {
+    const soloPlayer = players[soloPlayerIndex] || players[0];
+    return (
+      <SoloDescubraMode
+        roster={descubraRoster}
+        player={soloPlayer}
+        inputMode={inputMode}
+        muted={muted}
+        lastGamepadEvent={lastGamepadEvent}
+        gamepadEventSeq={gamepadEventSeq}
+        onToggleMute={toggleMute}
+        onExit={() => {
+          soundEngine.stopNarration();
+          setMode('menu');
+        }}
+      />
+    );
+  }
+
+  if (mode === 'x1_solo') {
+    const soloPlayer = players[soloPlayerIndex] || players[0];
+    return (
+      <SoloX1Mode
+        questions={questions}
+        player={soloPlayer}
+        inputMode={inputMode}
+        muted={muted}
+        readOptionsAudio={readOptionsAudio}
+        lastGamepadEvent={lastGamepadEvent}
+        gamepadEventSeq={gamepadEventSeq}
+        onToggleMute={toggleMute}
+        onToggleReadOptions={() => setReadOptionsAudio((v) => !v)}
+        onExit={() => {
+          soundEngine.stopNarration();
+          setMode('menu');
+        }}
+      />
+    );
+  }
+
   if (mode === 'cards') {
     return (
       <CardsManager
@@ -278,6 +328,9 @@ export default function App() {
       lastPressedPad={lastPressedPad}
       players={players}
       playerCount={playerCount}
+      soloPlayerIndex={soloPlayerIndex}
+      descubraSolo={descubraSolo}
+      x1Solo={x1Solo}
       inputMode={inputMode}
       x1TargetScore={x1TargetScore}
       x1ChallengesEnabled={x1ChallengesEnabled}
@@ -286,6 +339,9 @@ export default function App() {
       readOptionsAudio={readOptionsAudio}
       isFullscreen={isFullscreen}
       onPlayerCountChange={setPlayerCount}
+      onSoloPlayerIndexChange={setSoloPlayerIndex}
+      onDescubraSoloChange={setDescubraSolo}
+      onX1SoloChange={setX1Solo}
       onUpdatePlayer={handleUpdatePlayer}
       onInputModeChange={setInputMode}
       onX1TargetChange={setX1TargetScore}
@@ -295,8 +351,8 @@ export default function App() {
       onToggleReadOptions={() => setReadOptionsAudio((v) => !v)}
       onToggleFullscreen={toggleFullscreen}
       onStartBoard={() => setMode('board')}
-      onStartDescubra={() => setMode('descubra')}
-      onStartX1={() => setMode('x1')}
+      onStartDescubra={() => setMode(descubraSolo ? 'descubra_solo' : 'descubra')}
+      onStartX1={() => setMode(x1Solo ? 'x1_solo' : 'x1')}
       onOpenCards={() => setMode('cards')}
     />
   );

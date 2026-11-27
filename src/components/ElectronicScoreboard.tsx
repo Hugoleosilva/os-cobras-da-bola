@@ -241,3 +241,77 @@ export const BoardSidePlayerCard: React.FC<BoardSidePlayerCardProps> = ({
     </div>
   );
 };
+
+/* ==================== PLACAR ELETRÔNICO SOLO (1P RECORDE) ==================== */
+interface SoloElectronicBannerProps {
+  player: PlayerConfig;
+  score: number;
+  bestScore: number;
+  lives: number;
+  maxLives: number;
+  streak: number;
+  modeSubtitle: string;
+}
+
+export const SoloElectronicBanner: React.FC<SoloElectronicBannerProps> = ({
+  player,
+  score,
+  bestScore,
+  lives,
+  maxLives,
+  streak,
+  modeSubtitle,
+}) => {
+  const beatingRecord = score > 0 && score > bestScore;
+
+  return (
+    <section className="electronic-banner-wrap">
+      <div className="solo-banner-grid">
+        {/* Esquerda: Avatar + Nome + Vidas + Combo */}
+        <div
+          className="eb-player-side eb-left solo-player-card"
+          style={{ '--p-color': player.color } as React.CSSProperties}
+        >
+          <PlayerAvatar player={player} size={82} active />
+          <div className="eb-player-name-block">
+            <div className="eb-name-row">
+              <span className="eb-arcade-name eb-name-left">{player.name}</span>
+              {streak >= 2 && <span className="solo-streak-pill">🔥 {streak}x</span>}
+            </div>
+            <div className="solo-lives-row" aria-label={`${lives} de ${maxLives} vidas`}>
+              {Array.from({ length: maxLives }).map((_, i) => (
+                <span key={i} className={`life-heart ${i < lives ? 'life-full' : 'life-lost'}`}>
+                  {i < lives ? '❤️' : '🖤'}
+                </span>
+              ))}
+              <span className="solo-mode-tag">{modeSubtitle}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Direita: Placar LED (Pontos Atuais vs Recorde) */}
+        <div className={`eb-stadium-screen solo-led-screen ${beatingRecord ? 'record-beating' : ''}`}>
+          <div className="solo-led-pair">
+            <LedScoreDisplay
+              value={score}
+              minDigits={2}
+              height={64}
+              color="#00ff3c"
+              label="PONTOS"
+            />
+            <div className="solo-record-divider">
+              <span>{beatingRecord ? '🏆 NOVO!' : '🏆'}</span>
+            </div>
+            <LedScoreDisplay
+              value={Math.max(score, bestScore)}
+              minDigits={2}
+              height={64}
+              color="#facc15"
+              label="RECORDE"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};

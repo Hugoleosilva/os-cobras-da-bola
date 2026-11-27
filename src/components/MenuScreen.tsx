@@ -11,6 +11,8 @@ import {
   Minimize,
   Play,
   Shield,
+  Trophy,
+  User,
   Users,
   Volume2,
   VolumeX,
@@ -26,6 +28,7 @@ import {
 } from '../types';
 import { ConnectedGamepad } from '../hooks/useGamepads';
 import { soundEngine } from '../utils/sound';
+import { getBestBoardSoloTurns, getBestSoloScore } from '../utils/records';
 import { PlayerAvatar, resizeAvatarFile } from './PlayerAvatar';
 
 interface MenuScreenProps {
@@ -35,6 +38,9 @@ interface MenuScreenProps {
   lastPressedPad: number | null;
   players: PlayerConfig[];
   playerCount: number;
+  soloPlayerIndex: number;
+  descubraSolo: boolean;
+  x1Solo: boolean;
   inputMode: InputMode;
   x1TargetScore: 10 | 15 | 20;
   x1ChallengesEnabled: boolean;
@@ -43,6 +49,9 @@ interface MenuScreenProps {
   readOptionsAudio: boolean;
   isFullscreen: boolean;
   onPlayerCountChange: (count: number) => void;
+  onSoloPlayerIndexChange: (index: number) => void;
+  onDescubraSoloChange: (solo: boolean) => void;
+  onX1SoloChange: (solo: boolean) => void;
   onUpdatePlayer: (index: number, patch: Partial<PlayerConfig>) => void;
   onInputModeChange: (mode: InputMode) => void;
   onX1TargetChange: (target: 10 | 15 | 20) => void;
@@ -64,6 +73,9 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
   lastPressedPad,
   players,
   playerCount,
+  soloPlayerIndex,
+  descubraSolo,
+  x1Solo,
   inputMode,
   x1TargetScore,
   x1ChallengesEnabled,
@@ -72,6 +84,9 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
   readOptionsAudio,
   isFullscreen,
   onPlayerCountChange,
+  onSoloPlayerIndexChange,
+  onDescubraSoloChange,
+  onX1SoloChange,
   onUpdatePlayer,
   onInputModeChange,
   onX1TargetChange,
@@ -95,8 +110,21 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
     4: questions.filter((q) => q.tema === 4).length,
   };
 
-  const isTwoPlayerMode = selectedTab === 'x1' || selectedTab === 'descubra';
-  const activePlayers = isTwoPlayerMode ? players.slice(0, 2) : players.slice(0, playerCount);
+  const bestX1Solo = getBestSoloScore('x1_solo');
+  const bestDescubraSolo = getBestSoloScore('descubra_solo');
+  const bestBoardSolo = getBestBoardSoloTurns();
+
+  const isSoloSelected =
+    (selectedTab === 'board' && playerCount === 1) ||
+    (selectedTab === 'x1' && x1Solo) ||
+    (selectedTab === 'descubra' && descubraSolo);
+  const isTwoPlayerMode =
+    (selectedTab === 'x1' && !x1Solo) || (selectedTab === 'descubra' && !descubraSolo);
+  const activePlayers = isSoloSelected
+    ? players
+    : isTwoPlayerMode
+      ? players.slice(0, 2)
+      : players.slice(0, playerCount);
 
   const handleAvatarUpload = async (idx: number, e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -223,7 +251,7 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
                 <Dices size={32} />
               </div>
               <div>
-                <span className="mode-badge">MODO 1 • 60 CASAS • 2 A 4 JOGADORES</span>
+                <span className="mode-badge">MODO 1 • 60 CASAS • 1 A 4 JOGADORES</span>
                 <h2>TABULEIRO</h2>
               </div>
             </div>
@@ -236,7 +264,7 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
                 <Users size={15} /> Jogadores:
               </span>
               <div className="segmented-btns">
-                {[2, 3, 4].map((n) => (
+                {[1, 2, 3, 4].map((n) => (
                   <button
                     key={n}
                     type="button"
@@ -246,11 +274,21 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
                       onPlayerCountChange(n);
                     }}
                   >
-                    {n}P
+                    {n === 1 ? '1P Solo' : `${n}P`}
                   </button>
                 ))}
               </div>
             </div>
+            {playerCount === 1 && (
+              <div className="mode-config-row" onClick={(e) => e.stopPropagation()}>
+                <span className="config-label">
+                  <Trophy size={15} color="#facc15" /> Recorde Solo:
+                </span>
+                <span className="record-mini-badge">
+                  {bestBoardSolo !== null ? `${bestBoardSolo} jogadas` : 'Sem recorde'}
+                </span>
+              </div>
+            )}
             <button
               type="button"
               className="btn-start-mode btn-start-board"
@@ -260,7 +298,7 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
               }}
             >
               <Play size={20} fill="currentColor" />
-              JOGAR TABULEIRO
+              {playerCount === 1 ? 'JOGAR TABULEIRO SOLO' : 'JOGAR TABULEIRO'}
             </button>
           </div>
 
@@ -287,24 +325,64 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
             </p>
             <div className="mode-config-row" onClick={(e) => e.stopPropagation()}>
               <span className="config-label">
-                <Shield size={15} /> Meta:
+                <User size={15} /> Formato:
               </span>
               <div className="segmented-btns">
-                {([15, 25, 40] as const).map((pts) => (
-                  <button
-                    key={pts}
-                    type="button"
-                    className={descubraTargetScore === pts ? 'active' : ''}
-                    onClick={() => {
-                      setSelectedTab('descubra');
-                      onDescubraTargetChange(pts);
-                    }}
-                  >
-                    {pts} pts
-                  </button>
-                ))}
+                <button
+                  type="button"
+                  className={descubraSolo ? 'active' : ''}
+                  onClick={() => {
+                    setSelectedTab('descubra');
+                    onDescubraSoloChange(true);
+                  }}
+                >
+                  1P Solo
+                </button>
+                <button
+                  type="button"
+                  className={!descubraSolo ? 'active' : ''}
+                  onClick={() => {
+                    setSelectedTab('descubra');
+                    onDescubraSoloChange(false);
+                  }}
+                >
+                  2P X1
+                </button>
               </div>
             </div>
+
+            {descubraSolo ? (
+              <div className="mode-config-row" onClick={(e) => e.stopPropagation()}>
+                <span className="config-label">
+                  <Trophy size={15} color="#facc15" /> Recorde Solo:
+                </span>
+                <span className="record-mini-badge">
+                  {bestDescubraSolo > 0 ? `${bestDescubraSolo} pts` : 'Sem recorde'}
+                </span>
+              </div>
+            ) : (
+              <div className="mode-config-row" onClick={(e) => e.stopPropagation()}>
+                <span className="config-label">
+                  <Shield size={15} /> Meta:
+                </span>
+                <div className="segmented-btns">
+                  {([15, 25, 40] as const).map((pts) => (
+                    <button
+                      key={pts}
+                      type="button"
+                      className={descubraTargetScore === pts ? 'active' : ''}
+                      onClick={() => {
+                        setSelectedTab('descubra');
+                        onDescubraTargetChange(pts);
+                      }}
+                    >
+                      {pts} pts
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <button
               type="button"
               className="btn-start-mode btn-start-descubra"
@@ -314,7 +392,7 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
               }}
             >
               <Shield size={20} />
-              JOGAR DESCUBRA-ME
+              {descubraSolo ? 'JOGAR DESCUBRA-ME SOLO' : 'JOGAR DESCUBRA-ME'}
             </button>
           </div>
 
@@ -341,49 +419,91 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
             </p>
             <div className="mode-config-row" onClick={(e) => e.stopPropagation()}>
               <span className="config-label">
-                <Zap size={15} /> Meta:
-              </span>
-              <div className="segmented-btns">
-                {([10, 15, 20] as const).map((pts) => (
-                  <button
-                    key={pts}
-                    type="button"
-                    className={x1TargetScore === pts ? 'active' : ''}
-                    onClick={() => {
-                      setSelectedTab('x1');
-                      onX1TargetChange(pts);
-                    }}
-                  >
-                    {pts} pts
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className="mode-config-row" onClick={(e) => e.stopPropagation()}>
-              <span className="config-label">
-                <Flame size={15} /> 3 Desafios (+{x1TargetScore === 10 ? 3 : x1TargetScore === 15 ? 5 : 7} pts):
+                <User size={15} /> Formato:
               </span>
               <div className="segmented-btns">
                 <button
                   type="button"
-                  className={x1ChallengesEnabled ? 'active' : ''}
+                  className={x1Solo ? 'active' : ''}
                   onClick={() => {
-                    if (!x1ChallengesEnabled) onToggleX1Challenges();
+                    setSelectedTab('x1');
+                    onX1SoloChange(true);
                   }}
                 >
-                  ON
+                  1P Solo
                 </button>
                 <button
                   type="button"
-                  className={!x1ChallengesEnabled ? 'active' : ''}
+                  className={!x1Solo ? 'active' : ''}
                   onClick={() => {
-                    if (x1ChallengesEnabled) onToggleX1Challenges();
+                    setSelectedTab('x1');
+                    onX1SoloChange(false);
                   }}
                 >
-                  OFF
+                  2P X1
                 </button>
               </div>
             </div>
+
+            {x1Solo ? (
+              <div className="mode-config-row" onClick={(e) => e.stopPropagation()}>
+                <span className="config-label">
+                  <Trophy size={15} color="#facc15" /> Recorde Solo:
+                </span>
+                <span className="record-mini-badge">
+                  {bestX1Solo > 0 ? `${bestX1Solo} pts` : 'Sem recorde'}
+                </span>
+              </div>
+            ) : (
+              <>
+                <div className="mode-config-row" onClick={(e) => e.stopPropagation()}>
+                  <span className="config-label">
+                    <Zap size={15} /> Meta:
+                  </span>
+                  <div className="segmented-btns">
+                    {([10, 15, 20] as const).map((pts) => (
+                      <button
+                        key={pts}
+                        type="button"
+                        className={x1TargetScore === pts ? 'active' : ''}
+                        onClick={() => {
+                          setSelectedTab('x1');
+                          onX1TargetChange(pts);
+                        }}
+                      >
+                        {pts} pts
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="mode-config-row" onClick={(e) => e.stopPropagation()}>
+                  <span className="config-label">
+                    <Flame size={15} /> 3 Desafios (+{x1TargetScore === 10 ? 3 : x1TargetScore === 15 ? 5 : 7} pts):
+                  </span>
+                  <div className="segmented-btns">
+                    <button
+                      type="button"
+                      className={x1ChallengesEnabled ? 'active' : ''}
+                      onClick={() => {
+                        if (!x1ChallengesEnabled) onToggleX1Challenges();
+                      }}
+                    >
+                      ON
+                    </button>
+                    <button
+                      type="button"
+                      className={!x1ChallengesEnabled ? 'active' : ''}
+                      onClick={() => {
+                        if (x1ChallengesEnabled) onToggleX1Challenges();
+                      }}
+                    >
+                      OFF
+                    </button>
+                  </div>
+                </div>
+              </>
+            )}
+
             <button
               type="button"
               className="btn-start-mode btn-start-buzzer"
@@ -393,7 +513,7 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
               }}
             >
               <Zap size={20} fill="currentColor" />
-              JOGAR X1
+              {x1Solo ? 'JOGAR X1 SOLO' : 'JOGAR X1'}
             </button>
           </div>
         </section>
@@ -402,30 +522,40 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
         <section className="players-setup-panel">
           <div className="setup-header">
             <h3>
-              Jogadores, Avatares e Controles (
-              {isTwoPlayerMode ? '2 Jogadores' : `${playerCount} Jogadores`})
+              {isSoloSelected
+                ? `Escolha quem vai jogar Solo (Selecionado: ${players[soloPlayerIndex]?.name})`
+                : `Jogadores, Avatares e Controles (${isTwoPlayerMode ? '2 Jogadores' : `${playerCount} Jogadores`})`}
             </h3>
             <span className="setup-hint">
-              Clique na foto para enviar o avatar personalizado de cada jogador (salvo automaticamente!).
+              {isSoloSelected
+                ? 'Clique no card de quem vai jogar o Desafio de Recorde — ou clique na foto para trocar o avatar.'
+                : 'Clique na foto para enviar o avatar personalizado de cada jogador (salvo automaticamente!).'}
             </span>
           </div>
 
           <div className="players-cards-grid">
             {activePlayers.map((p, idx) => {
               const isFlashing = p.gamepadIndex !== null && lastPressedPad === p.gamepadIndex;
+              const isSoloActive = isSoloSelected && soloPlayerIndex === idx;
               return (
                 <div
                   key={p.id}
-                  className={`player-setup-card ${isFlashing ? 'player-pad-flash' : ''}`}
+                  onClick={isSoloSelected ? () => onSoloPlayerIndexChange(idx) : undefined}
+                  className={`player-setup-card ${isFlashing ? 'player-pad-flash' : ''} ${
+                    isSoloSelected ? 'player-solo-pickable' : ''
+                  } ${isSoloActive ? 'player-solo-selected' : ''}`}
                   style={{ '--p-color': p.color } as React.CSSProperties}
                 >
                   <button
                     type="button"
                     className="avatar-clickable-btn"
-                    onClick={() => setEditingAvatarIdx(idx)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setEditingAvatarIdx(idx);
+                    }}
                     title={`Clique para trocar ou remover o avatar de ${p.name}`}
                   >
-                    <PlayerAvatar player={p} size={66} />
+                    <PlayerAvatar player={p} size={66} active={isSoloActive} />
                   </button>
 
                   <div className="player-setup-fields">
@@ -433,11 +563,17 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
                       type="text"
                       value={p.name}
                       maxLength={16}
+                      onClick={(e) => e.stopPropagation()}
                       onChange={(e) => onUpdatePlayer(idx, { name: e.target.value })}
                       className="player-name-input"
                       aria-label={`Nome do Jogador ${idx + 1}`}
                     />
-                    {inputMode === 'keyboard' ? (
+                    {isSoloSelected ? (
+                      <div className={`player-keyboard-badge ${isSoloActive ? 'solo-picked-pill' : ''}`}>
+                        <Trophy size={14} />
+                        <span>{isSoloActive ? 'Jogando Solo!' : 'Clique para jogar Solo'}</span>
+                      </div>
+                    ) : inputMode === 'keyboard' ? (
                       <div className="player-keyboard-badge">
                         <Keyboard size={14} />
                         <span>
