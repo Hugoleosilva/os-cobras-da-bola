@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Crown,
   Eye,
+  Flame,
   Mic,
   MicOff,
   Play,
@@ -14,7 +15,7 @@ import {
   XCircle,
   Zap,
 } from 'lucide-react';
-import { InputMode, PlayerConfig, Question, THEME_META } from '../types';
+import { InputMode, PlayerConfig, Question, THEME_META, ThemeId } from '../types';
 import { QuestionDeck } from '../utils/deck';
 import { soundEngine } from '../utils/sound';
 import {
@@ -31,6 +32,7 @@ interface BuzzerModeProps {
   questions: Question[];
   players: [PlayerConfig, PlayerConfig];
   targetScore: 10 | 15 | 20;
+  challengesEnabled: boolean;
   inputMode: InputMode;
   muted: boolean;
   lastGamepadEvent: GamepadPressEvent | null;
@@ -39,14 +41,34 @@ interface BuzzerModeProps {
   onExit: () => void;
 }
 
-type BuzzerPhase = 'ready' | 'listening' | 'answering' | 'judging' | 'feedback' | 'victory';
+type BuzzerPhase =
+  | 'ready'
+  | 'pick_challenge'
+  | 'listening'
+  | 'answering'
+  | 'judging'
+  | 'feedback'
+  | 'victory';
+
+interface ActiveChallenge {
+  challenger: 0 | 1;
+  target: 0 | 1;
+  theme: ThemeId;
+  bonusPoints: number;
+}
 
 const ANSWER_SECONDS = 5;
+const CHALLENGE_BONUS_BY_TARGET: Record<10 | 15 | 20, number> = {
+  10: 3,
+  15: 5,
+  20: 7,
+};
 
 export const BuzzerMode: React.FC<BuzzerModeProps> = ({
   questions,
   players,
   targetScore,
+  challengesEnabled,
   inputMode,
   muted,
   lastGamepadEvent,
@@ -57,10 +79,15 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
   const deckRef = useRef<QuestionDeck>(new QuestionDeck(questions));
 
   const [scores, setScores] = useState<[number, number]>([0, 0]);
+  const [challengesLeft, setChallengesLeft] = useState<[number, number]>([3, 3]);
+  const [pendingChallenger, setPendingChallenger] = useState<0 | 1 | null>(null);
+  const [activeChallenge, setActiveChallenge] = useState<ActiveChallenge | null>(null);
   const [roundNum, setRoundNum] = useState(0);
   const [phase, setPhase] = useState<BuzzerPhase>('ready');
   const [currentQuestion, setCurrentQuestion] = useState<Question | null>(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
+
+  const challengeBonus = CHALLENGE_BONUS_BY_TARGET[targetScore];
 
   const [buzzedPlayer, setBuzzedPlayer] = useState<0 | 1 | null>(null);
   const [secondsLeft, setSecondsLeft] = useState<number>(ANSWER_SECONDS);
@@ -114,11 +141,15 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
     [players]
   );
 
-  const startRound = useCallback(() => {
+  const startRound = useCallback((challenge: ActiveChallenge | null = null) => {
     clearTimers();
-    const card = deckRef.current.drawAny();
+    const card = challenge
+      ? deckRef.current.drawByTheme(challenge.theme)
+      : deckRef.current.drawAny();
     if (!card) return;
 
+    setActiveChallenge(challenge);
+    setPendingChallenger(null);
     setCurrentQuestion(card);
     setRoundNum((r) => r + 1);
     setBuzzedPlayer(null);
@@ -136,6 +167,39 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
     }, 300);
   }, []);
 
+  const openChallengePicker = useCallback(
+    (challenger: 0 | 1) => {
+      if (!challengesEnabled || challengesLeft[challenger] <= 0) return;
+      clearTimers();
+      soundEngine.stopNarration();
+      setPendingChallenger(challenger);
+      setPhase('pick_challenge');
+    },
+    [challengesEnabled, challengesLeft]
+  );
+
+  const launchChallengeWithTheme = useCallback(
+    (theme: ThemeId) => {
+      if (pendingChallenger === null) return;
+      const challenger = pendingChallenger;
+      const target: 0 | 1 = challenger === 0 ? 1 : 0;
+
+      setChallengesLeft((prev) => {
+        const copy: [number, number] = [...prev] as [number, number];
+        copy[challenger] = Math.max(0, copy[challenger] - 1);
+        return copy;
+      });
+
+      startRound({
+        challenger,
+        target,
+        theme,
+        bonusPoints: challengeBonus,
+      });
+    },
+    [pendingChallenger, challengeBonus, startRound]
+  );
+
   const openJudgeScreen = useCallback((expired = false) => {
     if (countdownRef.current) {
       window.clearInterval(countdownRef.current);
@@ -151,6 +215,8 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
   const triggerBuzzer = useCallback(
     (playerIdx: 0 | 1) => {
       if (phase !== 'listening') return;
+      // Em rodada de DESAFIO, somente o jogador desafiado pode bater a sirene!
+      if (activeChallenge && playerIdx !== activeChallenge.target) return;
 
       // PAUSA IMEDIATAMENTE O ÁUDIO DA PERGUNTA!
       soundEngine.stopNarration();
@@ -165,6 +231,7 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
       setPhase('answering');
 
       let resolvedByVoice = false;
+      const pointsForCorrect = activeChallenge ? activeChallenge.bonusPoints : 1;
 
       if (voiceEnabled && currentQuestion) {
         const expected = [currentQuestion.opcoes[currentQuestion.correta]];
@@ -176,13 +243,15 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
               resolvedByVoice = true;
               clearTimers();
               const updated: [number, number] = [...scoresRef.current] as [number, number];
-              updated[playerIdx] = updated[playerIdx] + 1;
+              updated[playerIdx] = updated[playerIdx] + pointsForCorrect;
               setScores(updated);
               soundEngine.playCorrect();
               setFeedbackState({
                 player: playerIdx,
                 correct: true,
-                reason: `🎙️ ACERTOU POR VOZ ("${primary}")! +1 PONTO!`,
+                reason: activeChallenge
+                  ? `⚡ DESAFIO VENCIDO POR VOZ ("${primary}")! +${pointsForCorrect} PONTOS!`
+                  : `🎙️ ACERTOU POR VOZ ("${primary}")! +1 PONTO!`,
               });
               setPhase('feedback');
 
@@ -195,7 +264,12 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
                 }, 1900);
               } else {
                 nextTimerRef.current = window.setTimeout(() => {
-                  startRound();
+                  if (challengesEnabled) {
+                    setActiveChallenge(null);
+                    setPhase('ready');
+                  } else {
+                    startRound(null);
+                  }
                 }, 2400);
               }
             }
@@ -218,21 +292,24 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
             window.clearInterval(countdownRef.current);
             countdownRef.current = null;
           }
+          voiceRecognizer.stop();
+          setMicActive(false);
+          setTimeExpired(true);
           soundEngine.playTimeUp();
-          openJudgeScreen(true);
         }
       }, 1000);
     },
-    [phase, voiceEnabled, currentQuestion, targetScore, openJudgeScreen, startRound]
+    [phase, activeChallenge, voiceEnabled, currentQuestion, targetScore, challengesEnabled, startRound]
   );
 
   const submitJudgement = useCallback(
     (correct: boolean) => {
       if (phase !== 'judging' || buzzedPlayer === null) return;
 
+      const pointsGain = activeChallenge ? activeChallenge.bonusPoints : 1;
       const updated: [number, number] = [...scores] as [number, number];
       if (correct) {
-        updated[buzzedPlayer] = updated[buzzedPlayer] + 1;
+        updated[buzzedPlayer] = updated[buzzedPlayer] + pointsGain;
         soundEngine.playCorrect();
       } else {
         updated[buzzedPlayer] = Math.max(0, updated[buzzedPlayer] - 1);
@@ -244,7 +321,9 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
         player: buzzedPlayer,
         correct,
         reason: correct
-          ? '+1 PONTO! A TORCIDA VAI AO DELÍRIO!'
+          ? activeChallenge
+            ? `⚡ DESAFIO SUPERADO! +${pointsGain} PONTOS!`
+            : '+1 PONTO! A TORCIDA VAI AO DELÍRIO!'
           : timeExpired
             ? 'TEMPO ESGOTADO! -1 PONTO!'
             : 'TORTA NA CARA! -1 PONTO!',
@@ -263,25 +342,33 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
         }, 1900);
       } else {
         nextTimerRef.current = window.setTimeout(() => {
-          startRound();
+          if (challengesEnabled) {
+            setActiveChallenge(null);
+            setPhase('ready');
+          } else {
+            startRound(null);
+          }
         }, 2400);
       }
     },
-    [phase, buzzedPlayer, scores, targetScore, timeExpired, startRound]
+    [phase, buzzedPlayer, activeChallenge, scores, targetScore, timeExpired, challengesEnabled, startRound]
   );
 
   const handleSkipQuestion = useCallback(() => {
     if (phase !== 'listening') return;
     soundEngine.stopNarration();
     setIsSpeaking(false);
-    startRound();
-  }, [phase, startRound]);
+    startRound(activeChallenge);
+  }, [phase, activeChallenge, startRound]);
 
   const handleRestart = () => {
     clearTimers();
     soundEngine.stopNarration();
     deckRef.current.reset();
     setScores([0, 0]);
+    setChallengesLeft([3, 3]);
+    setPendingChallenger(null);
+    setActiveChallenge(null);
     setRoundNum(0);
     setCurrentQuestion(null);
     setBuzzedPlayer(null);
@@ -309,8 +396,12 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
     }
 
     if (phase === 'answering') {
-      if (action === 'START' || (buzzedPlayer !== null && owner !== null && owner !== buzzedPlayer && action === 'BUZZ')) {
-        openJudgeScreen(false);
+      if (
+        action === 'START' ||
+        (timeExpired && action === 'BUZZ') ||
+        (buzzedPlayer !== null && owner !== null && owner !== buzzedPlayer && action === 'BUZZ')
+      ) {
+        openJudgeScreen(timeExpired);
       }
       return;
     }
@@ -334,6 +425,7 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
     phase,
     buzzedPlayer,
     judgeFocus,
+    timeExpired,
     resolvePlayerForGamepad,
     startRound,
     triggerBuzzer,
@@ -365,7 +457,7 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
       } else if (phase === 'answering') {
         if (key === 'enter' || key === ' ') {
           e.preventDefault();
-          openJudgeScreen(false);
+          openJudgeScreen(timeExpired);
         }
       } else if (phase === 'judging') {
         if (key === 'arrowleft' || key === 'arrowup') {
@@ -383,7 +475,7 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [phase, judgeFocus, startRound, triggerBuzzer, handleSkipQuestion, openJudgeScreen, submitJudgement]);
+  }, [phase, judgeFocus, timeExpired, startRound, triggerBuzzer, handleSkipQuestion, openJudgeScreen, submitJudgement]);
 
   const judgePlayerIndex: 0 | 1 | null = buzzedPlayer === null ? null : buzzedPlayer === 0 ? 1 : 0;
   const themeMeta = currentQuestion ? THEME_META[currentQuestion.tema] : null;
@@ -399,7 +491,10 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
         <div className="buzzer-show-badge">
           <Zap size={18} fill="#facc15" color="#facc15" />
           <span>MODO X1 • PASSA OU REPASSA</span>
-          <span className="target-pill">META: {targetScore} PONTOS</span>
+          <span className="target-pill">META: {targetScore} PTS</span>
+          {challengesEnabled && (
+            <span className="challenge-bonus-pill">⚡ DESAFIO: +{challengeBonus} PTS</span>
+          )}
           {roundNum > 0 && <span className="round-pill">RODADA {roundNum}</span>}
         </div>
 
@@ -445,6 +540,7 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
         targetScore={targetScore}
         litPlayer={buzzedPlayer}
         modeSubtitle={`X1 • ATÉ ${targetScore}`}
+        challengesLeft={challengesEnabled ? challengesLeft : null}
       />
 
       {/* Arena com 2 Sirenes + Painel Central */}
@@ -454,7 +550,7 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
           className={`siren-pedestal ${
             buzzedPlayer === 0
               ? 'siren-lit'
-              : buzzedPlayer === 1
+              : buzzedPlayer === 1 || (phase === 'listening' && activeChallenge?.target === 1)
                 ? 'siren-locked'
                 : phase === 'listening'
                   ? 'siren-armed'
@@ -466,7 +562,7 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
           <button
             type="button"
             className="siren-dome-btn"
-            disabled={phase !== 'listening'}
+            disabled={phase !== 'listening' || activeChallenge?.target === 1}
             onClick={() => triggerBuzzer(0)}
           >
             <div className="siren-beacon-rays" />
@@ -475,10 +571,12 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
               <span className="siren-dome-label">
                 {buzzedPlayer === 0
                   ? 'BATEU!'
-                  : buzzedPlayer === 1
+                  : buzzedPlayer === 1 || (phase === 'listening' && activeChallenge?.target === 1)
                     ? 'TRAVADO'
                     : phase === 'listening'
-                      ? 'BATER!'
+                      ? activeChallenge?.target === 0
+                        ? 'DESAFIADO!'
+                        : 'BATER!'
                       : 'PRONTO'}
               </span>
             </div>
@@ -490,7 +588,9 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
             <div className="pie-splat-badge animate-pop">🥧 TORTA NA CARA! -1</div>
           )}
           {phase === 'feedback' && feedbackState?.player === 0 && feedbackState.correct && (
-            <div className="point-plus-badge animate-pop">⚽ +1 PONTO!</div>
+            <div className="point-plus-badge animate-pop">
+              ⚽ +{activeChallenge ? activeChallenge.bonusPoints : 1} PTS!
+            </div>
           )}
         </div>
 
@@ -498,22 +598,108 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
         <div className="buzzer-center-stage">
           {phase === 'ready' && (
             <div className="center-ready-card animate-pop">
-              <div className="ready-emoji">🎙️</div>
-              <h2>Preparados para o X1?</h2>
+              <div className="ready-emoji">{roundNum === 0 ? '🎙️' : '⚡'}</div>
+              <h2>{roundNum === 0 ? 'Preparados para o X1?' : `Próxima Rodada (#${roundNum + 1})`}</h2>
               <p>
-                A pergunta toca no áudio <strong>sem mostrar as opções</strong>.
-                <br />
-                Quem bater a sirene primeiro pausa o áudio e tem <strong>5 segundos</strong> para responder!
+                A pergunta toca no áudio <strong>sem mostrar as opções</strong>. Quem bater a sirene
+                primeiro pausa o áudio e tem <strong>5 segundos</strong> para responder!
               </p>
-              <button type="button" className="btn-start-mode btn-start-buzzer" onClick={startRound}>
+
+              <button
+                type="button"
+                className="btn-start-mode btn-start-buzzer"
+                onClick={() => startRound(null)}
+              >
                 <Play size={22} fill="currentColor" />
-                SOLTAR PERGUNTA NO ÁUDIO
+                SOLTAR PERGUNTA NORMAL (+1 PT)
               </button>
+
+              {challengesEnabled && (
+                <div className="challenge-launch-row">
+                  <button
+                    type="button"
+                    className="challenge-trigger-btn"
+                    disabled={challengesLeft[0] <= 0}
+                    style={{ '--p-color': players[0].color } as React.CSSProperties}
+                    onClick={() => openChallengePicker(0)}
+                  >
+                    <Flame size={18} />
+                    <span>
+                      {players[0].name} Desafiar ({challengesLeft[0]}/3)
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    className="challenge-trigger-btn"
+                    disabled={challengesLeft[1] <= 0}
+                    style={{ '--p-color': players[1].color } as React.CSSProperties}
+                    onClick={() => openChallengePicker(1)}
+                  >
+                    <Flame size={18} />
+                    <span>
+                      {players[1].name} Desafiar ({challengesLeft[1]}/3)
+                    </span>
+                  </button>
+                </div>
+              )}
+
               <span className="tiny-hint">
-                {inputMode === 'keyboard'
-                  ? 'Aperte Enter para começar • Setas ← e → batem as sirenes'
-                  : 'Aperte qualquer botão no controle para começar'}
+                {challengesEnabled
+                  ? `No Desafio, o oponente escolhe o tema: acertou +${challengeBonus} pts, errou -1 pt!`
+                  : inputMode === 'keyboard'
+                    ? 'Aperte Enter para começar • Setas ← e → batem as sirenes'
+                    : 'Aperte qualquer botão no controle para começar'}
               </span>
+            </div>
+          )}
+
+          {phase === 'pick_challenge' && pendingChallenger !== null && (
+            <div className="center-ready-card challenge-picker-card animate-pop">
+              <span
+                className="buzzed-who-pill"
+                style={{ background: players[pendingChallenger].color }}
+              >
+                ⚡ DESAFIO DE {players[pendingChallenger].name.toUpperCase()}!
+              </span>
+              <h2>
+                Escolha o tema para {players[pendingChallenger === 0 ? 1 : 0].name} responder:
+              </h2>
+              <p>
+                Se acertar ganha <strong>+{challengeBonus} pontos</strong> • Se errar perde{' '}
+                <strong>1 ponto</strong>!
+              </p>
+
+              <div className="challenge-themes-grid">
+                {([1, 2, 3, 4] as ThemeId[]).map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    className="challenge-theme-btn"
+                    style={
+                      {
+                        '--theme-color': THEME_META[t].color,
+                        '--theme-dark': THEME_META[t].bgDark,
+                      } as React.CSSProperties
+                    }
+                    onClick={() => launchChallengeWithTheme(t)}
+                  >
+                    <ThemeBadgeIcon theme={t} />
+                    <strong>{THEME_META[t].name}</strong>
+                  </button>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                className="mini-pill-action"
+                onClick={() => {
+                  setPendingChallenger(null);
+                  setPhase('ready');
+                }}
+              >
+                Cancelar Desafio
+              </button>
             </div>
           )}
 
@@ -522,6 +708,13 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
               className="center-audio-card animate-card-in"
               style={{ '--theme-color': themeMeta.color, '--theme-dark': themeMeta.bgDark } as React.CSSProperties}
             >
+              {activeChallenge && (
+                <div className="active-challenge-banner">
+                  ⚡ DESAFIO! {players[activeChallenge.target].name.toUpperCase()} RESPONDE VALENDO +
+                  {activeChallenge.bonusPoints} PONTOS!
+                </div>
+              )}
+
               <div className="audio-theme-header">
                 <ThemeBadgeIcon theme={currentQuestion.tema} />
                 <div>
@@ -537,9 +730,11 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
               </div>
 
               <div className="listening-cta">
-                {isSpeaking
-                  ? '🔊 OUVINDO A PERGUNTA... BATA A SIRENE!'
-                  : '⚡ SIRENES LIBERADAS! QUEM SABE BATE PRIMEIRO!'}
+                {activeChallenge
+                  ? `⚡ SÓ ${players[activeChallenge.target].name.toUpperCase()} BATE A SIRENE PARA RESPONDER!`
+                  : isSpeaking
+                    ? '🔊 OUVINDO A PERGUNTA... BATA A SIRENE!'
+                    : '⚡ SIRENES LIBERADAS! QUEM SABE BATE PRIMEIRO!'}
               </div>
 
               <div className="listening-sub-actions">
@@ -571,12 +766,20 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
                 🚨 {players[buzzedPlayer].name.toUpperCase()} BATEU PRIMEIRO!
               </span>
 
+              {timeExpired && (
+                <div className="time-expired-banner">⏰ TEMPO ESGOTADO (5s)!</div>
+              )}
+
               <div className={`countdown-ring ${secondsLeft <= 2 ? 'countdown-danger' : ''}`}>
                 <span className="countdown-number">{secondsLeft}</span>
-                <span className="countdown-unit">SEGUNDOS</span>
+                <span className="countdown-unit">{timeExpired ? 'ESGOTADO' : 'SEGUNDOS'}</span>
               </div>
 
-              <p className="countdown-instruction">Áudio pausado! Responda em voz alta agora!</p>
+              <p className="countdown-instruction">
+                {timeExpired
+                  ? 'Tempo encerrado! Clique abaixo para revelar a resposta certa.'
+                  : 'Áudio pausado! Responda em voz alta agora!'}
+              </p>
 
               {voiceEnabled && (
                 <div className={`mic-live-box ${micActive ? 'mic-listening' : ''}`}>
@@ -586,13 +789,15 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
                       ? `⚠️ ${micError}`
                       : heardText
                         ? `Ouvido: "${heardText}"`
-                        : micActive
-                          ? 'Microfone ouvindo sua resposta...'
-                          : 'Aguardando microfone...'}
+                        : timeExpired
+                          ? 'Microfone encerrado.'
+                          : micActive
+                            ? 'Microfone ouvindo sua resposta...'
+                            : 'Aguardando microfone...'}
                   </span>
                 </div>
               )}
-              {!voiceEnabled && voiceSupported && (
+              {!voiceEnabled && !timeExpired && voiceSupported && (
                 <div className="mic-recap-pill">
                   Dica: ative <strong>Voz (Mic): ON</strong> no topo para validar automaticamente pelo microfone
                 </div>
@@ -601,10 +806,14 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
               <button
                 type="button"
                 className="action-btn-primary reveal-early-btn"
-                onClick={() => openJudgeScreen(false)}
+                onClick={() => openJudgeScreen(timeExpired)}
               >
                 <Eye size={20} />
-                <span>JÁ RESPONDEU — MOSTRAR RESPOSTA CERTA</span>
+                <span>
+                  {timeExpired
+                    ? 'MOSTRAR RESPOSTA CERTA'
+                    : 'JÁ RESPONDEU — MOSTRAR RESPOSTA CERTA'}
+                </span>
               </button>
             </div>
           )}
@@ -644,7 +853,10 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
                   <CheckCircle2 size={28} />
                   <div>
                     <strong>ACERTOU</strong>
-                    <span>+1 ponto</span>
+                    <span>
+                      +{activeChallenge ? activeChallenge.bonusPoints : 1}{' '}
+                      {activeChallenge ? 'pontos (Desafio!)' : 'ponto'}
+                    </span>
                   </div>
                 </button>
 
@@ -682,7 +894,7 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
           className={`siren-pedestal ${
             buzzedPlayer === 1
               ? 'siren-lit'
-              : buzzedPlayer === 0
+              : buzzedPlayer === 0 || (phase === 'listening' && activeChallenge?.target === 0)
                 ? 'siren-locked'
                 : phase === 'listening'
                   ? 'siren-armed'
@@ -694,7 +906,7 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
           <button
             type="button"
             className="siren-dome-btn"
-            disabled={phase !== 'listening'}
+            disabled={phase !== 'listening' || activeChallenge?.target === 0}
             onClick={() => triggerBuzzer(1)}
           >
             <div className="siren-beacon-rays" />
@@ -703,10 +915,12 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
               <span className="siren-dome-label">
                 {buzzedPlayer === 1
                   ? 'BATEU!'
-                  : buzzedPlayer === 0
+                  : buzzedPlayer === 0 || (phase === 'listening' && activeChallenge?.target === 0)
                     ? 'TRAVADO'
                     : phase === 'listening'
-                      ? 'BATER!'
+                      ? activeChallenge?.target === 1
+                        ? 'DESAFIADO!'
+                        : 'BATER!'
                       : 'PRONTO'}
               </span>
             </div>
@@ -718,7 +932,9 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
             <div className="pie-splat-badge animate-pop">🥧 TORTA NA CARA! -1</div>
           )}
           {phase === 'feedback' && feedbackState?.player === 1 && feedbackState.correct && (
-            <div className="point-plus-badge animate-pop">⚽ +1 PONTO!</div>
+            <div className="point-plus-badge animate-pop">
+              ⚽ +{activeChallenge ? activeChallenge.bonusPoints : 1} PTS!
+            </div>
           )}
         </div>
       </main>

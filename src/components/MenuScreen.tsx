@@ -37,6 +37,7 @@ interface MenuScreenProps {
   playerCount: number;
   inputMode: InputMode;
   x1TargetScore: 10 | 15 | 20;
+  x1ChallengesEnabled: boolean;
   descubraTargetScore: 15 | 25 | 40;
   muted: boolean;
   readOptionsAudio: boolean;
@@ -45,6 +46,7 @@ interface MenuScreenProps {
   onUpdatePlayer: (index: number, patch: Partial<PlayerConfig>) => void;
   onInputModeChange: (mode: InputMode) => void;
   onX1TargetChange: (target: 10 | 15 | 20) => void;
+  onToggleX1Challenges: () => void;
   onDescubraTargetChange: (target: 15 | 25 | 40) => void;
   onToggleMute: () => void;
   onToggleReadOptions: () => void;
@@ -64,6 +66,7 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
   playerCount,
   inputMode,
   x1TargetScore,
+  x1ChallengesEnabled,
   descubraTargetScore,
   muted,
   readOptionsAudio,
@@ -72,6 +75,7 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
   onUpdatePlayer,
   onInputModeChange,
   onX1TargetChange,
+  onToggleX1Challenges,
   onDescubraTargetChange,
   onToggleMute,
   onToggleReadOptions,
@@ -353,6 +357,31 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
                     {pts} pts
                   </button>
                 ))}
+              </div>
+            </div>
+            <div className="mode-config-row" onClick={(e) => e.stopPropagation()}>
+              <span className="config-label">
+                <Flame size={15} /> 3 Desafios (+{x1TargetScore === 10 ? 3 : x1TargetScore === 15 ? 5 : 7} pts):
+              </span>
+              <div className="segmented-btns">
+                <button
+                  type="button"
+                  className={x1ChallengesEnabled ? 'active' : ''}
+                  onClick={() => {
+                    if (!x1ChallengesEnabled) onToggleX1Challenges();
+                  }}
+                >
+                  ON
+                </button>
+                <button
+                  type="button"
+                  className={!x1ChallengesEnabled ? 'active' : ''}
+                  onClick={() => {
+                    if (x1ChallengesEnabled) onToggleX1Challenges();
+                  }}
+                >
+                  OFF
+                </button>
               </div>
             </div>
             <button

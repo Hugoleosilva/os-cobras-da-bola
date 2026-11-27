@@ -13,10 +13,11 @@ Jogo interativo de perguntas e respostas de futebol feito para jogar na **TV via
    - Os escudos aparecem um a um (*"Eu iniciei no..."*). **Quanto menos escudos precisarem, mais pontos você ganha!**
    - Bata a sirene no joystick ou teclado para responder em 5 segundos. Meta configurável (**15, 25 ou 40 pontos**).
 
-3. **🚨 X1 (Passa ou Repassa / Torta na Cara):**
+3. **🚨 X1 (Passa ou Repassa / Torta na Cara + 3 Desafios):**
    - Meta configurável (**10, 15 ou 20 pontos**), de 1 em 1.
    - A pergunta toca em **áudio sem mostrar as alternativas**.
-   - **Sirenes luminosas estilo game show** + **Placar Eletrônico LED**: quem bater primeiro pausa o áudio e tem **5 segundos** para responder; o adversário confirma **Acertou (+1)** ou **Errou / Estourou (-1)**.
+   - **Sirenes luminosas estilo game show** + **Placar Eletrônico LED**: quem bater primeiro pausa o áudio e tem **5 segundos** para responder; ao estourar os 5s a resposta permanece oculta até clicar para revelar; o adversário confirma **Acertou (+1)** ou **Errou / Estourou (-1)**.
+   - **3 Desafios por jogador (`⚡ 3/3`):** cada jogador pode desafiar o oponente escolhendo 1 dos 4 temas — se o desafiado errar perde **1 ponto**, se acertar ganha bônus conforme a meta (**+3** na meta 10, **+5** na meta 15 ou **+7** na meta 20!).
 
 ---
 
@@ -24,7 +25,7 @@ Jogo interativo de perguntas e respostas de futebol feito para jogar na **TV via
 
 1. Conecte o notebook à TV com o cabo HDMI e pareie os **joysticks Bluetooth** no Windows.
 2. Dê dois cliques em **`jogar.bat`** (ou rode `npm run dev` no terminal).
-3. Abra `http://localhost:5173` no navegador e clique em **Tela Cheia TV** (ou aperte `F11`).
+3. Abra `http://localhost:5174` no navegador e clique em **Tela Cheia TV** (ou aperte `F11`).
 
 ---
 

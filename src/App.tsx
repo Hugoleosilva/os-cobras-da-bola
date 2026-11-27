@@ -59,6 +59,7 @@ export default function App() {
   const [playerCount, setPlayerCount] = useState<number>(2);
   const [inputMode, setInputMode] = useState<InputMode>('joystick');
   const [x1TargetScore, setX1TargetScore] = useState<10 | 15 | 20>(10);
+  const [x1ChallengesEnabled, setX1ChallengesEnabled] = useState<boolean>(true);
   const [descubraTargetScore, setDescubraTargetScore] = useState<15 | 25 | 40>(25);
   const [muted, setMuted] = useState(false);
   const [readOptionsAudio, setReadOptionsAudio] = useState(true);
@@ -244,6 +245,7 @@ export default function App() {
         questions={questions}
         players={x1Players}
         targetScore={x1TargetScore}
+        challengesEnabled={x1ChallengesEnabled}
         inputMode={inputMode}
         muted={muted}
         lastGamepadEvent={lastGamepadEvent}
@@ -278,6 +280,7 @@ export default function App() {
       playerCount={playerCount}
       inputMode={inputMode}
       x1TargetScore={x1TargetScore}
+      x1ChallengesEnabled={x1ChallengesEnabled}
       descubraTargetScore={descubraTargetScore}
       muted={muted}
       readOptionsAudio={readOptionsAudio}
@@ -286,6 +289,7 @@ export default function App() {
       onUpdatePlayer={handleUpdatePlayer}
       onInputModeChange={setInputMode}
       onX1TargetChange={setX1TargetScore}
+      onToggleX1Challenges={() => setX1ChallengesEnabled((v) => !v)}
       onDescubraTargetChange={setDescubraTargetScore}
       onToggleMute={toggleMute}
       onToggleReadOptions={() => setReadOptionsAudio((v) => !v)}

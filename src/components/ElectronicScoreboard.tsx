@@ -90,6 +90,7 @@ interface X1ElectronicBannerProps {
   targetScore: number;
   litPlayer?: 0 | 1 | null;
   modeSubtitle?: string;
+  challengesLeft?: [number, number] | null;
 }
 
 export const X1ElectronicBanner: React.FC<X1ElectronicBannerProps> = ({
@@ -98,6 +99,7 @@ export const X1ElectronicBanner: React.FC<X1ElectronicBannerProps> = ({
   targetScore,
   litPlayer = null,
   modeSubtitle,
+  challengesLeft = null,
 }) => {
   const p0Pct = Math.min(100, (scores[0] / targetScore) * 100);
   const p1Pct = Math.min(100, (scores[1] / targetScore) * 100);
@@ -112,7 +114,17 @@ export const X1ElectronicBanner: React.FC<X1ElectronicBannerProps> = ({
         >
           <PlayerAvatar player={players[0]} size={76} active={litPlayer === 0} />
           <div className="eb-player-name-block">
-            <span className="eb-arcade-name eb-name-left">{players[0].name}</span>
+            <div className="eb-name-row">
+              <span className="eb-arcade-name eb-name-left">{players[0].name}</span>
+              {challengesLeft && (
+                <span
+                  className={`challenge-counter-pill ${challengesLeft[0] === 0 ? 'depleted' : ''}`}
+                  title="Desafios restantes"
+                >
+                  ⚡ {challengesLeft[0]}/3
+                </span>
+              )}
+            </div>
             <div className="eb-mini-bar">
               <div className="eb-mini-bar-fill" style={{ width: `${p0Pct}%`, background: players[0].color }} />
             </div>
@@ -124,7 +136,17 @@ export const X1ElectronicBanner: React.FC<X1ElectronicBannerProps> = ({
           style={{ '--p-color': players[1].color } as React.CSSProperties}
         >
           <div className="eb-player-name-block eb-align-right">
-            <span className="eb-arcade-name eb-name-right">{players[1].name}</span>
+            <div className="eb-name-row eb-name-row-right">
+              {challengesLeft && (
+                <span
+                  className={`challenge-counter-pill ${challengesLeft[1] === 0 ? 'depleted' : ''}`}
+                  title="Desafios restantes"
+                >
+                  ⚡ {challengesLeft[1]}/3
+                </span>
+              )}
+              <span className="eb-arcade-name eb-name-right">{players[1].name}</span>
+            </div>
             <div className="eb-mini-bar">
               <div className="eb-mini-bar-fill" style={{ width: `${p1Pct}%`, background: players[1].color }} />
             </div>

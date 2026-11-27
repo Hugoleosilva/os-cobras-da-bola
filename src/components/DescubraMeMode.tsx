@@ -278,12 +278,14 @@ export const DescubraMeMode: React.FC<DescubraMeModeProps> = ({
             window.clearInterval(countdownRef.current);
             countdownRef.current = null;
           }
+          voiceRecognizer.stop();
+          setMicActive(false);
+          setTimeExpired(true);
           soundEngine.playTimeUp();
-          openJudgeScreen(true);
         }
       }, 1000);
     },
-    [phase, voiceEnabled, currentMystery, pointsAtStake, targetScore, openJudgeScreen, startRound]
+    [phase, voiceEnabled, currentMystery, pointsAtStake, targetScore, startRound]
   );
 
   const submitJudgement = useCallback(
@@ -364,9 +366,10 @@ export const DescubraMeMode: React.FC<DescubraMeModeProps> = ({
     if (phase === 'answering') {
       if (
         action === 'START' ||
+        (timeExpired && action === 'BUZZ') ||
         (buzzedPlayer !== null && owner !== null && owner !== buzzedPlayer && action === 'BUZZ')
       ) {
-        openJudgeScreen(false);
+        openJudgeScreen(timeExpired);
       }
       return;
     }
@@ -390,6 +393,7 @@ export const DescubraMeMode: React.FC<DescubraMeModeProps> = ({
     phase,
     buzzedPlayer,
     judgeFocus,
+    timeExpired,
     resolvePlayerForGamepad,
     startRound,
     handleRevealNextCrest,
@@ -423,7 +427,7 @@ export const DescubraMeMode: React.FC<DescubraMeModeProps> = ({
         }
       } else if (phase === 'answering' && (key === 'enter' || key === ' ')) {
         e.preventDefault();
-        openJudgeScreen(false);
+        openJudgeScreen(timeExpired);
       } else if (phase === 'judging') {
         if (key === 'arrowleft' || key === 'arrowup') {
           e.preventDefault();
@@ -440,7 +444,7 @@ export const DescubraMeMode: React.FC<DescubraMeModeProps> = ({
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [phase, judgeFocus, startRound, triggerBuzzer, handleRevealNextCrest, openJudgeScreen, submitJudgement]);
+  }, [phase, judgeFocus, timeExpired, startRound, triggerBuzzer, handleRevealNextCrest, openJudgeScreen, submitJudgement]);
 
   const judgePlayerIndex: 0 | 1 | null = buzzedPlayer === null ? null : buzzedPlayer === 0 ? 1 : 0;
   const hasMoreCrests = currentMystery ? revealedCount < currentMystery.clubes.length : false;
@@ -679,12 +683,20 @@ export const DescubraMeMode: React.FC<DescubraMeModeProps> = ({
                 🚨 {players[buzzedPlayer].name.toUpperCase()} BATEU! (VALENDO +{pointsAtStake} PTS)
               </span>
 
+              {timeExpired && (
+                <div className="time-expired-banner">⏰ TEMPO ESGOTADO (5s)!</div>
+              )}
+
               <div className={`countdown-ring ${secondsLeft <= 2 ? 'countdown-danger' : ''}`}>
                 <span className="countdown-number">{secondsLeft}</span>
-                <span className="countdown-unit">SEGUNDOS</span>
+                <span className="countdown-unit">{timeExpired ? 'ESGOTADO' : 'SEGUNDOS'}</span>
               </div>
 
-              <p className="countdown-instruction">Fale o nome do jogador em voz alta!</p>
+              <p className="countdown-instruction">
+                {timeExpired
+                  ? 'Tempo encerrado! Clique abaixo para revelar o jogador.'
+                  : 'Fale o nome do jogador em voz alta!'}
+              </p>
 
               {voiceEnabled && (
                 <div className={`mic-live-box ${micActive ? 'mic-listening' : ''}`}>
@@ -694,13 +706,15 @@ export const DescubraMeMode: React.FC<DescubraMeModeProps> = ({
                       ? `⚠️ ${micError}`
                       : heardText
                         ? `Ouvido: "${heardText}"`
-                        : micActive
-                          ? 'Microfone ouvindo sua resposta...'
-                          : 'Aguardando microfone...'}
+                        : timeExpired
+                          ? 'Microfone encerrado.'
+                          : micActive
+                            ? 'Microfone ouvindo sua resposta...'
+                            : 'Aguardando microfone...'}
                   </span>
                 </div>
               )}
-              {!voiceEnabled && voiceSupported && (
+              {!voiceEnabled && !timeExpired && voiceSupported && (
                 <div className="mic-recap-pill">
                   Dica: ative <strong>Voz (Mic): ON</strong> no topo para validar automaticamente pelo microfone
                 </div>
@@ -709,10 +723,12 @@ export const DescubraMeMode: React.FC<DescubraMeModeProps> = ({
               <button
                 type="button"
                 className="action-btn-primary reveal-early-btn"
-                onClick={() => openJudgeScreen(false)}
+                onClick={() => openJudgeScreen(timeExpired)}
               >
                 <Eye size={20} />
-                <span>JÁ RESPONDEU — REVELAR JOGADOR</span>
+                <span>
+                  {timeExpired ? 'REVELAR JOGADOR' : 'JÁ RESPONDEU — REVELAR JOGADOR'}
+                </span>
               </button>
             </div>
           )}
