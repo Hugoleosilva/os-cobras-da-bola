@@ -1,10 +1,8 @@
 /**
- * Gerador opcional de áudios MP3 em lote para as perguntas de "Os Cobras da Bola".
+ * Gerador opcional de áudios MP3 em lote com voz de apresentador/locutor PT-BR
+ * para todas as perguntas de "Os Cobras da Bola".
  *
- * O jogo JÁ lê todas as perguntas automaticamente em português no navegador,
- * mas se você quiser arquivos .mp3 pré-gravados com voz neural em public/audios/,
- * basta instalar o pacote `msedge-tts` e rodar:
- *
+ * Uso:
  *   npm install -D msedge-tts
  *   npm run gerar-audios
  */
@@ -18,6 +16,10 @@ const rootDir = path.resolve(__dirname, '..');
 const jsonPath = path.join(rootDir, 'public', 'perguntas.json');
 const audiosDir = path.join(rootDir, 'public', 'audios');
 
+// Voz masculina expressiva estilo apresentador de TV / locutor esportivo em PT-BR:
+// Outras opções ótimas: 'pt-BR-FabioNeural', 'pt-BR-JulioNeural', 'pt-BR-NicolauNeural'
+const VOICE_NAME = process.env.VOICE || 'pt-BR-AntonioNeural';
+
 async function main() {
   let MsEdgeTTS;
   let OUTPUT_FORMAT;
@@ -26,7 +28,7 @@ async function main() {
     MsEdgeTTS = mod.MsEdgeTTS;
     OUTPUT_FORMAT = mod.OUTPUT_FORMAT;
   } catch {
-    console.error('\n[AVISO] Para gerar os MP3 com voz neural gratuita, instale primeiro:');
+    console.error('\n[AVISO] Para gerar os MP3 com voz neural de apresentador, instale primeiro:');
     console.error('  npm install -D msedge-tts');
     console.error('\nDepois execute novamente: npm run gerar-audios\n');
     process.exit(1);
@@ -39,9 +41,9 @@ async function main() {
   await fs.mkdir(audiosDir, { recursive: true });
 
   const tts = new MsEdgeTTS();
-  await tts.setMetadata('pt-BR-AntonioNeural', OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
+  await tts.setMetadata(VOICE_NAME, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
 
-  console.log(`Gerando áudios em PT-BR para ${perguntas.length} cartas...`);
+  console.log(`Gerando áudios em PT-BR (${VOICE_NAME}) para ${perguntas.length} cartas...`);
   let created = 0;
   let skipped = 0;
 
@@ -56,11 +58,11 @@ async function main() {
       skipped++;
       continue;
     } catch {
-      // Arquivo ainda não existe, vamos gerar
+      // gerar
     }
 
     const spokenText = String(item.pergunta).replace(/\s*->\s*/g, ', depois ');
-    const { audioStream } = tts.toStream(spokenText);
+    const { audioStream } = tts.toStream(spokenText, { rate: '+6%', pitch: '+3Hz' });
     const chunks = [];
     for await (const chunk of audioStream) {
       chunks.push(chunk);

@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
-  ControllerLayout,
+  DescubraMeBank,
+  DescubraMePlayer,
   GameMode,
+  InputMode,
   PLAYER_PRESETS,
   PlayerConfig,
   Question,
@@ -12,28 +14,54 @@ import { soundEngine } from './utils/sound';
 import { MenuScreen } from './components/MenuScreen';
 import { BoardMode } from './components/BoardMode';
 import { BuzzerMode } from './components/BuzzerMode';
+import { DescubraMeMode } from './components/DescubraMeMode';
 import { CardsManager } from './components/CardsManager';
 
 const CUSTOM_CARDS_KEY = 'cobras_da_bola_custom_cards_v1';
+const SAVED_PLAYERS_KEY = 'cobras_da_bola_players_v2';
 
 const DEFAULT_PLAYERS: PlayerConfig[] = [
-  { ...PLAYER_PRESETS[0], name: 'Jogador 1', gamepadIndex: 0 },
-  { ...PLAYER_PRESETS[1], name: 'Jogador 2', gamepadIndex: 1 },
-  { ...PLAYER_PRESETS[2], name: 'Jogador 3', gamepadIndex: null },
-  { ...PLAYER_PRESETS[3], name: 'Jogador 4', gamepadIndex: null },
+  { ...PLAYER_PRESETS[0], name: 'Jogador 1', gamepadIndex: 0, avatarDataUrl: null },
+  { ...PLAYER_PRESETS[1], name: 'Jogador 2', gamepadIndex: 1, avatarDataUrl: null },
+  { ...PLAYER_PRESETS[2], name: 'Jogador 3', gamepadIndex: null, avatarDataUrl: null },
+  { ...PLAYER_PRESETS[3], name: 'Jogador 4', gamepadIndex: null, avatarDataUrl: null },
 ];
+
+function loadSavedPlayers(): PlayerConfig[] {
+  try {
+    const raw = localStorage.getItem(SAVED_PLAYERS_KEY);
+    if (!raw) return DEFAULT_PLAYERS;
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || parsed.length < 4) return DEFAULT_PLAYERS;
+    return DEFAULT_PLAYERS.map((def, idx) => ({
+      ...def,
+      name: typeof parsed[idx]?.name === 'string' && parsed[idx].name.trim() ? parsed[idx].name : def.name,
+      gamepadIndex:
+        parsed[idx]?.gamepadIndex === null || typeof parsed[idx]?.gamepadIndex === 'number'
+          ? parsed[idx].gamepadIndex
+          : def.gamepadIndex,
+      avatarDataUrl:
+        typeof parsed[idx]?.avatarDataUrl === 'string' ? parsed[idx].avatarDataUrl : null,
+    }));
+  } catch {
+    return DEFAULT_PLAYERS;
+  }
+}
 
 export default function App() {
   const [mode, setMode] = useState<GameMode>('menu');
   const [questions, setQuestions] = useState<Question[]>([]);
   const [defaultQuestions, setDefaultQuestions] = useState<Question[]>([]);
+  const [descubraRoster, setDescubraRoster] = useState<DescubraMePlayer[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const [players, setPlayers] = useState<PlayerConfig[]>(DEFAULT_PLAYERS);
+  const [players, setPlayers] = useState<PlayerConfig[]>(loadSavedPlayers);
   const [playerCount, setPlayerCount] = useState<number>(2);
-  const [controllerLayout, setControllerLayout] = useState<ControllerLayout>('playstation');
-  const [buzzerTargetScore, setBuzzerTargetScore] = useState<10 | 15 | 20>(10);
+  const [inputMode, setInputMode] = useState<InputMode>('joystick');
+  const [x1TargetScore, setX1TargetScore] = useState<10 | 15 | 20>(10);
+  const [descubraTargetScore, setDescubraTargetScore] = useState<15 | 25 | 40>(25);
   const [muted, setMuted] = useState(false);
+  const [readOptionsAudio, setReadOptionsAudio] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   const [lastGamepadEvent, setLastGamepadEvent] = useState<GamepadPressEvent | null>(null);
@@ -48,22 +76,35 @@ export default function App() {
 
   const gamepads = useGamepads(handleGamepadPress);
 
-  // Limpa o brilho do controle testado no menu após 800ms
   useEffect(() => {
     if (lastPressedPad === null) return;
     const t = window.setTimeout(() => setLastPressedPad(null), 800);
     return () => window.clearTimeout(t);
   }, [lastPressedPad, gamepadEventSeq]);
 
-  // Carrega o perguntas.json padrão + cartas importadas salvas localmente
+  // Salva nomes e avatares personalizados no localStorage
+  useEffect(() => {
+    try {
+      localStorage.setItem(SAVED_PLAYERS_KEY, JSON.stringify(players));
+    } catch {
+      // ignore quota
+    }
+  }, [players]);
+
+  // Carrega perguntas.json + descubra-me.json
   useEffect(() => {
     let active = true;
-    fetch('/perguntas.json')
-      .then((res) => res.json())
-      .then((bank: QuestionBank) => {
+    Promise.all([
+      fetch('/perguntas.json').then((r) => r.json() as Promise<QuestionBank>),
+      fetch('/descubra-me.json')
+        .then((r) => r.json() as Promise<DescubraMeBank>)
+        .catch(() => ({ jogadores: [] })),
+    ])
+      .then(([bank, descubraBank]) => {
         if (!active) return;
         const base = bank.perguntas || [];
         setDefaultQuestions(base);
+        setDescubraRoster(descubraBank.jogadores || []);
 
         try {
           const saved = localStorage.getItem(CUSTOM_CARDS_KEY);
@@ -76,7 +117,7 @@ export default function App() {
             }
           }
         } catch {
-          // ignore corrupted storage
+          // ignore
         }
 
         setQuestions(base);
@@ -86,7 +127,6 @@ export default function App() {
         if (active) setLoading(false);
       });
 
-    // Pré-carrega lista de vozes do SpeechSynthesis
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.getVoices();
     }
@@ -96,7 +136,6 @@ export default function App() {
     };
   }, []);
 
-  // Acompanha mudança de tela cheia
   useEffect(() => {
     const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
     document.addEventListener('fullscreenchange', onFsChange);
@@ -135,7 +174,7 @@ export default function App() {
     try {
       localStorage.setItem(CUSTOM_CARDS_KEY, JSON.stringify(next));
     } catch {
-      // ignore storage quota
+      // ignore
     }
   };
 
@@ -156,7 +195,6 @@ export default function App() {
   if (mode === 'board') {
     const boardPlayers = players.slice(0, playerCount).map((p) => ({
       ...p,
-      // No modo tabuleiro, se não houver controles suficientes conectados, permite qualquer controle/teclado
       gamepadIndex: gamepads.length >= playerCount ? p.gamepadIndex : null,
     }));
 
@@ -164,7 +202,29 @@ export default function App() {
       <BoardMode
         questions={questions}
         players={boardPlayers}
-        controllerLayout={controllerLayout}
+        inputMode={inputMode}
+        muted={muted}
+        readOptionsAudio={readOptionsAudio}
+        lastGamepadEvent={lastGamepadEvent}
+        gamepadEventSeq={gamepadEventSeq}
+        onToggleMute={toggleMute}
+        onToggleReadOptions={() => setReadOptionsAudio((v) => !v)}
+        onExit={() => {
+          soundEngine.stopNarration();
+          setMode('menu');
+        }}
+      />
+    );
+  }
+
+  if (mode === 'descubra') {
+    const x1Players: [PlayerConfig, PlayerConfig] = [players[0], players[1]];
+    return (
+      <DescubraMeMode
+        roster={descubraRoster}
+        players={x1Players}
+        targetScore={descubraTargetScore}
+        inputMode={inputMode}
         muted={muted}
         lastGamepadEvent={lastGamepadEvent}
         gamepadEventSeq={gamepadEventSeq}
@@ -177,13 +237,14 @@ export default function App() {
     );
   }
 
-  if (mode === 'buzzer') {
+  if (mode === 'x1') {
     const x1Players: [PlayerConfig, PlayerConfig] = [players[0], players[1]];
     return (
       <BuzzerMode
         questions={questions}
         players={x1Players}
-        targetScore={buzzerTargetScore}
+        targetScore={x1TargetScore}
+        inputMode={inputMode}
         muted={muted}
         lastGamepadEvent={lastGamepadEvent}
         gamepadEventSeq={gamepadEventSeq}
@@ -210,22 +271,28 @@ export default function App() {
   return (
     <MenuScreen
       questions={questions}
+      descubraCount={descubraRoster.length}
       gamepads={gamepads}
       lastPressedPad={lastPressedPad}
       players={players}
       playerCount={playerCount}
-      controllerLayout={controllerLayout}
-      buzzerTargetScore={buzzerTargetScore}
+      inputMode={inputMode}
+      x1TargetScore={x1TargetScore}
+      descubraTargetScore={descubraTargetScore}
       muted={muted}
+      readOptionsAudio={readOptionsAudio}
       isFullscreen={isFullscreen}
       onPlayerCountChange={setPlayerCount}
       onUpdatePlayer={handleUpdatePlayer}
-      onControllerLayoutChange={setControllerLayout}
-      onBuzzerTargetChange={setBuzzerTargetScore}
+      onInputModeChange={setInputMode}
+      onX1TargetChange={setX1TargetScore}
+      onDescubraTargetChange={setDescubraTargetScore}
       onToggleMute={toggleMute}
+      onToggleReadOptions={() => setReadOptionsAudio((v) => !v)}
       onToggleFullscreen={toggleFullscreen}
       onStartBoard={() => setMode('board')}
-      onStartBuzzer={() => setMode('buzzer')}
+      onStartDescubra={() => setMode('descubra')}
+      onStartX1={() => setMode('x1')}
       onOpenCards={() => setMode('cards')}
     />
   );

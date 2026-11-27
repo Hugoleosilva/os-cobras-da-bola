@@ -1,17 +1,9 @@
 import React from 'react';
 import { Trophy, Volume2 } from 'lucide-react';
-import {
-  ControllerLayout,
-  OPTION_BUTTON_LABELS,
-  OptionKey,
-  Question,
-  THEME_META,
-  ThemeId,
-} from '../types';
+import { OptionKey, Question, THEME_META, ThemeId } from '../types';
 
 interface QuestionCardProps {
   question: Question;
-  controllerLayout: ControllerLayout;
   selectedOption: OptionKey | null;
   focusedIndex: number;
   revealed: boolean;
@@ -25,7 +17,6 @@ const OPTION_KEYS: OptionKey[] = ['A', 'B', 'C', 'D'];
 
 export function ThemeBadgeIcon({ theme }: { theme: ThemeId }) {
   if (theme === 1) {
-    // Bandeira do Brasil estilizada (Futebol Nacional)
     return (
       <svg viewBox="0 0 48 48" className="theme-icon-svg">
         <circle cx="24" cy="24" r="22" fill="#16a34a" stroke="#fff" strokeWidth="3" />
@@ -36,26 +27,27 @@ export function ThemeBadgeIcon({ theme }: { theme: ThemeId }) {
     );
   }
   if (theme === 2) {
-    // Bola + chuteira / estrela (Futebol Internacional)
     return (
       <svg viewBox="0 0 48 48" className="theme-icon-svg">
         <circle cx="24" cy="24" r="22" fill="#dc2626" stroke="#fff" strokeWidth="3" />
         <circle cx="24" cy="25" r="12" fill="#fff" stroke="#111827" strokeWidth="1.8" />
         <polygon points="24,18 29,22 27,28 21,28 19,22" fill="#111827" />
-        <path d="M24 13 L24 18 M34 21 L29 22 M31 33 L27 28 M17 33 L21 28 M14 21 L19 22" stroke="#111827" strokeWidth="1.6" />
+        <path
+          d="M24 13 L24 18 M34 21 L29 22 M31 33 L27 28 M17 33 L21 28 M14 21 L19 22"
+          stroke="#111827"
+          strokeWidth="1.6"
+        />
         <path d="M14 13 Q24 7 34 13" stroke="#facc15" strokeWidth="2.6" fill="none" strokeLinecap="round" />
       </svg>
     );
   }
   if (theme === 3) {
-    // Troféu (Futebol de Seleções)
     return (
       <div className="theme-icon-trophy">
         <Trophy size={26} color="#78350f" fill="#fde047" strokeWidth={2.3} />
       </div>
     );
   }
-  // Placar 2:1 (Pontos Corridos)
   return (
     <svg viewBox="0 0 48 48" className="theme-icon-svg">
       <circle cx="24" cy="24" r="22" fill="#0284c7" stroke="#fff" strokeWidth="3" />
@@ -69,7 +61,6 @@ export function ThemeBadgeIcon({ theme }: { theme: ThemeId }) {
 
 export const QuestionCard: React.FC<QuestionCardProps> = ({
   question,
-  controllerLayout,
   selectedOption,
   focusedIndex,
   revealed,
@@ -79,7 +70,6 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   hideOptions = false,
 }) => {
   const meta = THEME_META[question.tema];
-  const btnMap = OPTION_BUTTON_LABELS[controllerLayout];
 
   return (
     <div
@@ -93,7 +83,6 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         } as React.CSSProperties
       }
     >
-      {/* Cabeçalho fiel à carta física */}
       <div className="quiz-card-header">
         <div className="quiz-card-badge-wrap">
           <ThemeBadgeIcon theme={question.tema} />
@@ -119,7 +108,6 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         </div>
       </div>
 
-      {/* Corpo degradê na cor do tema */}
       <div className="quiz-card-body">
         <p className="quiz-card-question">{question.pergunta}</p>
 
@@ -139,8 +127,6 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                 stateClass = 'option-focused';
               }
 
-              const padBtn = btnMap[key];
-
               return (
                 <button
                   key={key}
@@ -151,12 +137,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                 >
                   <span className="quiz-option-letter">{key}</span>
                   <span className="quiz-option-text">{question.opcoes[key]}</span>
-                  <span
-                    className="quiz-option-gamepad-pill"
-                    style={{ borderColor: padBtn.color, color: padBtn.color }}
-                  >
-                    {padBtn.symbol}
-                  </span>
+                  {isFocused && <span className="quiz-option-confirm-pill">CONFIRMAR</span>}
                 </button>
               );
             })}

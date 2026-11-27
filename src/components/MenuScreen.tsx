@@ -1,19 +1,24 @@
 import React, { useState } from 'react';
 import {
+  Camera,
   Dices,
   Flame,
   Gamepad2,
+  Keyboard,
   Layers,
   Maximize,
+  MessageSquareText,
   Minimize,
   Play,
+  Shield,
   Users,
   Volume2,
   VolumeX,
+  X,
   Zap,
 } from 'lucide-react';
 import {
-  ControllerLayout,
+  InputMode,
   PlayerConfig,
   Question,
   THEME_META,
@@ -21,49 +26,63 @@ import {
 } from '../types';
 import { ConnectedGamepad } from '../hooks/useGamepads';
 import { soundEngine } from '../utils/sound';
+import { PlayerAvatar, resizeAvatarFile } from './PlayerAvatar';
 
 interface MenuScreenProps {
   questions: Question[];
+  descubraCount: number;
   gamepads: ConnectedGamepad[];
   lastPressedPad: number | null;
   players: PlayerConfig[];
   playerCount: number;
-  controllerLayout: ControllerLayout;
-  buzzerTargetScore: 10 | 15 | 20;
+  inputMode: InputMode;
+  x1TargetScore: 10 | 15 | 20;
+  descubraTargetScore: 15 | 25 | 40;
   muted: boolean;
+  readOptionsAudio: boolean;
   isFullscreen: boolean;
   onPlayerCountChange: (count: number) => void;
   onUpdatePlayer: (index: number, patch: Partial<PlayerConfig>) => void;
-  onControllerLayoutChange: (layout: ControllerLayout) => void;
-  onBuzzerTargetChange: (target: 10 | 15 | 20) => void;
+  onInputModeChange: (mode: InputMode) => void;
+  onX1TargetChange: (target: 10 | 15 | 20) => void;
+  onDescubraTargetChange: (target: 15 | 25 | 40) => void;
   onToggleMute: () => void;
+  onToggleReadOptions: () => void;
   onToggleFullscreen: () => void;
   onStartBoard: () => void;
-  onStartBuzzer: () => void;
+  onStartDescubra: () => void;
+  onStartX1: () => void;
   onOpenCards: () => void;
 }
 
 export const MenuScreen: React.FC<MenuScreenProps> = ({
   questions,
+  descubraCount,
   gamepads,
   lastPressedPad,
   players,
   playerCount,
-  controllerLayout,
-  buzzerTargetScore,
+  inputMode,
+  x1TargetScore,
+  descubraTargetScore,
   muted,
+  readOptionsAudio,
   isFullscreen,
   onPlayerCountChange,
   onUpdatePlayer,
-  onControllerLayoutChange,
-  onBuzzerTargetChange,
+  onInputModeChange,
+  onX1TargetChange,
+  onDescubraTargetChange,
   onToggleMute,
+  onToggleReadOptions,
   onToggleFullscreen,
   onStartBoard,
-  onStartBuzzer,
+  onStartDescubra,
+  onStartX1,
   onOpenCards,
 }) => {
-  const [selectedTab, setSelectedTab] = useState<'board' | 'buzzer'>('board');
+  const [selectedTab, setSelectedTab] = useState<'board' | 'descubra' | 'x1'>('board');
+  const [editingAvatarIdx, setEditingAvatarIdx] = useState<number | null>(null);
 
   const countsByTheme: Record<ThemeId, number> = {
     1: questions.filter((q) => q.tema === 1).length,
@@ -72,51 +91,68 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
     4: questions.filter((q) => q.tema === 4).length,
   };
 
-  const activePlayers = selectedTab === 'buzzer' ? players.slice(0, 2) : players.slice(0, playerCount);
+  const isTwoPlayerMode = selectedTab === 'x1' || selectedTab === 'descubra';
+  const activePlayers = isTwoPlayerMode ? players.slice(0, 2) : players.slice(0, playerCount);
+
+  const handleAvatarUpload = async (idx: number, e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const dataUrl = await resizeAvatarFile(file);
+      onUpdatePlayer(idx, { avatarDataUrl: dataUrl });
+      setEditingAvatarIdx(null);
+    } catch {
+      // ignore invalid file
+    } finally {
+      e.target.value = '';
+    }
+  };
 
   return (
     <div className="menu-shell">
-      {/* Barra superior */}
+      {/* Barra superior limpa e sem repetição */}
       <header className="tv-topbar">
         <div className="topbar-left">
-          <div className="gamepad-status-pill">
-            <Gamepad2 size={18} />
-            <span>
-              {gamepads.length === 0
-                ? 'Nenhum joystick detectado (aperte um botão ou use o teclado)'
-                : `${gamepads.length} joystick${gamepads.length > 1 ? 's' : ''} Bluetooth pronto${gamepads.length > 1 ? 's' : ''}`}
-            </span>
+          <div className="layout-toggle">
+            <button
+              type="button"
+              className={inputMode === 'joystick' ? 'active' : ''}
+              onClick={() => onInputModeChange('joystick')}
+            >
+              <Gamepad2 size={15} /> Joystick
+            </button>
+            <button
+              type="button"
+              className={inputMode === 'keyboard' ? 'active' : ''}
+              onClick={() => onInputModeChange('keyboard')}
+            >
+              <Keyboard size={15} /> Teclado
+            </button>
           </div>
+
           {gamepads.map((gp) => (
             <span
               key={gp.index}
               className={`pad-chip ${lastPressedPad === gp.index ? 'pad-chip-active' : ''}`}
             >
-              P{gp.index + 1}: {gp.label}
+              J{gp.index + 1} conectado
             </span>
           ))}
         </div>
 
         <div className="topbar-right">
-          <div className="layout-toggle">
-            <button
-              type="button"
-              className={controllerLayout === 'playstation' ? 'active' : ''}
-              onClick={() => onControllerLayoutChange('playstation')}
-            >
-              PS □ △ ○ ✕
-            </button>
-            <button
-              type="button"
-              className={controllerLayout === 'xbox' ? 'active' : ''}
-              onClick={() => onControllerLayoutChange('xbox')}
-            >
-              Xbox X Y B A
-            </button>
-          </div>
+          <button
+            type="button"
+            className={`icon-pill-btn ${readOptionsAudio ? 'pill-active-green' : ''}`}
+            onClick={onToggleReadOptions}
+            title="Ativar ou desativar leitura em áudio das opções A, B, C, D"
+          >
+            <MessageSquareText size={16} />
+            <span>Áudio Opções: {readOptionsAudio ? 'ON' : 'OFF'}</span>
+          </button>
 
           <button type="button" className="icon-pill-btn" onClick={onOpenCards}>
-            <Layers size={18} />
+            <Layers size={16} />
             <span>Cartas ({questions.length})</span>
           </button>
 
@@ -126,7 +162,7 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
             onClick={onToggleMute}
             title={muted ? 'Ativar som' : 'Silenciar'}
           >
-            {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+            {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
           </button>
 
           <button
@@ -135,8 +171,8 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
             onClick={onToggleFullscreen}
             title="Tela Cheia na TV"
           >
-            {isFullscreen ? <Minimize size={18} /> : <Maximize size={18} />}
-            <span>{isFullscreen ? 'Sair Tela Cheia' : 'Tela Cheia TV'}</span>
+            {isFullscreen ? <Minimize size={16} /> : <Maximize size={16} />}
+            <span>{isFullscreen ? 'Sair' : 'Tela Cheia'}</span>
           </button>
         </div>
       </header>
@@ -148,7 +184,7 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
           <div className="hero-crest">
             <div className="crest-ball">⚽</div>
             <div className="crest-titles">
-              <span className="crest-eyebrow">QUIZ DE FUTEBOL NA TV</span>
+              <span className="crest-eyebrow">QUIZ DE FUTEBOL NA TV • JOYSTICK & TECLADO</span>
               <h1 className="crest-name">OS COBRAS DA BOLA</h1>
             </div>
           </div>
@@ -168,8 +204,9 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
           </div>
         </section>
 
-        {/* Escolha dos 2 Modos */}
-        <section className="modes-grid">
+        {/* Escolha dos 3 Modos Oficiais: TABULEIRO, DESCUBRA-ME e X1 */}
+        <section className="modes-grid modes-grid-3">
+          {/* MODO 1: TABULEIRO */}
           <div
             className={`mode-card mode-board ${selectedTab === 'board' ? 'mode-selected' : ''}`}
             onClick={() => {
@@ -179,20 +216,20 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
           >
             <div className="mode-card-top">
               <div className="mode-icon-box board-icon">
-                <Dices size={34} />
+                <Dices size={32} />
               </div>
               <div>
-                <span className="mode-badge">MODO 1 • 2 A 4 JOGADORES</span>
-                <h2>Modo Tabuleiro</h2>
+                <span className="mode-badge">MODO 1 • 60 CASAS • 2 A 4 JOGADORES</span>
+                <h2>TABULEIRO</h2>
               </div>
             </div>
             <p className="mode-desc">
-              Gire o dado na tela, avance o pino casa por casa com o joystick pelo campo de futebol e
-              responda cartas A/B/C/D do tema da casa. Acertou, fica! Errou, volta automático!
+              Gire o dado na tela, avance casa por casa no joystick ou teclado pelo campo de 60 casas e
+              responda cartas A–D com áudio. Acertou fica, errou volta automático!
             </p>
             <div className="mode-config-row" onClick={(e) => e.stopPropagation()}>
               <span className="config-label">
-                <Users size={16} /> Jogadores:
+                <Users size={15} /> Jogadores:
               </span>
               <div className="segmented-btns">
                 {[2, 3, 4].map((n) => (
@@ -205,7 +242,7 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
                       onPlayerCountChange(n);
                     }}
                   >
-                    {n} Jogadores
+                    {n}P
                   </button>
                 ))}
               </div>
@@ -218,47 +255,102 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
                 onStartBoard();
               }}
             >
-              <Play size={22} fill="currentColor" />
+              <Play size={20} fill="currentColor" />
               JOGAR TABULEIRO
             </button>
           </div>
 
+          {/* MODO 2: DESCUBRA-ME */}
           <div
-            className={`mode-card mode-buzzer ${selectedTab === 'buzzer' ? 'mode-selected' : ''}`}
+            className={`mode-card mode-descubra ${selectedTab === 'descubra' ? 'mode-selected' : ''}`}
             onClick={() => {
-              setSelectedTab('buzzer');
+              setSelectedTab('descubra');
+              soundEngine.playCrestReveal(1);
+            }}
+          >
+            <div className="mode-card-top">
+              <div className="mode-icon-box descubra-icon">
+                <Shield size={32} />
+              </div>
+              <div>
+                <span className="mode-badge descubra-badge">MODO 2 • {descubraCount} CRAQUES • ESCUDOS</span>
+                <h2>DESCUBRA-ME</h2>
+              </div>
+            </div>
+            <p className="mode-desc">
+              Os escudos dos clubes aparecem um por um na tela! Quem bater a sirene e adivinhar o jogador
+              com menos escudos revelados ganha muito mais pontos!
+            </p>
+            <div className="mode-config-row" onClick={(e) => e.stopPropagation()}>
+              <span className="config-label">
+                <Shield size={15} /> Meta:
+              </span>
+              <div className="segmented-btns">
+                {([15, 25, 40] as const).map((pts) => (
+                  <button
+                    key={pts}
+                    type="button"
+                    className={descubraTargetScore === pts ? 'active' : ''}
+                    onClick={() => {
+                      setSelectedTab('descubra');
+                      onDescubraTargetChange(pts);
+                    }}
+                  >
+                    {pts} pts
+                  </button>
+                ))}
+              </div>
+            </div>
+            <button
+              type="button"
+              className="btn-start-mode btn-start-descubra"
+              onClick={(e) => {
+                e.stopPropagation();
+                onStartDescubra();
+              }}
+            >
+              <Shield size={20} />
+              JOGAR DESCUBRA-ME
+            </button>
+          </div>
+
+          {/* MODO 3: X1 */}
+          <div
+            className={`mode-card mode-buzzer ${selectedTab === 'x1' ? 'mode-selected' : ''}`}
+            onClick={() => {
+              setSelectedTab('x1');
               soundEngine.playSiren(0);
             }}
           >
             <div className="mode-card-top">
               <div className="mode-icon-box buzzer-icon">
-                <Flame size={34} />
+                <Flame size={32} />
               </div>
               <div>
-                <span className="mode-badge buzzer-badge">MODO 2 • X1 COM SIRENES</span>
-                <h2>Torta na Cara (X1)</h2>
+                <span className="mode-badge buzzer-badge">MODO 3 • PASSA OU REPASSA</span>
+                <h2>X1</h2>
               </div>
             </div>
             <p className="mode-desc">
-              Estilo Passa ou Repassa! A pergunta toca no áudio, quem apertar a sirene primeiro
-              pausa o áudio e tem 5 segundos para responder. Acertou +1 ponto, errou ou estourou -1!
+              Pergunta só no áudio! Quem bater a sirene primeiro pausa o áudio e tem 5 segundos para
+              responder. Acertou +1 ponto com torcida, errou -1 ponto com torta na cara!
             </p>
             <div className="mode-config-row" onClick={(e) => e.stopPropagation()}>
               <span className="config-label">
-                <Zap size={16} /> Quem fizer primeiro:
+                <Zap size={15} /> Meta:
               </span>
               <div className="segmented-btns">
                 {([10, 15, 20] as const).map((pts) => (
                   <button
                     key={pts}
                     type="button"
-                    className={buzzerTargetScore === pts ? 'active' : ''}
+                    className={x1TargetScore === pts ? 'active' : ''}
                     onClick={() => {
-                      setSelectedTab('buzzer');
-                      onBuzzerTargetChange(pts);
+                      setSelectedTab('x1');
+                      onX1TargetChange(pts);
                     }}
                   >
-                    {pts} Pontos
+                    {pts} pts
                   </button>
                 ))}
               </div>
@@ -268,21 +360,24 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
               className="btn-start-mode btn-start-buzzer"
               onClick={(e) => {
                 e.stopPropagation();
-                onStartBuzzer();
+                onStartX1();
               }}
             >
-              <Zap size={22} fill="currentColor" />
-              JOGAR TORTA NA CARA
+              <Zap size={20} fill="currentColor" />
+              JOGAR X1
             </button>
           </div>
         </section>
 
-        {/* Configuração dos Jogadores e Joysticks */}
+        {/* Configuração dos Jogadores, Avatares e Joysticks */}
         <section className="players-setup-panel">
           <div className="setup-header">
-            <h3>Jogadores e Controles ({selectedTab === 'buzzer' ? 'X1 — 2 Jogadores' : `${playerCount} Jogadores`})</h3>
+            <h3>
+              Jogadores, Avatares e Controles (
+              {isTwoPlayerMode ? '2 Jogadores' : `${playerCount} Jogadores`})
+            </h3>
             <span className="setup-hint">
-              Dica: aperte qualquer botão nos joysticks Bluetooth para o navegador reconhecê-los e testar qual controle é de cada jogador.
+              Clique na foto para enviar o avatar personalizado de cada jogador (salvo automaticamente!).
             </span>
           </div>
 
@@ -295,9 +390,15 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
                   className={`player-setup-card ${isFlashing ? 'player-pad-flash' : ''}`}
                   style={{ '--p-color': p.color } as React.CSSProperties}
                 >
-                  <div className="player-pin-preview" style={{ background: p.color }}>
-                    J{idx + 1}
-                  </div>
+                  <button
+                    type="button"
+                    className="avatar-clickable-btn"
+                    onClick={() => setEditingAvatarIdx(idx)}
+                    title={`Clique para trocar ou remover o avatar de ${p.name}`}
+                  >
+                    <PlayerAvatar player={p} size={66} />
+                  </button>
+
                   <div className="player-setup-fields">
                     <input
                       type="text"
@@ -307,29 +408,36 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
                       className="player-name-input"
                       aria-label={`Nome do Jogador ${idx + 1}`}
                     />
-                    <select
-                      className="player-pad-select"
-                      value={p.gamepadIndex === null ? 'any' : String(p.gamepadIndex)}
-                      onChange={(e) =>
-                        onUpdatePlayer(idx, {
-                          gamepadIndex: e.target.value === 'any' ? null : Number(e.target.value),
-                        })
-                      }
-                    >
-                      <option value="any">
-                        {selectedTab === 'buzzer'
-                          ? `Controle #${idx + 1} (Tecla ${idx === 0 ? 'Q' : 'P'})`
-                          : 'Qualquer controle / Teclado'}
-                      </option>
-                      {[0, 1, 2, 3].map((padIdx) => {
-                        const found = gamepads.find((g) => g.index === padIdx);
-                        return (
-                          <option key={padIdx} value={padIdx}>
-                            Joystick {padIdx + 1} {found ? `(${found.label})` : '(aguardando)'}
-                          </option>
-                        );
-                      })}
-                    </select>
+                    {inputMode === 'keyboard' ? (
+                      <div className="player-keyboard-badge">
+                        <Keyboard size={14} />
+                        <span>
+                          {isTwoPlayerMode
+                            ? `Teclado: Seta ${idx === 0 ? '←' : '→'} + Enter`
+                            : 'Teclado: Setas + Enter'}
+                        </span>
+                      </div>
+                    ) : (
+                      <select
+                        className="player-pad-select"
+                        value={p.gamepadIndex === null ? 'any' : String(p.gamepadIndex)}
+                        onChange={(e) =>
+                          onUpdatePlayer(idx, {
+                            gamepadIndex: e.target.value === 'any' ? null : Number(e.target.value),
+                          })
+                        }
+                      >
+                        <option value="any">Qualquer Joystick</option>
+                        {Array.from({ length: activePlayers.length }).map((_, padIdx) => {
+                          const found = gamepads.find((g) => g.index === padIdx);
+                          return (
+                            <option key={padIdx} value={padIdx}>
+                              Joystick {padIdx + 1} {found ? '(conectado)' : '(aguardando)'}
+                            </option>
+                          );
+                        })}
+                      </select>
+                    )}
                   </div>
                 </div>
               );
@@ -337,6 +445,60 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({
           </div>
         </section>
       </main>
+
+      {/* Modal limpo ao clicar na foto do jogador */}
+      {editingAvatarIdx !== null && players[editingAvatarIdx] && (
+        <div className="victory-overlay" onClick={() => setEditingAvatarIdx(null)}>
+          <div
+            className="victory-card animate-pop avatar-modal-card"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <PlayerAvatar player={players[editingAvatarIdx]} size={126} active />
+            <h2 style={{ fontSize: '1.6rem', fontWeight: 900 }}>
+              Avatar de {players[editingAvatarIdx].name}
+            </h2>
+            <p style={{ fontSize: '0.95rem' }}>
+              Envie uma foto ou avatar personalizado (salvo automaticamente neste navegador).
+            </p>
+            <div className="victory-actions">
+              <label className="action-btn-primary" style={{ cursor: 'pointer', padding: '12px 20px' }}>
+                <Camera size={18} />
+                <span>{players[editingAvatarIdx].avatarDataUrl ? 'Trocar Foto' : 'Escolher Foto'}</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  hidden
+                  onChange={(e) => handleAvatarUpload(editingAvatarIdx, e)}
+                />
+              </label>
+
+              {players[editingAvatarIdx].avatarDataUrl && (
+                <button
+                  type="button"
+                  className="icon-pill-btn danger"
+                  style={{ padding: '12px 18px' }}
+                  onClick={() => {
+                    onUpdatePlayer(editingAvatarIdx, { avatarDataUrl: null });
+                    setEditingAvatarIdx(null);
+                  }}
+                >
+                  <X size={17} />
+                  <span>Remover Foto</span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                className="icon-pill-btn"
+                style={{ padding: '12px 18px' }}
+                onClick={() => setEditingAvatarIdx(null)}
+              >
+                Fechar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

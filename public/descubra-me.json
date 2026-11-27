@@ -1,0 +1,1830 @@
+{
+  "jogadores": [
+    {
+      "id": 1,
+      "nome": "Neymar",
+      "apelido": "Neymar Jr.",
+      "nacionalidade": "Brasil",
+      "posicao": "Atacante",
+      "dica": "Maior artilheiro da história da Seleção Brasileira",
+      "clubes": [
+        { "nome": "Santos", "slug": "santos", "cor": "#ffffff", "sigla": "SAN" },
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" },
+        { "nome": "Paris Saint-Germain", "slug": "psg", "cor": "#004170", "sigla": "PSG" },
+        { "nome": "Al-Hilal", "slug": "al-hilal", "cor": "#1d4ed8", "sigla": "HIL" },
+        { "nome": "Santos", "slug": "santos", "cor": "#ffffff", "sigla": "SAN" }
+      ]
+    },
+    {
+      "id": 2,
+      "nome": "Cristiano Ronaldo",
+      "apelido": "CR7",
+      "nacionalidade": "Portugal",
+      "posicao": "Atacante",
+      "dica": "5 Bolas de Ouro e maior artilheiro da Champions League",
+      "clubes": [
+        { "nome": "Sporting", "slug": "sporting", "cor": "#008057", "sigla": "SCP" },
+        { "nome": "Manchester United", "slug": "manchester-united", "cor": "#da291c", "sigla": "MUN" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" },
+        { "nome": "Juventus", "slug": "juventus", "cor": "#111827", "sigla": "JUV" },
+        { "nome": "Al-Nassr", "slug": "al-nassr", "cor": "#eab308", "sigla": "NAS" }
+      ]
+    },
+    {
+      "id": 3,
+      "nome": "Lionel Messi",
+      "apelido": "La Pulga",
+      "nacionalidade": "Argentina",
+      "posicao": "Atacante",
+      "dica": "8 vezes Bola de Ouro e campeão da Copa de 2022",
+      "clubes": [
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" },
+        { "nome": "Paris Saint-Germain", "slug": "psg", "cor": "#004170", "sigla": "PSG" },
+        { "nome": "Inter Miami", "slug": "inter-miami", "cor": "#f472b6", "sigla": "MIA" }
+      ]
+    },
+    {
+      "id": 4,
+      "nome": "Ronaldinho Gaúcho",
+      "apelido": "O Bruxo",
+      "nacionalidade": "Brasil",
+      "posicao": "Meia-Atacante",
+      "dica": "Campeão da Copa de 2002, Champions 2006 e Libertadores 2013",
+      "clubes": [
+        { "nome": "Grêmio", "slug": "gremio", "cor": "#0ea5e9", "sigla": "GRE" },
+        { "nome": "Paris Saint-Germain", "slug": "psg", "cor": "#004170", "sigla": "PSG" },
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" },
+        { "nome": "Milan", "slug": "milan", "cor": "#dc2626", "sigla": "MIL" },
+        { "nome": "Flamengo", "slug": "flamengo", "cor": "#dc2626", "sigla": "FLA" },
+        { "nome": "Atlético-MG", "slug": "atletico-mg", "cor": "#111827", "sigla": "CAM" }
+      ]
+    },
+    {
+      "id": 5,
+      "nome": "Ronaldo Fenômeno",
+      "apelido": "R9",
+      "nacionalidade": "Brasil",
+      "posicao": "Centroavante",
+      "dica": "Artilheiro da Copa de 2002 com 8 gols e 2 Bolas de Ouro",
+      "clubes": [
+        { "nome": "Cruzeiro", "slug": "cruzeiro", "cor": "#1d4ed8", "sigla": "CRU" },
+        { "nome": "PSV", "slug": "psv", "cor": "#dc2626", "sigla": "PSV" },
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" },
+        { "nome": "Inter de Milão", "slug": "inter-milao", "cor": "#1d4ed8", "sigla": "INT" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" },
+        { "nome": "Corinthians", "slug": "corinthians", "cor": "#111827", "sigla": "COR" }
+      ]
+    },
+    {
+      "id": 6,
+      "nome": "Kaká",
+      "apelido": "Ricardo Izecson",
+      "nacionalidade": "Brasil",
+      "posicao": "Meia",
+      "dica": "Último brasileiro a vencer a Bola de Ouro (2007)",
+      "clubes": [
+        { "nome": "São Paulo", "slug": "sao-paulo", "cor": "#dc2626", "sigla": "SAO" },
+        { "nome": "Milan", "slug": "milan", "cor": "#dc2626", "sigla": "MIL" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" },
+        { "nome": "Orlando City", "slug": "orlando-city", "cor": "#7c3aed", "sigla": "ORL" }
+      ]
+    },
+    {
+      "id": 7,
+      "nome": "Danilo",
+      "apelido": "Capitão da Seleção",
+      "nacionalidade": "Brasil",
+      "posicao": "Lateral / Zagueiro",
+      "dica": "Bicampeão da Champions pelo Real Madrid e da Libertadores pelo Santos",
+      "clubes": [
+        { "nome": "Santos", "slug": "santos", "cor": "#ffffff", "sigla": "SAN" },
+        { "nome": "Porto", "slug": "porto", "cor": "#1d4ed8", "sigla": "POR" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" },
+        { "nome": "Manchester City", "slug": "manchester-city", "cor": "#38bdf8", "sigla": "MCI" },
+        { "nome": "Juventus", "slug": "juventus", "cor": "#111827", "sigla": "JUV" },
+        { "nome": "Flamengo", "slug": "flamengo", "cor": "#dc2626", "sigla": "FLA" }
+      ]
+    },
+    {
+      "id": 8,
+      "nome": "Vinícius Júnior",
+      "apelido": "Vini Jr.",
+      "nacionalidade": "Brasil",
+      "posicao": "Ponta-Esquerda",
+      "dica": "FIFA The Best 2024 e autor de gols em duas finais de Champions",
+      "clubes": [
+        { "nome": "Flamengo", "slug": "flamengo", "cor": "#dc2626", "sigla": "FLA" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" }
+      ]
+    },
+    {
+      "id": 9,
+      "nome": "Kylian Mbappé",
+      "apelido": "Donatello",
+      "nacionalidade": "França",
+      "posicao": "Atacante",
+      "dica": "Campeão mundial em 2018 e autor de 3 gols na final da Copa de 2022",
+      "clubes": [
+        { "nome": "Monaco", "slug": "monaco", "cor": "#dc2626", "sigla": "MON" },
+        { "nome": "Paris Saint-Germain", "slug": "psg", "cor": "#004170", "sigla": "PSG" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" }
+      ]
+    },
+    {
+      "id": 10,
+      "nome": "Erling Haaland",
+      "apelido": "O Cometa",
+      "nacionalidade": "Noruega",
+      "posicao": "Centroavante",
+      "dica": "Recordista de gols em uma edição da Premier League",
+      "clubes": [
+        { "nome": "Molde", "slug": "molde", "cor": "#2563eb", "sigla": "MOL" },
+        { "nome": "RB Salzburg", "slug": "rb-salzburg", "cor": "#dc2626", "sigla": "RBS" },
+        { "nome": "Borussia Dortmund", "slug": "borussia-dortmund", "cor": "#facc15", "sigla": "BVB" },
+        { "nome": "Manchester City", "slug": "manchester-city", "cor": "#38bdf8", "sigla": "MCI" }
+      ]
+    },
+    {
+      "id": 11,
+      "nome": "Philippe Coutinho",
+      "apelido": "Pequeno Mágico",
+      "nacionalidade": "Brasil",
+      "posicao": "Meia-Atacante",
+      "dica": "Campeão da Champions pelo Bayern e revelado em São Januário",
+      "clubes": [
+        { "nome": "Vasco da Gama", "slug": "vasco", "cor": "#111827", "sigla": "VAS" },
+        { "nome": "Inter de Milão", "slug": "inter-milao", "cor": "#1d4ed8", "sigla": "INT" },
+        { "nome": "Liverpool", "slug": "liverpool", "cor": "#dc2626", "sigla": "LIV" },
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" },
+        { "nome": "Bayern de Munique", "slug": "bayern", "cor": "#dc2626", "sigla": "BAY" },
+        { "nome": "Vasco da Gama", "slug": "vasco", "cor": "#111827", "sigla": "VAS" }
+      ]
+    },
+    {
+      "id": 12,
+      "nome": "Casemiro",
+      "apelido": "Case",
+      "nacionalidade": "Brasil",
+      "posicao": "Volante",
+      "dica": "Pentacampeão da Champions League pelo Real Madrid",
+      "clubes": [
+        { "nome": "São Paulo", "slug": "sao-paulo", "cor": "#dc2626", "sigla": "SAO" },
+        { "nome": "Porto", "slug": "porto", "cor": "#1d4ed8", "sigla": "POR" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" },
+        { "nome": "Manchester United", "slug": "manchester-united", "cor": "#da291c", "sigla": "MUN" }
+      ]
+    },
+    {
+      "id": 13,
+      "nome": "Alisson Becker",
+      "apelido": "Alisson",
+      "nacionalidade": "Brasil",
+      "posicao": "Goleiro",
+      "dica": "Melhor Goleiro do Mundo pela FIFA em 2019",
+      "clubes": [
+        { "nome": "Internacional", "slug": "internacional", "cor": "#dc2626", "sigla": "INT" },
+        { "nome": "Roma", "slug": "roma", "cor": "#991b1b", "sigla": "ROM" },
+        { "nome": "Liverpool", "slug": "liverpool", "cor": "#dc2626", "sigla": "LIV" }
+      ]
+    },
+    {
+      "id": 14,
+      "nome": "Deco",
+      "apelido": "O Mágico",
+      "nacionalidade": "Brasil / Portugal",
+      "posicao": "Meia",
+      "dica": "Bicampeão da Champions League por Porto e Barcelona",
+      "clubes": [
+        { "nome": "Corinthians", "slug": "corinthians", "cor": "#111827", "sigla": "COR" },
+        { "nome": "Porto", "slug": "porto", "cor": "#1d4ed8", "sigla": "POR" },
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" },
+        { "nome": "Chelsea", "slug": "chelsea", "cor": "#1d4ed8", "sigla": "CHE" },
+        { "nome": "Fluminense", "slug": "fluminense", "cor": "#991b1b", "sigla": "FLU" }
+      ]
+    },
+    {
+      "id": 15,
+      "nome": "Raphinha",
+      "apelido": "Camisa 11 do Barça",
+      "nacionalidade": "Brasil",
+      "posicao": "Ponta",
+      "dica": "Revelado no Avaí, brilhou na Premier League e virou capitão no Barcelona",
+      "clubes": [
+        { "nome": "Avaí", "slug": "avai", "cor": "#0284c7", "sigla": "AVA" },
+        { "nome": "Sporting", "slug": "sporting", "cor": "#008057", "sigla": "SCP" },
+        { "nome": "Rennes", "slug": "rennes", "cor": "#dc2626", "sigla": "REN" },
+        { "nome": "Leeds United", "slug": "leeds", "cor": "#facc15", "sigla": "LEE" },
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" }
+      ]
+    },
+    {
+      "id": 16,
+      "nome": "Mohamed Salah",
+      "apelido": "O Faraó",
+      "nacionalidade": "Egito",
+      "posicao": "Ponta-Direita",
+      "dica": "Ídolo absoluto do Liverpool e várias vezes artilheiro da Premier League",
+      "clubes": [
+        { "nome": "Basel", "slug": "basel", "cor": "#dc2626", "sigla": "BAS" },
+        { "nome": "Chelsea", "slug": "chelsea", "cor": "#1d4ed8", "sigla": "CHE" },
+        { "nome": "Roma", "slug": "roma", "cor": "#991b1b", "sigla": "ROM" },
+        { "nome": "Liverpool", "slug": "liverpool", "cor": "#dc2626", "sigla": "LIV" }
+      ]
+    },
+    {
+      "id": 17,
+      "nome": "Luis Suárez",
+      "apelido": "El Pistolero",
+      "nacionalidade": "Uruguai",
+      "posicao": "Centroavante",
+      "dica": "Formou o famoso trio MSN com Messi e Neymar",
+      "clubes": [
+        { "nome": "Ajax", "slug": "ajax", "cor": "#dc2626", "sigla": "AJA" },
+        { "nome": "Liverpool", "slug": "liverpool", "cor": "#dc2626", "sigla": "LIV" },
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" },
+        { "nome": "Atlético de Madrid", "slug": "atletico-madrid", "cor": "#dc2626", "sigla": "ATM" },
+        { "nome": "Grêmio", "slug": "gremio", "cor": "#0ea5e9", "sigla": "GRE" },
+        { "nome": "Inter Miami", "slug": "inter-miami", "cor": "#f472b6", "sigla": "MIA" }
+      ]
+    },
+    {
+      "id": 18,
+      "nome": "Robert Lewandowski",
+      "apelido": "Lewa",
+      "nacionalidade": "Polônia",
+      "posicao": "Centroavante",
+      "dica": "Marcou 5 gols em 9 minutos na Bundesliga e venceu FIFA The Best",
+      "clubes": [
+        { "nome": "Borussia Dortmund", "slug": "borussia-dortmund", "cor": "#facc15", "sigla": "BVB" },
+        { "nome": "Bayern de Munique", "slug": "bayern", "cor": "#dc2626", "sigla": "BAY" },
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" }
+      ]
+    },
+    {
+      "id": 19,
+      "nome": "Gabriel Jesus",
+      "apelido": "Gabi Jesus",
+      "nacionalidade": "Brasil",
+      "posicao": "Atacante",
+      "dica": "Campeão brasileiro em 2016 e tetracampeão da Premier League",
+      "clubes": [
+        { "nome": "Palmeiras", "slug": "palmeiras", "cor": "#16a34a", "sigla": "PAL" },
+        { "nome": "Manchester City", "slug": "manchester-city", "cor": "#38bdf8", "sigla": "MCI" },
+        { "nome": "Arsenal", "slug": "arsenal", "cor": "#dc2626", "sigla": "ARS" }
+      ]
+    },
+    {
+      "id": 20,
+      "nome": "Adriano Imperador",
+      "apelido": "Didico",
+      "nacionalidade": "Brasil",
+      "posicao": "Centroavante",
+      "dica": "Artilheiro do Brasileirão de 2009 pelo Flamengo e ídolo na Inter",
+      "clubes": [
+        { "nome": "Flamengo", "slug": "flamengo", "cor": "#dc2626", "sigla": "FLA" },
+        { "nome": "Inter de Milão", "slug": "inter-milao", "cor": "#1d4ed8", "sigla": "INT" },
+        { "nome": "São Paulo", "slug": "sao-paulo", "cor": "#dc2626", "sigla": "SAO" },
+        { "nome": "Roma", "slug": "roma", "cor": "#991b1b", "sigla": "ROM" },
+        { "nome": "Corinthians", "slug": "corinthians", "cor": "#111827", "sigla": "COR" }
+      ]
+    },
+    {
+      "id": 21,
+      "nome": "Thiago Silva",
+      "apelido": "O Monstro",
+      "nacionalidade": "Brasil",
+      "posicao": "Zagueiro",
+      "dica": "Capitão do Brasil e campeão da Champions League pelo Chelsea",
+      "clubes": [
+        { "nome": "Fluminense", "slug": "fluminense", "cor": "#991b1b", "sigla": "FLU" },
+        { "nome": "Milan", "slug": "milan", "cor": "#dc2626", "sigla": "MIL" },
+        { "nome": "Paris Saint-Germain", "slug": "psg", "cor": "#004170", "sigla": "PSG" },
+        { "nome": "Chelsea", "slug": "chelsea", "cor": "#1d4ed8", "sigla": "CHE" },
+        { "nome": "Fluminense", "slug": "fluminense", "cor": "#991b1b", "sigla": "FLU" }
+      ]
+    },
+    {
+      "id": 22,
+      "nome": "Luka Modrić",
+      "apelido": "Maestro Croata",
+      "nacionalidade": "Croácia",
+      "posicao": "Meia",
+      "dica": "Bola de Ouro de 2018 e 6 vezes campeão da Champions League",
+      "clubes": [
+        { "nome": "Tottenham", "slug": "tottenham", "cor": "#1e293b", "sigla": "TOT" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" },
+        { "nome": "Milan", "slug": "milan", "cor": "#dc2626", "sigla": "MIL" }
+      ]
+    },
+    {
+      "id": 23,
+      "nome": "Ángel Di María",
+      "apelido": "El Fideo",
+      "nacionalidade": "Argentina",
+      "posicao": "Meia / Ponta",
+      "dica": "Fez gol em finais de Olimpíada, Copa América e Copa do Mundo",
+      "clubes": [
+        { "nome": "Benfica", "slug": "benfica", "cor": "#dc2626", "sigla": "BEN" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" },
+        { "nome": "Manchester United", "slug": "manchester-united", "cor": "#da291c", "sigla": "MUN" },
+        { "nome": "Paris Saint-Germain", "slug": "psg", "cor": "#004170", "sigla": "PSG" },
+        { "nome": "Juventus", "slug": "juventus", "cor": "#111827", "sigla": "JUV" }
+      ]
+    },
+    {
+      "id": 24,
+      "nome": "David Luiz",
+      "apelido": "Zagueiro Cabeludo",
+      "nacionalidade": "Brasil",
+      "posicao": "Zagueiro",
+      "dica": "Campeão da Champions pelo Chelsea e da Libertadores pelo Flamengo",
+      "clubes": [
+        { "nome": "Benfica", "slug": "benfica", "cor": "#dc2626", "sigla": "BEN" },
+        { "nome": "Chelsea", "slug": "chelsea", "cor": "#1d4ed8", "sigla": "CHE" },
+        { "nome": "Paris Saint-Germain", "slug": "psg", "cor": "#004170", "sigla": "PSG" },
+        { "nome": "Arsenal", "slug": "arsenal", "cor": "#dc2626", "sigla": "ARS" },
+        { "nome": "Flamengo", "slug": "flamengo", "cor": "#dc2626", "sigla": "FLA" }
+      ]
+    },
+    {
+      "id": 25,
+      "nome": "Zlatan Ibrahimović",
+      "apelido": "Ibra",
+      "nacionalidade": "Suécia",
+      "posicao": "Centroavante",
+      "dica": "Famoso por gols acrobáticos de bicicleta e títulos por gigantes da Europa",
+      "clubes": [
+        { "nome": "Ajax", "slug": "ajax", "cor": "#dc2626", "sigla": "AJA" },
+        { "nome": "Juventus", "slug": "juventus", "cor": "#111827", "sigla": "JUV" },
+        { "nome": "Inter de Milão", "slug": "inter-milao", "cor": "#1d4ed8", "sigla": "INT" },
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" },
+        { "nome": "Paris Saint-Germain", "slug": "psg", "cor": "#004170", "sigla": "PSG" },
+        { "nome": "Milan", "slug": "milan", "cor": "#dc2626", "sigla": "MIL" }
+      ]
+    },
+    {
+      "id": 26,
+      "nome": "Marcelo",
+      "apelido": "M12",
+      "nacionalidade": "Brasil",
+      "posicao": "Lateral-Esquerdo",
+      "dica": "Pentacampeão da Champions League e campeão da Libertadores de 2023",
+      "clubes": [
+        { "nome": "Fluminense", "slug": "fluminense", "cor": "#991b1b", "sigla": "FLU" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" },
+        { "nome": "Olympiacos", "slug": "olympiacos", "cor": "#dc2626", "sigla": "OLY" },
+        { "nome": "Fluminense", "slug": "fluminense", "cor": "#991b1b", "sigla": "FLU" }
+      ]
+    },
+    {
+      "id": 27,
+      "nome": "Roberto Carlos",
+      "apelido": "Canhão da Esquerda",
+      "nacionalidade": "Brasil",
+      "posicao": "Lateral-Esquerdo",
+      "dica": "Pentacampeão mundial em 2002 famoso pelas faltas de curva impossível",
+      "clubes": [
+        { "nome": "Palmeiras", "slug": "palmeiras", "cor": "#16a34a", "sigla": "PAL" },
+        { "nome": "Inter de Milão", "slug": "inter-milao", "cor": "#1d4ed8", "sigla": "INT" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" },
+        { "nome": "Fenerbahçe", "slug": "fenerbahce", "cor": "#eab308", "sigla": "FEN" },
+        { "nome": "Corinthians", "slug": "corinthians", "cor": "#111827", "sigla": "COR" }
+      ]
+    },
+    {
+      "id": 28,
+      "nome": "Cafu",
+      "apelido": "O Capitão do Penta",
+      "nacionalidade": "Brasil",
+      "posicao": "Lateral-Direito",
+      "dica": "Único jogador a disputar três finais seguidas de Copa do Mundo",
+      "clubes": [
+        { "nome": "São Paulo", "slug": "sao-paulo", "cor": "#dc2626", "sigla": "SAO" },
+        { "nome": "Real Zaragoza", "slug": "zaragoza", "cor": "#2563eb", "sigla": "ZAR" },
+        { "nome": "Palmeiras", "slug": "palmeiras", "cor": "#16a34a", "sigla": "PAL" },
+        { "nome": "Roma", "slug": "roma", "cor": "#991b1b", "sigla": "ROM" },
+        { "nome": "Milan", "slug": "milan", "cor": "#dc2626", "sigla": "MIL" }
+      ]
+    },
+    {
+      "id": 29,
+      "nome": "Rivaldo",
+      "apelido": "Camisa 10 do Penta",
+      "nacionalidade": "Brasil",
+      "posicao": "Meia-Atacante",
+      "dica": "Melhor do Mundo em 1999 e peça-chave do penta em 2002",
+      "clubes": [
+        { "nome": "Palmeiras", "slug": "palmeiras", "cor": "#16a34a", "sigla": "PAL" },
+        { "nome": "Deportivo La Coruña", "slug": "deportivo", "cor": "#1d4ed8", "sigla": "DEP" },
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" },
+        { "nome": "Milan", "slug": "milan", "cor": "#dc2626", "sigla": "MIL" },
+        { "nome": "Cruzeiro", "slug": "cruzeiro", "cor": "#1d4ed8", "sigla": "CRU" },
+        { "nome": "São Paulo", "slug": "sao-paulo", "cor": "#dc2626", "sigla": "SAO" }
+      ]
+    },
+    {
+      "id": 30,
+      "nome": "Romário",
+      "apelido": "O Baixinho",
+      "nacionalidade": "Brasil",
+      "posicao": "Centroavante",
+      "dica": "Craque do Tetracampeonato em 1994 e mais de mil gols na carreira",
+      "clubes": [
+        { "nome": "Vasco da Gama", "slug": "vasco", "cor": "#111827", "sigla": "VAS" },
+        { "nome": "PSV", "slug": "psv", "cor": "#dc2626", "sigla": "PSV" },
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" },
+        { "nome": "Flamengo", "slug": "flamengo", "cor": "#dc2626", "sigla": "FLA" },
+        { "nome": "Valencia", "slug": "valencia", "cor": "#f97316", "sigla": "VAL" },
+        { "nome": "Fluminense", "slug": "fluminense", "cor": "#991b1b", "sigla": "FLU" }
+      ]
+    },
+    {
+      "id": 31,
+      "nome": "Hulk",
+      "apelido": "Super-Herói do Galo",
+      "nacionalidade": "Brasil",
+      "posicao": "Atacante",
+      "dica": "Famoso pela força física, chute canhoto potente e títulos no Galo em 2021",
+      "clubes": [
+        { "nome": "Porto", "slug": "porto", "cor": "#1d4ed8", "sigla": "POR" },
+        { "nome": "Zenit", "slug": "zenit", "cor": "#0284c7", "sigla": "ZEN" },
+        { "nome": "Shanghai Port", "slug": "shanghai-port", "cor": "#dc2626", "sigla": "SHP" },
+        { "nome": "Atlético-MG", "slug": "atletico-mg", "cor": "#111827", "sigla": "CAM" }
+      ]
+    },
+    {
+      "id": 32,
+      "nome": "Gabigol",
+      "apelido": "Predestinado",
+      "nacionalidade": "Brasil",
+      "posicao": "Atacante",
+      "dica": "Marcou gols decisivos nas finais da Libertadores de 2019 e 2022",
+      "clubes": [
+        { "nome": "Santos", "slug": "santos", "cor": "#ffffff", "sigla": "SAN" },
+        { "nome": "Inter de Milão", "slug": "inter-milao", "cor": "#1d4ed8", "sigla": "INT" },
+        { "nome": "Benfica", "slug": "benfica", "cor": "#dc2626", "sigla": "BEN" },
+        { "nome": "Flamengo", "slug": "flamengo", "cor": "#dc2626", "sigla": "FLA" },
+        { "nome": "Cruzeiro", "slug": "cruzeiro", "cor": "#1d4ed8", "sigla": "CRU" }
+      ]
+    },
+    {
+      "id": 33,
+      "nome": "Lucas Moura",
+      "apelido": "Lucas",
+      "nacionalidade": "Brasil",
+      "posicao": "Meia-Atacante",
+      "dica": "Fez um hat-trick histórico pelo Tottenham na semifinal da Champions 2019",
+      "clubes": [
+        { "nome": "São Paulo", "slug": "sao-paulo", "cor": "#dc2626", "sigla": "SAO" },
+        { "nome": "Paris Saint-Germain", "slug": "psg", "cor": "#004170", "sigla": "PSG" },
+        { "nome": "Tottenham", "slug": "tottenham", "cor": "#1e293b", "sigla": "TOT" },
+        { "nome": "São Paulo", "slug": "sao-paulo", "cor": "#dc2626", "sigla": "SAO" }
+      ]
+    },
+    {
+      "id": 34,
+      "nome": "Rodrygo",
+      "apelido": "Raio",
+      "nacionalidade": "Brasil",
+      "posicao": "Atacante",
+      "dica": "Menino da Vila que marcou dois gols épicos contra o City na Champions 2022",
+      "clubes": [
+        { "nome": "Santos", "slug": "santos", "cor": "#ffffff", "sigla": "SAN" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" }
+      ]
+    },
+    {
+      "id": 35,
+      "nome": "Endrick",
+      "apelido": "Joia Brasileira",
+      "nacionalidade": "Brasil",
+      "posicao": "Centroavante",
+      "dica": "Bicampeão brasileiro pelo Palmeiras antes de completar 18 anos",
+      "clubes": [
+        { "nome": "Palmeiras", "slug": "palmeiras", "cor": "#16a34a", "sigla": "PAL" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" }
+      ]
+    },
+    {
+      "id": 36,
+      "nome": "Estêvão",
+      "apelido": "Messinho",
+      "nacionalidade": "Brasil",
+      "posicao": "Ponta-Direita",
+      "dica": "Craque revelação do Brasileirão 2024 negociado com a Premier League",
+      "clubes": [
+        { "nome": "Palmeiras", "slug": "palmeiras", "cor": "#16a34a", "sigla": "PAL" },
+        { "nome": "Chelsea", "slug": "chelsea", "cor": "#1d4ed8", "sigla": "CHE" }
+      ]
+    },
+    {
+      "id": 37,
+      "nome": "Bruno Guimarães",
+      "apelido": "BG39",
+      "nacionalidade": "Brasil",
+      "posicao": "Volante",
+      "dica": "Campeão olímpico em Tóquio e capitão na Inglaterra",
+      "clubes": [
+        { "nome": "Athletico-PR", "slug": "athletico-pr", "cor": "#dc2626", "sigla": "CAP" },
+        { "nome": "Lyon", "slug": "lyon", "cor": "#1d4ed8", "sigla": "OL" },
+        { "nome": "Newcastle", "slug": "newcastle", "cor": "#111827", "sigla": "NEW" }
+      ]
+    },
+    {
+      "id": 38,
+      "nome": "Lucas Paquetá",
+      "apelido": "Paquetá",
+      "nacionalidade": "Brasil",
+      "posicao": "Meia",
+      "dica": "Revelado no Ninho do Urubu, famoso pelas dancinhas nas comemorações",
+      "clubes": [
+        { "nome": "Flamengo", "slug": "flamengo", "cor": "#dc2626", "sigla": "FLA" },
+        { "nome": "Milan", "slug": "milan", "cor": "#dc2626", "sigla": "MIL" },
+        { "nome": "Lyon", "slug": "lyon", "cor": "#1d4ed8", "sigla": "OL" },
+        { "nome": "West Ham", "slug": "west-ham", "cor": "#7f1d1d", "sigla": "WHU" }
+      ]
+    },
+    {
+      "id": 39,
+      "nome": "Richarlison",
+      "apelido": "Pombo",
+      "nacionalidade": "Brasil",
+      "posicao": "Atacante",
+      "dica": "Autor do gol mais bonito da Copa de 2022 de voleio contra a Sérvia",
+      "clubes": [
+        { "nome": "Fluminense", "slug": "fluminense", "cor": "#991b1b", "sigla": "FLU" },
+        { "nome": "Watford", "slug": "watford", "cor": "#facc15", "sigla": "WAT" },
+        { "nome": "Everton", "slug": "everton", "cor": "#1d4ed8", "sigla": "EVE" },
+        { "nome": "Tottenham", "slug": "tottenham", "cor": "#1e293b", "sigla": "TOT" }
+      ]
+    },
+    {
+      "id": 40,
+      "nome": "Roberto Firmino",
+      "apelido": "Bobby Firmino",
+      "nacionalidade": "Brasil",
+      "posicao": "Atacante",
+      "dica": "Marcou o gol do título mundial do Liverpool contra o Flamengo em 2019",
+      "clubes": [
+        { "nome": "Hoffenheim", "slug": "hoffenheim", "cor": "#2563eb", "sigla": "TSG" },
+        { "nome": "Liverpool", "slug": "liverpool", "cor": "#dc2626", "sigla": "LIV" },
+        { "nome": "Al-Ahli", "slug": "al-ahli", "cor": "#16a34a", "sigla": "AHL" }
+      ]
+    },
+    {
+      "id": 41,
+      "nome": "Fabinho",
+      "apelido": "Fábio Tavares",
+      "nacionalidade": "Brasil",
+      "posicao": "Volante",
+      "dica": "Campeão francês pelo Monaco e campeão da Champions pelo Liverpool",
+      "clubes": [
+        { "nome": "Monaco", "slug": "monaco", "cor": "#dc2626", "sigla": "MON" },
+        { "nome": "Liverpool", "slug": "liverpool", "cor": "#dc2626", "sigla": "LIV" },
+        { "nome": "Al-Ittihad", "slug": "al-ittihad", "cor": "#facc15", "sigla": "ITT" }
+      ]
+    },
+    {
+      "id": 42,
+      "nome": "Ederson",
+      "apelido": "Goleiro dos Pés de Ouro",
+      "nacionalidade": "Brasil",
+      "posicao": "Goleiro",
+      "dica": "Multicampeão inglês e da Champions League sob o comando de Guardiola",
+      "clubes": [
+        { "nome": "Rio Ave", "slug": "rio-ave", "cor": "#16a34a", "sigla": "RIO" },
+        { "nome": "Benfica", "slug": "benfica", "cor": "#dc2626", "sigla": "BEN" },
+        { "nome": "Manchester City", "slug": "manchester-city", "cor": "#38bdf8", "sigla": "MCI" }
+      ]
+    },
+    {
+      "id": 43,
+      "nome": "Marquinhos",
+      "apelido": "Capitão do PSG",
+      "nacionalidade": "Brasil",
+      "posicao": "Zagueiro",
+      "dica": "Recordista de jogos da história do Paris Saint-Germain",
+      "clubes": [
+        { "nome": "Corinthians", "slug": "corinthians", "cor": "#111827", "sigla": "COR" },
+        { "nome": "Roma", "slug": "roma", "cor": "#991b1b", "sigla": "ROM" },
+        { "nome": "Paris Saint-Germain", "slug": "psg", "cor": "#004170", "sigla": "PSG" }
+      ]
+    },
+    {
+      "id": 44,
+      "nome": "Éder Militão",
+      "apelido": "Militão",
+      "nacionalidade": "Brasil",
+      "posicao": "Zagueiro",
+      "dica": "Revelado em Cotia, bicampeão da Champions League na Espanha",
+      "clubes": [
+        { "nome": "São Paulo", "slug": "sao-paulo", "cor": "#dc2626", "sigla": "SAO" },
+        { "nome": "Porto", "slug": "porto", "cor": "#1d4ed8", "sigla": "POR" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" }
+      ]
+    },
+    {
+      "id": 45,
+      "nome": "Gabriel Magalhães",
+      "apelido": "Big Gabi",
+      "nacionalidade": "Brasil",
+      "posicao": "Zagueiro",
+      "dica": "Zagueiro artilheiro de cabeça na Premier League pelos Gunners",
+      "clubes": [
+        { "nome": "Avaí", "slug": "avai", "cor": "#0284c7", "sigla": "AVA" },
+        { "nome": "Lille", "slug": "lille", "cor": "#dc2626", "sigla": "LIL" },
+        { "nome": "Arsenal", "slug": "arsenal", "cor": "#dc2626", "sigla": "ARS" }
+      ]
+    },
+    {
+      "id": 46,
+      "nome": "Gabriel Martinelli",
+      "apelido": "Martinelli",
+      "nacionalidade": "Brasil",
+      "posicao": "Ponta-Esquerda",
+      "dica": "Saiu direto do interior paulista para vestir a camisa do Arsenal",
+      "clubes": [
+        { "nome": "Ituano", "slug": "ituano", "cor": "#dc2626", "sigla": "ITU" },
+        { "nome": "Arsenal", "slug": "arsenal", "cor": "#dc2626", "sigla": "ARS" }
+      ]
+    },
+    {
+      "id": 47,
+      "nome": "Antony",
+      "apelido": "O Rei do Giro",
+      "nacionalidade": "Brasil",
+      "posicao": "Ponta-Direita",
+      "dica": "Campeão olímpico em Tóquio que brilhou na Holanda antes da Inglaterra",
+      "clubes": [
+        { "nome": "São Paulo", "slug": "sao-paulo", "cor": "#dc2626", "sigla": "SAO" },
+        { "nome": "Ajax", "slug": "ajax", "cor": "#dc2626", "sigla": "AJA" },
+        { "nome": "Manchester United", "slug": "manchester-united", "cor": "#da291c", "sigla": "MUN" },
+        { "nome": "Real Betis", "slug": "betis", "cor": "#16a34a", "sigla": "BET" }
+      ]
+    },
+    {
+      "id": 48,
+      "nome": "Matheus Cunha",
+      "apelido": "Cunha",
+      "nacionalidade": "Brasil",
+      "posicao": "Atacante",
+      "dica": "Artilheiro do Brasil no Ouro Olímpico de Tóquio e destaque na Premier League",
+      "clubes": [
+        { "nome": "RB Leipzig", "slug": "rb-leipzig", "cor": "#dc2626", "sigla": "RBL" },
+        { "nome": "Atlético de Madrid", "slug": "atletico-madrid", "cor": "#dc2626", "sigla": "ATM" },
+        { "nome": "Wolverhampton", "slug": "wolves", "cor": "#f59e0b", "sigla": "WOL" }
+      ]
+    },
+    {
+      "id": 49,
+      "nome": "Douglas Costa",
+      "apelido": "O Raio",
+      "nacionalidade": "Brasil",
+      "posicao": "Ponta",
+      "dica": "Jogou a Copa de 2018 e conquistou títulos na Alemanha e na Itália",
+      "clubes": [
+        { "nome": "Grêmio", "slug": "gremio", "cor": "#0ea5e9", "sigla": "GRE" },
+        { "nome": "Shakhtar Donetsk", "slug": "shakhtar", "cor": "#f97316", "sigla": "SHA" },
+        { "nome": "Bayern de Munique", "slug": "bayern", "cor": "#dc2626", "sigla": "BAY" },
+        { "nome": "Juventus", "slug": "juventus", "cor": "#111827", "sigla": "JUV" },
+        { "nome": "Fluminense", "slug": "fluminense", "cor": "#991b1b", "sigla": "FLU" }
+      ]
+    },
+    {
+      "id": 50,
+      "nome": "Willian",
+      "apelido": "Camisa 10 de Londres",
+      "nacionalidade": "Brasil",
+      "posicao": "Meia / Ponta",
+      "dica": "Bicampeão inglês pelo Chelsea e jogou por três clubes de Londres",
+      "clubes": [
+        { "nome": "Corinthians", "slug": "corinthians", "cor": "#111827", "sigla": "COR" },
+        { "nome": "Shakhtar Donetsk", "slug": "shakhtar", "cor": "#f97316", "sigla": "SHA" },
+        { "nome": "Chelsea", "slug": "chelsea", "cor": "#1d4ed8", "sigla": "CHE" },
+        { "nome": "Arsenal", "slug": "arsenal", "cor": "#dc2626", "sigla": "ARS" },
+        { "nome": "Fulham", "slug": "fulham", "cor": "#111827", "sigla": "FUL" }
+      ]
+    },
+    {
+      "id": 51,
+      "nome": "Oscar",
+      "apelido": "Meia da Copa de 2014",
+      "nacionalidade": "Brasil",
+      "posicao": "Meia",
+      "dica": "Fez um dos gols na estreia da Copa de 2014 e voltou ao Tricolor Paulista",
+      "clubes": [
+        { "nome": "São Paulo", "slug": "sao-paulo", "cor": "#dc2626", "sigla": "SAO" },
+        { "nome": "Internacional", "slug": "internacional", "cor": "#dc2626", "sigla": "INT" },
+        { "nome": "Chelsea", "slug": "chelsea", "cor": "#1d4ed8", "sigla": "CHE" },
+        { "nome": "Shanghai Port", "slug": "shanghai-port", "cor": "#dc2626", "sigla": "SHP" },
+        { "nome": "São Paulo", "slug": "sao-paulo", "cor": "#dc2626", "sigla": "SAO" }
+      ]
+    },
+    {
+      "id": 52,
+      "nome": "Ramires",
+      "apelido": "Queniano Azul",
+      "nacionalidade": "Brasil",
+      "posicao": "Volante",
+      "dica": "Fez golaço de cavadinha contra o Barcelona no Camp Nou em 2012",
+      "clubes": [
+        { "nome": "Cruzeiro", "slug": "cruzeiro", "cor": "#1d4ed8", "sigla": "CRU" },
+        { "nome": "Benfica", "slug": "benfica", "cor": "#dc2626", "sigla": "BEN" },
+        { "nome": "Chelsea", "slug": "chelsea", "cor": "#1d4ed8", "sigla": "CHE" },
+        { "nome": "Palmeiras", "slug": "palmeiras", "cor": "#16a34a", "sigla": "PAL" }
+      ]
+    },
+    {
+      "id": 53,
+      "nome": "Filipe Luís",
+      "apelido": "Lateral e Técnico",
+      "nacionalidade": "Brasil",
+      "posicao": "Lateral-Esquerdo",
+      "dica": "Ídolo no Atlético de Madrid e bicampeão da Libertadores pelo Flamengo",
+      "clubes": [
+        { "nome": "Deportivo La Coruña", "slug": "deportivo", "cor": "#1d4ed8", "sigla": "DEP" },
+        { "nome": "Atlético de Madrid", "slug": "atletico-madrid", "cor": "#dc2626", "sigla": "ATM" },
+        { "nome": "Chelsea", "slug": "chelsea", "cor": "#1d4ed8", "sigla": "CHE" },
+        { "nome": "Flamengo", "slug": "flamengo", "cor": "#dc2626", "sigla": "FLA" }
+      ]
+    },
+    {
+      "id": 54,
+      "nome": "Rafinha",
+      "apelido": "Lateral Multicampão",
+      "nacionalidade": "Brasil",
+      "posicao": "Lateral-Direito",
+      "dica": "Campeão da Champions pelo Bayern e da Libertadores em 2019",
+      "clubes": [
+        { "nome": "Coritiba", "slug": "coritiba", "cor": "#16a34a", "sigla": "CFC" },
+        { "nome": "Schalke 04", "slug": "schalke", "cor": "#1d4ed8", "sigla": "S04" },
+        { "nome": "Bayern de Munique", "slug": "bayern", "cor": "#dc2626", "sigla": "BAY" },
+        { "nome": "Flamengo", "slug": "flamengo", "cor": "#dc2626", "sigla": "FLA" },
+        { "nome": "São Paulo", "slug": "sao-paulo", "cor": "#dc2626", "sigla": "SAO" }
+      ]
+    },
+    {
+      "id": 55,
+      "nome": "Diego Ribas",
+      "apelido": "Diego Camisa 10",
+      "nacionalidade": "Brasil",
+      "posicao": "Meia",
+      "dica": "Campeão brasileiro em 2002 pelo Santos e capitão histórico no Flamengo",
+      "clubes": [
+        { "nome": "Santos", "slug": "santos", "cor": "#ffffff", "sigla": "SAN" },
+        { "nome": "Porto", "slug": "porto", "cor": "#1d4ed8", "sigla": "POR" },
+        { "nome": "Werder Bremen", "slug": "werder-bremen", "cor": "#16a34a", "sigla": "SVW" },
+        { "nome": "Juventus", "slug": "juventus", "cor": "#111827", "sigla": "JUV" },
+        { "nome": "Atlético de Madrid", "slug": "atletico-madrid", "cor": "#dc2626", "sigla": "ATM" },
+        { "nome": "Flamengo", "slug": "flamengo", "cor": "#dc2626", "sigla": "FLA" }
+      ]
+    },
+    {
+      "id": 56,
+      "nome": "Alexandre Pato",
+      "apelido": "O Pato",
+      "nacionalidade": "Brasil",
+      "posicao": "Atacante",
+      "dica": "Campeão mundial com 17 anos pelo Inter e autor de gol relâmpago no Camp Nou",
+      "clubes": [
+        { "nome": "Internacional", "slug": "internacional", "cor": "#dc2626", "sigla": "INT" },
+        { "nome": "Milan", "slug": "milan", "cor": "#dc2626", "sigla": "MIL" },
+        { "nome": "Corinthians", "slug": "corinthians", "cor": "#111827", "sigla": "COR" },
+        { "nome": "São Paulo", "slug": "sao-paulo", "cor": "#dc2626", "sigla": "SAO" },
+        { "nome": "Chelsea", "slug": "chelsea", "cor": "#1d4ed8", "sigla": "CHE" }
+      ]
+    },
+    {
+      "id": 57,
+      "nome": "Fred (Volante)",
+      "apelido": "Pastor Fred",
+      "nacionalidade": "Brasil",
+      "posicao": "Volante",
+      "dica": "Disputou a Copa de 2022 e jogou 5 temporadas no Manchester United",
+      "clubes": [
+        { "nome": "Internacional", "slug": "internacional", "cor": "#dc2626", "sigla": "INT" },
+        { "nome": "Shakhtar Donetsk", "slug": "shakhtar", "cor": "#f97316", "sigla": "SHA" },
+        { "nome": "Manchester United", "slug": "manchester-united", "cor": "#da291c", "sigla": "MUN" },
+        { "nome": "Fenerbahçe", "slug": "fenerbahce", "cor": "#eab308", "sigla": "FEN" }
+      ]
+    },
+    {
+      "id": 58,
+      "nome": "Paulinho",
+      "apelido": "Volante Artilheiro",
+      "nacionalidade": "Brasil",
+      "posicao": "Volante",
+      "dica": "Campeão mundial pelo Corinthians em 2012 e jogou ao lado de Messi",
+      "clubes": [
+        { "nome": "Corinthians", "slug": "corinthians", "cor": "#111827", "sigla": "COR" },
+        { "nome": "Tottenham", "slug": "tottenham", "cor": "#1e293b", "sigla": "TOT" },
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" },
+        { "nome": "Corinthians", "slug": "corinthians", "cor": "#111827", "sigla": "COR" }
+      ]
+    },
+    {
+      "id": 59,
+      "nome": "Alex Sandro",
+      "apelido": "Lateral da Seleção",
+      "nacionalidade": "Brasil",
+      "posicao": "Lateral-Esquerdo",
+      "dica": "Pentacampeão italiano pela Juventus e campeão da Libertadores de 2011",
+      "clubes": [
+        { "nome": "Santos", "slug": "santos", "cor": "#ffffff", "sigla": "SAN" },
+        { "nome": "Porto", "slug": "porto", "cor": "#1d4ed8", "sigla": "POR" },
+        { "nome": "Juventus", "slug": "juventus", "cor": "#111827", "sigla": "JUV" },
+        { "nome": "Flamengo", "slug": "flamengo", "cor": "#dc2626", "sigla": "FLA" }
+      ]
+    },
+    {
+      "id": 60,
+      "nome": "Arthur Melo",
+      "apelido": "Arthur",
+      "nacionalidade": "Brasil",
+      "posicao": "Volante",
+      "dica": "Campeão da Libertadores de 2017 e da Copa América de 2019",
+      "clubes": [
+        { "nome": "Grêmio", "slug": "gremio", "cor": "#0ea5e9", "sigla": "GRE" },
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" },
+        { "nome": "Juventus", "slug": "juventus", "cor": "#111827", "sigla": "JUV" },
+        { "nome": "Liverpool", "slug": "liverpool", "cor": "#dc2626", "sigla": "LIV" },
+        { "nome": "Fiorentina", "slug": "fiorentina", "cor": "#7c3aed", "sigla": "FIO" }
+      ]
+    },
+    {
+      "id": 61,
+      "nome": "Dante",
+      "apelido": "Zagueiro do Bayern",
+      "nacionalidade": "Brasil",
+      "posicao": "Zagueiro",
+      "dica": "Campeão da Tríplice Coroa em 2013 pelo Bayern e capitão do Nice",
+      "clubes": [
+        { "nome": "Lille", "slug": "lille", "cor": "#dc2626", "sigla": "LIL" },
+        { "nome": "Borussia Mönchengladbach", "slug": "gladbach", "cor": "#111827", "sigla": "BMG" },
+        { "nome": "Bayern de Munique", "slug": "bayern", "cor": "#dc2626", "sigla": "BAY" },
+        { "nome": "Nice", "slug": "nice", "cor": "#dc2626", "sigla": "NIC" }
+      ]
+    },
+    {
+      "id": 62,
+      "nome": "Júlio César",
+      "apelido": "Muralha da Inter",
+      "nacionalidade": "Brasil",
+      "posicao": "Goleiro",
+      "dica": "Campeão da Champions League de 2010 pela Inter de Milão",
+      "clubes": [
+        { "nome": "Flamengo", "slug": "flamengo", "cor": "#dc2626", "sigla": "FLA" },
+        { "nome": "Inter de Milão", "slug": "inter-milao", "cor": "#1d4ed8", "sigla": "INT" },
+        { "nome": "QPR", "slug": "qpr", "cor": "#2563eb", "sigla": "QPR" },
+        { "nome": "Benfica", "slug": "benfica", "cor": "#dc2626", "sigla": "BEN" }
+      ]
+    },
+    {
+      "id": 63,
+      "nome": "Maicon",
+      "apelido": "O Colosso",
+      "nacionalidade": "Brasil",
+      "posicao": "Lateral-Direito",
+      "dica": "Fez um gol quase sem ângulo na Copa de 2010 e venceu a Champions pela Inter",
+      "clubes": [
+        { "nome": "Cruzeiro", "slug": "cruzeiro", "cor": "#1d4ed8", "sigla": "CRU" },
+        { "nome": "Monaco", "slug": "monaco", "cor": "#dc2626", "sigla": "MON" },
+        { "nome": "Inter de Milão", "slug": "inter-milao", "cor": "#1d4ed8", "sigla": "INT" },
+        { "nome": "Manchester City", "slug": "manchester-city", "cor": "#38bdf8", "sigla": "MCI" },
+        { "nome": "Roma", "slug": "roma", "cor": "#991b1b", "sigla": "ROM" }
+      ]
+    },
+    {
+      "id": 64,
+      "nome": "Lúcio",
+      "apelido": "Xerife do Penta",
+      "nacionalidade": "Brasil",
+      "posicao": "Zagueiro",
+      "dica": "Campeão da Copa de 2002 e da Champions League de 2010",
+      "clubes": [
+        { "nome": "Internacional", "slug": "internacional", "cor": "#dc2626", "sigla": "INT" },
+        { "nome": "Bayer Leverkusen", "slug": "bayer-leverkusen", "cor": "#dc2626", "sigla": "LEV" },
+        { "nome": "Bayern de Munique", "slug": "bayern", "cor": "#dc2626", "sigla": "BAY" },
+        { "nome": "Inter de Milão", "slug": "inter-milao", "cor": "#1d4ed8", "sigla": "INT" },
+        { "nome": "São Paulo", "slug": "sao-paulo", "cor": "#dc2626", "sigla": "SAO" }
+      ]
+    },
+    {
+      "id": 65,
+      "nome": "Zé Roberto",
+      "apelido": "O Eterno",
+      "nacionalidade": "Brasil",
+      "posicao": "Meia / Lateral",
+      "dica": "Jogou em alto nível até os 43 anos e fez história no Bayern e no Palmeiras",
+      "clubes": [
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" },
+        { "nome": "Bayer Leverkusen", "slug": "bayer-leverkusen", "cor": "#dc2626", "sigla": "LEV" },
+        { "nome": "Bayern de Munique", "slug": "bayern", "cor": "#dc2626", "sigla": "BAY" },
+        { "nome": "Grêmio", "slug": "gremio", "cor": "#0ea5e9", "sigla": "GRE" },
+        { "nome": "Palmeiras", "slug": "palmeiras", "cor": "#16a34a", "sigla": "PAL" }
+      ]
+    },
+    {
+      "id": 66,
+      "nome": "Dida",
+      "apelido": "Rei dos Pênaltis",
+      "nacionalidade": "Brasil",
+      "posicao": "Goleiro",
+      "dica": "Bicampeão da Champions pelo Milan e campeão mundial pelo Corinthians em 2000",
+      "clubes": [
+        { "nome": "Cruzeiro", "slug": "cruzeiro", "cor": "#1d4ed8", "sigla": "CRU" },
+        { "nome": "Corinthians", "slug": "corinthians", "cor": "#111827", "sigla": "COR" },
+        { "nome": "Milan", "slug": "milan", "cor": "#dc2626", "sigla": "MIL" },
+        { "nome": "Internacional", "slug": "internacional", "cor": "#dc2626", "sigla": "INT" }
+      ]
+    },
+    {
+      "id": 67,
+      "nome": "Gerson",
+      "apelido": "O Coringa",
+      "nacionalidade": "Brasil",
+      "posicao": "Meia",
+      "dica": "Famoso pela comemoração do Vapo e capitão rubro-negro",
+      "clubes": [
+        { "nome": "Fluminense", "slug": "fluminense", "cor": "#991b1b", "sigla": "FLU" },
+        { "nome": "Roma", "slug": "roma", "cor": "#991b1b", "sigla": "ROM" },
+        { "nome": "Fiorentina", "slug": "fiorentina", "cor": "#7c3aed", "sigla": "FIO" },
+        { "nome": "Flamengo", "slug": "flamengo", "cor": "#dc2626", "sigla": "FLA" },
+        { "nome": "Olympique de Marselha", "slug": "marselha", "cor": "#38bdf8", "sigla": "OM" },
+        { "nome": "Flamengo", "slug": "flamengo", "cor": "#dc2626", "sigla": "FLA" }
+      ]
+    },
+    {
+      "id": 68,
+      "nome": "Pedro",
+      "apelido": "Queixada / Artilheiro Reverência",
+      "nacionalidade": "Brasil",
+      "posicao": "Centroavante",
+      "dica": "Rei da América de 2022 e artilheiro da Libertadores",
+      "clubes": [
+        { "nome": "Fluminense", "slug": "fluminense", "cor": "#991b1b", "sigla": "FLU" },
+        { "nome": "Fiorentina", "slug": "fiorentina", "cor": "#7c3aed", "sigla": "FIO" },
+        { "nome": "Flamengo", "slug": "flamengo", "cor": "#dc2626", "sigla": "FLA" }
+      ]
+    },
+    {
+      "id": 69,
+      "nome": "Giorgian de Arrascaeta",
+      "apelido": "Arrasca",
+      "nacionalidade": "Uruguai",
+      "posicao": "Meia",
+      "dica": "Bicampeão da Copa do Brasil no Cruzeiro e ídolo histórico do Flamengo",
+      "clubes": [
+        { "nome": "Defensor Sporting", "slug": "defensor", "cor": "#7c3aed", "sigla": "DEF" },
+        { "nome": "Cruzeiro", "slug": "cruzeiro", "cor": "#1d4ed8", "sigla": "CRU" },
+        { "nome": "Flamengo", "slug": "flamengo", "cor": "#dc2626", "sigla": "FLA" }
+      ]
+    },
+    {
+      "id": 70,
+      "nome": "Gustavo Gómez",
+      "apelido": "Xerife Paraguaio",
+      "nacionalidade": "Paraguai",
+      "posicao": "Zagueiro",
+      "dica": "Capitão bicampeão da Libertadores pelo Palmeiras",
+      "clubes": [
+        { "nome": "Lanús", "slug": "lanus", "cor": "#7f1d1d", "sigla": "LAN" },
+        { "nome": "Milan", "slug": "milan", "cor": "#dc2626", "sigla": "MIL" },
+        { "nome": "Palmeiras", "slug": "palmeiras", "cor": "#16a34a", "sigla": "PAL" }
+      ]
+    },
+    {
+      "id": 71,
+      "nome": "Enner Valencia",
+      "apelido": "Superman Equatoriano",
+      "nacionalidade": "Equador",
+      "posicao": "Atacante",
+      "dica": "Maior artilheiro da seleção do Equador e brilhou na abertura da Copa 2022",
+      "clubes": [
+        { "nome": "West Ham", "slug": "west-ham", "cor": "#7f1d1d", "sigla": "WHU" },
+        { "nome": "Everton", "slug": "everton", "cor": "#1d4ed8", "sigla": "EVE" },
+        { "nome": "Tigres", "slug": "tigres", "cor": "#facc15", "sigla": "TIG" },
+        { "nome": "Fenerbahçe", "slug": "fenerbahce", "cor": "#eab308", "sigla": "FEN" },
+        { "nome": "Internacional", "slug": "internacional", "cor": "#dc2626", "sigla": "INT" }
+      ]
+    },
+    {
+      "id": 72,
+      "nome": "James Rodríguez",
+      "apelido": "Camisa 10 da Colômbia",
+      "nacionalidade": "Colômbia",
+      "posicao": "Meia",
+      "dica": "Artilheiro da Copa do Mundo de 2014 no Brasil e vencedor do Puskás",
+      "clubes": [
+        { "nome": "Porto", "slug": "porto", "cor": "#1d4ed8", "sigla": "POR" },
+        { "nome": "Monaco", "slug": "monaco", "cor": "#dc2626", "sigla": "MON" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" },
+        { "nome": "Bayern de Munique", "slug": "bayern", "cor": "#dc2626", "sigla": "BAY" },
+        { "nome": "Everton", "slug": "everton", "cor": "#1d4ed8", "sigla": "EVE" },
+        { "nome": "São Paulo", "slug": "sao-paulo", "cor": "#dc2626", "sigla": "SAO" }
+      ]
+    },
+    {
+      "id": 73,
+      "nome": "Memphis Depay",
+      "apelido": "Memphis",
+      "nacionalidade": "Holanda",
+      "posicao": "Atacante",
+      "dica": "Estrela da seleção holandesa que desembarcou no Corinthians em 2024",
+      "clubes": [
+        { "nome": "PSV", "slug": "psv", "cor": "#dc2626", "sigla": "PSV" },
+        { "nome": "Manchester United", "slug": "manchester-united", "cor": "#da291c", "sigla": "MUN" },
+        { "nome": "Lyon", "slug": "lyon", "cor": "#1d4ed8", "sigla": "OL" },
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" },
+        { "nome": "Atlético de Madrid", "slug": "atletico-madrid", "cor": "#dc2626", "sigla": "ATM" },
+        { "nome": "Corinthians", "slug": "corinthians", "cor": "#111827", "sigla": "COR" }
+      ]
+    },
+    {
+      "id": 74,
+      "nome": "Dimitri Payet",
+      "apelido": "O Maestro Francês",
+      "nacionalidade": "França",
+      "posicao": "Meia",
+      "dica": "Destaque da Euro 2016 famoso pelas cobranças de falta perfeitas",
+      "clubes": [
+        { "nome": "Lille", "slug": "lille", "cor": "#dc2626", "sigla": "LIL" },
+        { "nome": "Olympique de Marselha", "slug": "marselha", "cor": "#38bdf8", "sigla": "OM" },
+        { "nome": "West Ham", "slug": "west-ham", "cor": "#7f1d1d", "sigla": "WHU" },
+        { "nome": "Vasco da Gama", "slug": "vasco", "cor": "#111827", "sigla": "VAS" }
+      ]
+    },
+    {
+      "id": 75,
+      "nome": "Arturo Vidal",
+      "apelido": "El Rey Arturo",
+      "nacionalidade": "Chile",
+      "posicao": "Volante",
+      "dica": "Bicampeão da Copa América pelo Chile e campeão da Libertadores em 2022",
+      "clubes": [
+        { "nome": "Bayer Leverkusen", "slug": "bayer-leverkusen", "cor": "#dc2626", "sigla": "LEV" },
+        { "nome": "Juventus", "slug": "juventus", "cor": "#111827", "sigla": "JUV" },
+        { "nome": "Bayern de Munique", "slug": "bayern", "cor": "#dc2626", "sigla": "BAY" },
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" },
+        { "nome": "Inter de Milão", "slug": "inter-milao", "cor": "#1d4ed8", "sigla": "INT" },
+        { "nome": "Flamengo", "slug": "flamengo", "cor": "#dc2626", "sigla": "FLA" }
+      ]
+    },
+    {
+      "id": 76,
+      "nome": "Jude Bellingham",
+      "apelido": "Hey Jude",
+      "nacionalidade": "Inglaterra",
+      "posicao": "Meia",
+      "dica": "Vencedor do Golden Boy 2023 e camisa 5 do Real Madrid",
+      "clubes": [
+        { "nome": "Birmingham City", "slug": "birmingham", "cor": "#1d4ed8", "sigla": "BIR" },
+        { "nome": "Borussia Dortmund", "slug": "borussia-dortmund", "cor": "#facc15", "sigla": "BVB" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" }
+      ]
+    },
+    {
+      "id": 77,
+      "nome": "Kevin De Bruyne",
+      "apelido": "KDB",
+      "nacionalidade": "Bélgica",
+      "posicao": "Meia",
+      "dica": "Rei das assistências da Premier League pelo Manchester City",
+      "clubes": [
+        { "nome": "Genk", "slug": "genk", "cor": "#1d4ed8", "sigla": "GNK" },
+        { "nome": "Chelsea", "slug": "chelsea", "cor": "#1d4ed8", "sigla": "CHE" },
+        { "nome": "Wolfsburg", "slug": "wolfsburg", "cor": "#16a34a", "sigla": "WOB" },
+        { "nome": "Manchester City", "slug": "manchester-city", "cor": "#38bdf8", "sigla": "MCI" }
+      ]
+    },
+    {
+      "id": 78,
+      "nome": "Rodri",
+      "apelido": "Bola de Ouro 2024",
+      "nacionalidade": "Espanha",
+      "posicao": "Volante",
+      "dica": "Marcou o gol do título da Champions de 2023 e venceu a Bola de Ouro 2024",
+      "clubes": [
+        { "nome": "Villarreal", "slug": "villarreal", "cor": "#facc15", "sigla": "VIL" },
+        { "nome": "Atlético de Madrid", "slug": "atletico-madrid", "cor": "#dc2626", "sigla": "ATM" },
+        { "nome": "Manchester City", "slug": "manchester-city", "cor": "#38bdf8", "sigla": "MCI" }
+      ]
+    },
+    {
+      "id": 79,
+      "nome": "Harry Kane",
+      "apelido": "Furacão Inglês",
+      "nacionalidade": "Inglaterra",
+      "posicao": "Centroavante",
+      "dica": "Maior artilheiro da história da seleção inglesa e do Tottenham",
+      "clubes": [
+        { "nome": "Tottenham", "slug": "tottenham", "cor": "#1e293b", "sigla": "TOT" },
+        { "nome": "Bayern de Munique", "slug": "bayern", "cor": "#dc2626", "sigla": "BAY" }
+      ]
+    },
+    {
+      "id": 80,
+      "nome": "Karim Benzema",
+      "apelido": "El Gato",
+      "nacionalidade": "França",
+      "posicao": "Centroavante",
+      "dica": "Vencedor da Bola de Ouro 2022 e pentacampeão da Champions League",
+      "clubes": [
+        { "nome": "Lyon", "slug": "lyon", "cor": "#1d4ed8", "sigla": "OL" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" },
+        { "nome": "Al-Ittihad", "slug": "al-ittihad", "cor": "#facc15", "sigla": "ITT" }
+      ]
+    },
+    {
+      "id": 81,
+      "nome": "Toni Kroos",
+      "apelido": "O Sniper Alemão",
+      "nacionalidade": "Alemanha",
+      "posicao": "Meia",
+      "dica": "Campeão mundial em 2014 e 6 vezes campeão da Champions League",
+      "clubes": [
+        { "nome": "Bayern de Munique", "slug": "bayern", "cor": "#dc2626", "sigla": "BAY" },
+        { "nome": "Bayer Leverkusen", "slug": "bayer-leverkusen", "cor": "#dc2626", "sigla": "LEV" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" }
+      ]
+    },
+    {
+      "id": 82,
+      "nome": "Sergio Ramos",
+      "apelido": "SR4",
+      "nacionalidade": "Espanha",
+      "posicao": "Zagueiro",
+      "dica": "Zagueiro artilheiro autor do gol de cabeça aos 93 minutos em Lisboa 2014",
+      "clubes": [
+        { "nome": "Sevilla", "slug": "sevilla", "cor": "#dc2626", "sigla": "SEV" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" },
+        { "nome": "Paris Saint-Germain", "slug": "psg", "cor": "#004170", "sigla": "PSG" },
+        { "nome": "Sevilla", "slug": "sevilla", "cor": "#dc2626", "sigla": "SEV" }
+      ]
+    },
+    {
+      "id": 83,
+      "nome": "Gareth Bale",
+      "apelido": "O Expresso de Gales",
+      "nacionalidade": "País de Gales",
+      "posicao": "Ponta",
+      "dica": "Fez um gol de bicicleta inesquecível na final da Champions de 2018",
+      "clubes": [
+        { "nome": "Southampton", "slug": "southampton", "cor": "#dc2626", "sigla": "SOU" },
+        { "nome": "Tottenham", "slug": "tottenham", "cor": "#1e293b", "sigla": "TOT" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" },
+        { "nome": "LAFC", "slug": "lafc", "cor": "#111827", "sigla": "LAFC" }
+      ]
+    },
+    {
+      "id": 84,
+      "nome": "Eden Hazard",
+      "apelido": "O Mago Belga",
+      "nacionalidade": "Bélgica",
+      "posicao": "Ponta-Esquerda",
+      "dica": "Craque do Chelsea e bola de prata da Copa do Mundo de 2018",
+      "clubes": [
+        { "nome": "Lille", "slug": "lille", "cor": "#dc2626", "sigla": "LIL" },
+        { "nome": "Chelsea", "slug": "chelsea", "cor": "#1d4ed8", "sigla": "CHE" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" }
+      ]
+    },
+    {
+      "id": 85,
+      "nome": "Antoine Griezmann",
+      "apelido": "O Pequeno Príncipe",
+      "nacionalidade": "França",
+      "posicao": "Atacante",
+      "dica": "Campeão mundial em 2018 e maior artilheiro da história do Atlético de Madrid",
+      "clubes": [
+        { "nome": "Real Sociedad", "slug": "real-sociedad", "cor": "#2563eb", "sigla": "RSO" },
+        { "nome": "Atlético de Madrid", "slug": "atletico-madrid", "cor": "#dc2626", "sigla": "ATM" },
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" },
+        { "nome": "Atlético de Madrid", "slug": "atletico-madrid", "cor": "#dc2626", "sigla": "ATM" }
+      ]
+    },
+    {
+      "id": 86,
+      "nome": "Sadio Mané",
+      "apelido": "O Leão de Senegal",
+      "nacionalidade": "Senegal",
+      "posicao": "Atacante",
+      "dica": "Campeão da Champions pelo Liverpool e da Copa Africana por Senegal",
+      "clubes": [
+        { "nome": "RB Salzburg", "slug": "rb-salzburg", "cor": "#dc2626", "sigla": "RBS" },
+        { "nome": "Southampton", "slug": "southampton", "cor": "#dc2626", "sigla": "SOU" },
+        { "nome": "Liverpool", "slug": "liverpool", "cor": "#dc2626", "sigla": "LIV" },
+        { "nome": "Bayern de Munique", "slug": "bayern", "cor": "#dc2626", "sigla": "BAY" },
+        { "nome": "Al-Nassr", "slug": "al-nassr", "cor": "#eab308", "sigla": "NAS" }
+      ]
+    },
+    {
+      "id": 87,
+      "nome": "Virgil van Dijk",
+      "apelido": "A Muralha Holandesa",
+      "nacionalidade": "Holanda",
+      "posicao": "Zagueiro",
+      "dica": "Capitão do Liverpool e eleito Melhor Jogador da UEFA em 2019",
+      "clubes": [
+        { "nome": "Groningen", "slug": "groningen", "cor": "#16a34a", "sigla": "GRO" },
+        { "nome": "Celtic", "slug": "celtic", "cor": "#16a34a", "sigla": "CEL" },
+        { "nome": "Southampton", "slug": "southampton", "cor": "#dc2626", "sigla": "SOU" },
+        { "nome": "Liverpool", "slug": "liverpool", "cor": "#dc2626", "sigla": "LIV" }
+      ]
+    },
+    {
+      "id": 88,
+      "nome": "Thibaut Courtois",
+      "apelido": "A Muralha Belga",
+      "nacionalidade": "Bélgica",
+      "posicao": "Goleiro",
+      "dica": "Fez atuação histórica na final da Champions de 2022 contra o Liverpool",
+      "clubes": [
+        { "nome": "Genk", "slug": "genk", "cor": "#1d4ed8", "sigla": "GNK" },
+        { "nome": "Atlético de Madrid", "slug": "atletico-madrid", "cor": "#dc2626", "sigla": "ATM" },
+        { "nome": "Chelsea", "slug": "chelsea", "cor": "#1d4ed8", "sigla": "CHE" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" }
+      ]
+    },
+    {
+      "id": 89,
+      "nome": "Manuel Neuer",
+      "apelido": "O Goleiro-Linha",
+      "nacionalidade": "Alemanha",
+      "posicao": "Goleiro",
+      "dica": "Campeão mundial em 2014 e revolucionou a posição jogando fora da área",
+      "clubes": [
+        { "nome": "Schalke 04", "slug": "schalke", "cor": "#1d4ed8", "sigla": "S04" },
+        { "nome": "Bayern de Munique", "slug": "bayern", "cor": "#dc2626", "sigla": "BAY" }
+      ]
+    },
+    {
+      "id": 90,
+      "nome": "Gianluigi Buffon",
+      "apelido": "Gigi Buffon",
+      "nacionalidade": "Itália",
+      "posicao": "Goleiro",
+      "dica": "Lenda italiana campeã da Copa do Mundo de 2006",
+      "clubes": [
+        { "nome": "Parma", "slug": "parma", "cor": "#facc15", "sigla": "PAR" },
+        { "nome": "Juventus", "slug": "juventus", "cor": "#111827", "sigla": "JUV" },
+        { "nome": "Paris Saint-Germain", "slug": "psg", "cor": "#004170", "sigla": "PSG" },
+        { "nome": "Juventus", "slug": "juventus", "cor": "#111827", "sigla": "JUV" }
+      ]
+    },
+    {
+      "id": 91,
+      "nome": "Zinédine Zidane",
+      "apelido": "Zizou",
+      "nacionalidade": "França",
+      "posicao": "Meia",
+      "dica": "Fez dois gols na final da Copa de 1998 e venceu 3 Champions como técnico",
+      "clubes": [
+        { "nome": "Bordeaux", "slug": "bordeaux", "cor": "#1e3a8a", "sigla": "BOR" },
+        { "nome": "Juventus", "slug": "juventus", "cor": "#111827", "sigla": "JUV" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" }
+      ]
+    },
+    {
+      "id": 92,
+      "nome": "Thierry Henry",
+      "apelido": "Titi Henry",
+      "nacionalidade": "França",
+      "posicao": "Atacante",
+      "dica": "Maior artilheiro da história do Arsenal e campeão invicto da Premier League",
+      "clubes": [
+        { "nome": "Monaco", "slug": "monaco", "cor": "#dc2626", "sigla": "MON" },
+        { "nome": "Juventus", "slug": "juventus", "cor": "#111827", "sigla": "JUV" },
+        { "nome": "Arsenal", "slug": "arsenal", "cor": "#dc2626", "sigla": "ARS" },
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" },
+        { "nome": "New York Red Bulls", "slug": "ny-red-bulls", "cor": "#dc2626", "sigla": "NYR" }
+      ]
+    },
+    {
+      "id": 93,
+      "nome": "David Beckham",
+      "apelido": "O Rei das Faltas",
+      "nacionalidade": "Inglaterra",
+      "posicao": "Meia",
+      "dica": "Ícone mundial camisa 7 do United, Galáctico do Real e dono do Inter Miami",
+      "clubes": [
+        { "nome": "Manchester United", "slug": "manchester-united", "cor": "#da291c", "sigla": "MUN" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" },
+        { "nome": "LA Galaxy", "slug": "la-galaxy", "cor": "#1d4ed8", "sigla": "LAG" },
+        { "nome": "Milan", "slug": "milan", "cor": "#dc2626", "sigla": "MIL" },
+        { "nome": "Paris Saint-Germain", "slug": "psg", "cor": "#004170", "sigla": "PSG" }
+      ]
+    },
+    {
+      "id": 94,
+      "nome": "Wayne Rooney",
+      "apelido": "Shrek / Wazza",
+      "nacionalidade": "Inglaterra",
+      "posicao": "Atacante",
+      "dica": "Maior artilheiro da história do Manchester United",
+      "clubes": [
+        { "nome": "Everton", "slug": "everton", "cor": "#1d4ed8", "sigla": "EVE" },
+        { "nome": "Manchester United", "slug": "manchester-united", "cor": "#da291c", "sigla": "MUN" },
+        { "nome": "Everton", "slug": "everton", "cor": "#1d4ed8", "sigla": "EVE" },
+        { "nome": "D.C. United", "slug": "dc-united", "cor": "#111827", "sigla": "DCU" }
+      ]
+    },
+    {
+      "id": 95,
+      "nome": "Didier Drogba",
+      "apelido": "O Rei de Munique",
+      "nacionalidade": "Costa do Marfim",
+      "posicao": "Centroavante",
+      "dica": "Herói absoluto da primeira Champions League do Chelsea em 2012",
+      "clubes": [
+        { "nome": "Olympique de Marselha", "slug": "marselha", "cor": "#38bdf8", "sigla": "OM" },
+        { "nome": "Chelsea", "slug": "chelsea", "cor": "#1d4ed8", "sigla": "CHE" },
+        { "nome": "Galatasaray", "slug": "galatasaray", "cor": "#dc2626", "sigla": "GAL" },
+        { "nome": "Chelsea", "slug": "chelsea", "cor": "#1d4ed8", "sigla": "CHE" }
+      ]
+    },
+    {
+      "id": 96,
+      "nome": "Samuel Eto'o",
+      "apelido": "O Leão Indomável",
+      "nacionalidade": "Camarões",
+      "posicao": "Centroavante",
+      "dica": "Conquistou duas Tríplices Coroas seguidas por Barcelona e Inter de Milão",
+      "clubes": [
+        { "nome": "Mallorca", "slug": "mallorca", "cor": "#dc2626", "sigla": "MLL" },
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" },
+        { "nome": "Inter de Milão", "slug": "inter-milao", "cor": "#1d4ed8", "sigla": "INT" },
+        { "nome": "Chelsea", "slug": "chelsea", "cor": "#1d4ed8", "sigla": "CHE" }
+      ]
+    },
+    {
+      "id": 97,
+      "nome": "Andrea Pirlo",
+      "apelido": "Il Maestro",
+      "nacionalidade": "Itália",
+      "posicao": "Volante / Meia",
+      "dica": "Gênio dos passes longos que jogou nos três gigantes da Itália",
+      "clubes": [
+        { "nome": "Inter de Milão", "slug": "inter-milao", "cor": "#1d4ed8", "sigla": "INT" },
+        { "nome": "Milan", "slug": "milan", "cor": "#dc2626", "sigla": "MIL" },
+        { "nome": "Juventus", "slug": "juventus", "cor": "#111827", "sigla": "JUV" },
+        { "nome": "New York City FC", "slug": "nycfc", "cor": "#38bdf8", "sigla": "NYC" }
+      ]
+    },
+    {
+      "id": 98,
+      "nome": "Andrés Iniesta",
+      "apelido": "Don Andrés",
+      "nacionalidade": "Espanha",
+      "posicao": "Meia",
+      "dica": "Autor do gol do título da Espanha na Copa do Mundo de 2010",
+      "clubes": [
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" },
+        { "nome": "Vissel Kobe", "slug": "vissel-kobe", "cor": "#7f1d1d", "sigla": "VIS" }
+      ]
+    },
+    {
+      "id": 99,
+      "nome": "Sergio Agüero",
+      "apelido": "Kun Agüero",
+      "nacionalidade": "Argentina",
+      "posicao": "Centroavante",
+      "dica": "Autor do gol lendário nos acréscimos (93:20) que deu a Premier League ao City",
+      "clubes": [
+        { "nome": "Independiente", "slug": "independiente", "cor": "#dc2626", "sigla": "IND" },
+        { "nome": "Atlético de Madrid", "slug": "atletico-madrid", "cor": "#dc2626", "sigla": "ATM" },
+        { "nome": "Manchester City", "slug": "manchester-city", "cor": "#38bdf8", "sigla": "MCI" },
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" }
+      ]
+    },
+    {
+      "id": 100,
+      "nome": "Edinson Cavani",
+      "apelido": "El Matador",
+      "nacionalidade": "Uruguai",
+      "posicao": "Centroavante",
+      "dica": "Artilheiro uruguaio que brilhou na Itália, França, Inglaterra e foi para o Boca",
+      "clubes": [
+        { "nome": "Palermo", "slug": "palermo", "cor": "#f472b6", "sigla": "PAL" },
+        { "nome": "Napoli", "slug": "napoli", "cor": "#0284c7", "sigla": "NAP" },
+        { "nome": "Paris Saint-Germain", "slug": "psg", "cor": "#004170", "sigla": "PSG" },
+        { "nome": "Manchester United", "slug": "manchester-united", "cor": "#da291c", "sigla": "MUN" },
+        { "nome": "Valencia", "slug": "valencia", "cor": "#f97316", "sigla": "VAL" },
+        { "nome": "Boca Juniors", "slug": "boca-juniors", "cor": "#1d4ed8", "sigla": "BOC" }
+      ]
+    },
+    {
+      "id": 101,
+      "nome": "Diego Maradona",
+      "apelido": "El Pibe de Oro",
+      "nacionalidade": "Argentina",
+      "posicao": "Meia-Atacante",
+      "dica": "Campeão da Copa de 1986, autor da Mão de Deus e do Gol do Século",
+      "clubes": [
+        { "nome": "Argentinos Juniors", "slug": "argentinos-juniors", "cor": "#dc2626", "sigla": "ARG" },
+        { "nome": "Boca Juniors", "slug": "boca-juniors", "cor": "#1d4ed8", "sigla": "BOC" },
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" },
+        { "nome": "Napoli", "slug": "napoli", "cor": "#0284c7", "sigla": "NAP" },
+        { "nome": "Sevilla", "slug": "sevilla", "cor": "#dc2626", "sigla": "SEV" }
+      ]
+    },
+    {
+      "id": 102,
+      "nome": "Johan Cruyff",
+      "apelido": "O Holandês Voador",
+      "nacionalidade": "Holanda",
+      "posicao": "Atacante / Meia",
+      "dica": "3 Bolas de Ouro e líder do lendário Carrossel Holandês",
+      "clubes": [
+        { "nome": "Ajax", "slug": "ajax", "cor": "#dc2626", "sigla": "AJA" },
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" },
+        { "nome": "Feyenoord", "slug": "feyenoord", "cor": "#dc2626", "sigla": "FEY" }
+      ]
+    },
+    {
+      "id": 103,
+      "nome": "Ruud Gullit",
+      "apelido": "A Tulipa Negra",
+      "nacionalidade": "Holanda",
+      "posicao": "Meia / Atacante",
+      "dica": "Bola de Ouro de 1987 e campeão da Euro 1988 pela Holanda",
+      "clubes": [
+        { "nome": "Feyenoord", "slug": "feyenoord", "cor": "#dc2626", "sigla": "FEY" },
+        { "nome": "PSV", "slug": "psv", "cor": "#dc2626", "sigla": "PSV" },
+        { "nome": "Milan", "slug": "milan", "cor": "#dc2626", "sigla": "MIL" },
+        { "nome": "Sampdoria", "slug": "sampdoria", "cor": "#1d4ed8", "sigla": "SAM" },
+        { "nome": "Chelsea", "slug": "chelsea", "cor": "#1d4ed8", "sigla": "CHE" }
+      ]
+    },
+    {
+      "id": 104,
+      "nome": "Marco van Basten",
+      "apelido": "O Cisne de Utrecht",
+      "nacionalidade": "Holanda",
+      "posicao": "Centroavante",
+      "dica": "3 Bolas de Ouro e autor de um dos voleios mais famosos da Euro 1988",
+      "clubes": [
+        { "nome": "Ajax", "slug": "ajax", "cor": "#dc2626", "sigla": "AJA" },
+        { "nome": "Milan", "slug": "milan", "cor": "#dc2626", "sigla": "MIL" }
+      ]
+    },
+    {
+      "id": 105,
+      "nome": "Luís Figo",
+      "apelido": "Bola de Ouro 2000",
+      "nacionalidade": "Portugal",
+      "posicao": "Meia / Ponta",
+      "dica": "Protagonizou a transferência mais polêmica entre Barcelona e Real Madrid",
+      "clubes": [
+        { "nome": "Sporting", "slug": "sporting", "cor": "#008057", "sigla": "SCP" },
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" },
+        { "nome": "Inter de Milão", "slug": "inter-milao", "cor": "#1d4ed8", "sigla": "INT" }
+      ]
+    },
+    {
+      "id": 106,
+      "nome": "Andriy Shevchenko",
+      "apelido": "Sheva",
+      "nacionalidade": "Ucrânia",
+      "posicao": "Centroavante",
+      "dica": "Bola de Ouro de 2004 e herói do Milan na Champions de 2003",
+      "clubes": [
+        { "nome": "Dynamo Kyiv", "slug": "dynamo-kyiv", "cor": "#1d4ed8", "sigla": "DYN" },
+        { "nome": "Milan", "slug": "milan", "cor": "#dc2626", "sigla": "MIL" },
+        { "nome": "Chelsea", "slug": "chelsea", "cor": "#1d4ed8", "sigla": "CHE" }
+      ]
+    },
+    {
+      "id": 107,
+      "nome": "Pavel Nedvěd",
+      "apelido": "Fúria Tcheca",
+      "nacionalidade": "República Tcheca",
+      "posicao": "Meia",
+      "dica": "Vencedor da Bola de Ouro de 2003 e ídolo histórico da Juventus",
+      "clubes": [
+        { "nome": "Sparta Praga", "slug": "sparta-praga", "cor": "#991b1b", "sigla": "SPA" },
+        { "nome": "Lazio", "slug": "lazio", "cor": "#38bdf8", "sigla": "LAZ" },
+        { "nome": "Juventus", "slug": "juventus", "cor": "#111827", "sigla": "JUV" }
+      ]
+    },
+    {
+      "id": 108,
+      "nome": "Michael Owen",
+      "apelido": "Garoto Prodígio",
+      "nacionalidade": "Inglaterra",
+      "posicao": "Atacante",
+      "dica": "Venceu a Bola de Ouro de 2001 com apenas 22 anos",
+      "clubes": [
+        { "nome": "Liverpool", "slug": "liverpool", "cor": "#dc2626", "sigla": "LIV" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" },
+        { "nome": "Newcastle", "slug": "newcastle", "cor": "#111827", "sigla": "NEW" },
+        { "nome": "Manchester United", "slug": "manchester-united", "cor": "#da291c", "sigla": "MUN" }
+      ]
+    },
+    {
+      "id": 109,
+      "nome": "Frank Lampard",
+      "apelido": "Super Frank",
+      "nacionalidade": "Inglaterra",
+      "posicao": "Meia",
+      "dica": "Maior artilheiro da história do Chelsea mesmo sendo meio-campista",
+      "clubes": [
+        { "nome": "West Ham", "slug": "west-ham", "cor": "#7f1d1d", "sigla": "WHU" },
+        { "nome": "Chelsea", "slug": "chelsea", "cor": "#1d4ed8", "sigla": "CHE" },
+        { "nome": "Manchester City", "slug": "manchester-city", "cor": "#38bdf8", "sigla": "MCI" },
+        { "nome": "New York City FC", "slug": "nycfc", "cor": "#38bdf8", "sigla": "NYC" }
+      ]
+    },
+    {
+      "id": 110,
+      "nome": "Steven Gerrard",
+      "apelido": "Stevie G",
+      "nacionalidade": "Inglaterra",
+      "posicao": "Meia",
+      "dica": "Capitão do Milagre de Istambul na Champions de 2005 pelo Liverpool",
+      "clubes": [
+        { "nome": "Liverpool", "slug": "liverpool", "cor": "#dc2626", "sigla": "LIV" },
+        { "nome": "LA Galaxy", "slug": "la-galaxy", "cor": "#1d4ed8", "sigla": "LAG" }
+      ]
+    },
+    {
+      "id": 111,
+      "nome": "Xabi Alonso",
+      "apelido": "O Professor Basco",
+      "nacionalidade": "Espanha",
+      "posicao": "Volante",
+      "dica": "Campeão mundial em 2010 e campeão invicto da Bundesliga como técnico",
+      "clubes": [
+        { "nome": "Real Sociedad", "slug": "real-sociedad", "cor": "#2563eb", "sigla": "RSO" },
+        { "nome": "Liverpool", "slug": "liverpool", "cor": "#dc2626", "sigla": "LIV" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" },
+        { "nome": "Bayern de Munique", "slug": "bayern", "cor": "#dc2626", "sigla": "BAY" }
+      ]
+    },
+    {
+      "id": 112,
+      "nome": "Cesc Fàbregas",
+      "apelido": "Cesc",
+      "nacionalidade": "Espanha",
+      "posicao": "Meia",
+      "dica": "Deu a assistência do gol do título da Espanha na final da Copa de 2010",
+      "clubes": [
+        { "nome": "Arsenal", "slug": "arsenal", "cor": "#dc2626", "sigla": "ARS" },
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" },
+        { "nome": "Chelsea", "slug": "chelsea", "cor": "#1d4ed8", "sigla": "CHE" },
+        { "nome": "Monaco", "slug": "monaco", "cor": "#dc2626", "sigla": "MON" }
+      ]
+    },
+    {
+      "id": 113,
+      "nome": "Mesut Özil",
+      "apelido": "Rei das Assistências",
+      "nacionalidade": "Alemanha",
+      "posicao": "Meia",
+      "dica": "Campeão da Copa de 2014 famoso pelos passes geniais de canhota",
+      "clubes": [
+        { "nome": "Schalke 04", "slug": "schalke", "cor": "#1d4ed8", "sigla": "S04" },
+        { "nome": "Werder Bremen", "slug": "werder-bremen", "cor": "#16a34a", "sigla": "SVW" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" },
+        { "nome": "Arsenal", "slug": "arsenal", "cor": "#dc2626", "sigla": "ARS" },
+        { "nome": "Fenerbahçe", "slug": "fenerbahce", "cor": "#eab308", "sigla": "FEN" }
+      ]
+    },
+    {
+      "id": 114,
+      "nome": "Arjen Robben",
+      "apelido": "O Homem da Jogada Cortando pra Dentro",
+      "nacionalidade": "Holanda",
+      "posicao": "Ponta-Direita",
+      "dica": "Marcou o gol do título da Champions de 2013 pelo Bayern em Wembley",
+      "clubes": [
+        { "nome": "Groningen", "slug": "groningen", "cor": "#16a34a", "sigla": "GRO" },
+        { "nome": "PSV", "slug": "psv", "cor": "#dc2626", "sigla": "PSV" },
+        { "nome": "Chelsea", "slug": "chelsea", "cor": "#1d4ed8", "sigla": "CHE" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" },
+        { "nome": "Bayern de Munique", "slug": "bayern", "cor": "#dc2626", "sigla": "BAY" }
+      ]
+    },
+    {
+      "id": 115,
+      "nome": "Franck Ribéry",
+      "apelido": "Kaiser Franck",
+      "nacionalidade": "França",
+      "posicao": "Ponta-Esquerda",
+      "dica": "Formou a dupla lendária Robbery com Robben no Bayern de Munique",
+      "clubes": [
+        { "nome": "Galatasaray", "slug": "galatasaray", "cor": "#dc2626", "sigla": "GAL" },
+        { "nome": "Olympique de Marselha", "slug": "marselha", "cor": "#38bdf8", "sigla": "OM" },
+        { "nome": "Bayern de Munique", "slug": "bayern", "cor": "#dc2626", "sigla": "BAY" },
+        { "nome": "Fiorentina", "slug": "fiorentina", "cor": "#7c3aed", "sigla": "FIO" }
+      ]
+    },
+    {
+      "id": 116,
+      "nome": "Alexis Sánchez",
+      "apelido": "El Niño Maravilla",
+      "nacionalidade": "Chile",
+      "posicao": "Atacante",
+      "dica": "Maior artilheiro da seleção chilena e bicampeão da Copa América",
+      "clubes": [
+        { "nome": "Udinese", "slug": "udinese", "cor": "#111827", "sigla": "UDI" },
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" },
+        { "nome": "Arsenal", "slug": "arsenal", "cor": "#dc2626", "sigla": "ARS" },
+        { "nome": "Manchester United", "slug": "manchester-united", "cor": "#da291c", "sigla": "MUN" },
+        { "nome": "Inter de Milão", "slug": "inter-milao", "cor": "#1d4ed8", "sigla": "INT" },
+        { "nome": "Olympique de Marselha", "slug": "marselha", "cor": "#38bdf8", "sigla": "OM" }
+      ]
+    },
+    {
+      "id": 117,
+      "nome": "Radamel Falcao",
+      "apelido": "El Tigre",
+      "nacionalidade": "Colômbia",
+      "posicao": "Centroavante",
+      "dica": "Bicampeão e artilheiro absoluto da UEFA Europa League por Porto e Atlético",
+      "clubes": [
+        { "nome": "River Plate", "slug": "river-plate", "cor": "#dc2626", "sigla": "RIV" },
+        { "nome": "Porto", "slug": "porto", "cor": "#1d4ed8", "sigla": "POR" },
+        { "nome": "Atlético de Madrid", "slug": "atletico-madrid", "cor": "#dc2626", "sigla": "ATM" },
+        { "nome": "Monaco", "slug": "monaco", "cor": "#dc2626", "sigla": "MON" },
+        { "nome": "Manchester United", "slug": "manchester-united", "cor": "#da291c", "sigla": "MUN" },
+        { "nome": "Galatasaray", "slug": "galatasaray", "cor": "#dc2626", "sigla": "GAL" }
+      ]
+    },
+    {
+      "id": 118,
+      "nome": "Paulo Dybala",
+      "apelido": "La Joya",
+      "nacionalidade": "Argentina",
+      "posicao": "Meia-Atacante",
+      "dica": "Famoso pela comemoração da máscara e campeão da Copa de 2022",
+      "clubes": [
+        { "nome": "Palermo", "slug": "palermo", "cor": "#f472b6", "sigla": "PAL" },
+        { "nome": "Juventus", "slug": "juventus", "cor": "#111827", "sigla": "JUV" },
+        { "nome": "Roma", "slug": "roma", "cor": "#991b1b", "sigla": "ROM" }
+      ]
+    },
+    {
+      "id": 119,
+      "nome": "Lautaro Martínez",
+      "apelido": "El Toro",
+      "nacionalidade": "Argentina",
+      "posicao": "Centroavante",
+      "dica": "Capitão da Inter de Milão e artilheiro da Copa América de 2024",
+      "clubes": [
+        { "nome": "Racing Club", "slug": "racing-club", "cor": "#38bdf8", "sigla": "RAC" },
+        { "nome": "Inter de Milão", "slug": "inter-milao", "cor": "#1d4ed8", "sigla": "INT" }
+      ]
+    },
+    {
+      "id": 120,
+      "nome": "Julián Álvarez",
+      "apelido": "La Araña",
+      "nacionalidade": "Argentina",
+      "posicao": "Atacante",
+      "dica": "Campeão da Libertadores, da Champions League e da Copa do Mundo antes dos 24 anos",
+      "clubes": [
+        { "nome": "River Plate", "slug": "river-plate", "cor": "#dc2626", "sigla": "RIV" },
+        { "nome": "Manchester City", "slug": "manchester-city", "cor": "#38bdf8", "sigla": "MCI" },
+        { "nome": "Atlético de Madrid", "slug": "atletico-madrid", "cor": "#dc2626", "sigla": "ATM" }
+      ]
+    },
+    {
+      "id": 121,
+      "nome": "Enzo Fernández",
+      "apelido": "Melhor Jovem da Copa 2022",
+      "nacionalidade": "Argentina",
+      "posicao": "Meia",
+      "dica": "Eleito revelação da Copa do Catar e contratação recorde do Chelsea",
+      "clubes": [
+        { "nome": "River Plate", "slug": "river-plate", "cor": "#dc2626", "sigla": "RIV" },
+        { "nome": "Benfica", "slug": "benfica", "cor": "#dc2626", "sigla": "BEN" },
+        { "nome": "Chelsea", "slug": "chelsea", "cor": "#1d4ed8", "sigla": "CHE" }
+      ]
+    },
+    {
+      "id": 122,
+      "nome": "Alexis Mac Allister",
+      "apelido": "Camisa 10 do Liverpool",
+      "nacionalidade": "Argentina",
+      "posicao": "Meia",
+      "dica": "Campeão mundial de 2022 com assistência na final contra a França",
+      "clubes": [
+        { "nome": "Argentinos Juniors", "slug": "argentinos-juniors", "cor": "#dc2626", "sigla": "ARG" },
+        { "nome": "Boca Juniors", "slug": "boca-juniors", "cor": "#1d4ed8", "sigla": "BOC" },
+        { "nome": "Brighton", "slug": "brighton", "cor": "#2563eb", "sigla": "BHA" },
+        { "nome": "Liverpool", "slug": "liverpool", "cor": "#dc2626", "sigla": "LIV" }
+      ]
+    },
+    {
+      "id": 123,
+      "nome": "Federico Valverde",
+      "apelido": "El Halcón",
+      "nacionalidade": "Uruguai",
+      "posicao": "Meia",
+      "dica": "Camisa 8 do Real Madrid famoso pelos chutes potentes de fora da área",
+      "clubes": [
+        { "nome": "Peñarol", "slug": "penarol", "cor": "#facc15", "sigla": "PEN" },
+        { "nome": "Deportivo La Coruña", "slug": "deportivo", "cor": "#1d4ed8", "sigla": "DEP" },
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" }
+      ]
+    },
+    {
+      "id": 124,
+      "nome": "Achraf Hakimi",
+      "apelido": "Flecha de Marrocos",
+      "nacionalidade": "Marrocos",
+      "posicao": "Lateral-Direito",
+      "dica": "Líder da campanha histórica de Marrocos na semifinal da Copa de 2022",
+      "clubes": [
+        { "nome": "Real Madrid", "slug": "real-madrid", "cor": "#facc15", "sigla": "RMA" },
+        { "nome": "Borussia Dortmund", "slug": "borussia-dortmund", "cor": "#facc15", "sigla": "BVB" },
+        { "nome": "Inter de Milão", "slug": "inter-milao", "cor": "#1d4ed8", "sigla": "INT" },
+        { "nome": "Paris Saint-Germain", "slug": "psg", "cor": "#004170", "sigla": "PSG" }
+      ]
+    },
+    {
+      "id": 125,
+      "nome": "Ousmane Dembélé",
+      "apelido": "O Mosquito",
+      "nacionalidade": "França",
+      "posicao": "Ponta",
+      "dica": "Campeão da Copa de 2018 famoso por chutar com as duas pernas com perfeição",
+      "clubes": [
+        { "nome": "Rennes", "slug": "rennes", "cor": "#dc2626", "sigla": "REN" },
+        { "nome": "Borussia Dortmund", "slug": "borussia-dortmund", "cor": "#facc15", "sigla": "BVB" },
+        { "nome": "Barcelona", "slug": "barcelona", "cor": "#a50044", "sigla": "BAR" },
+        { "nome": "Paris Saint-Germain", "slug": "psg", "cor": "#004170", "sigla": "PSG" }
+      ]
+    },
+    {
+      "id": 126,
+      "nome": "Paul Pogba",
+      "apelido": "La Pioche",
+      "nacionalidade": "França",
+      "posicao": "Meia",
+      "dica": "Fez gol na final da Copa do Mundo de 2018 pela França",
+      "clubes": [
+        { "nome": "Manchester United", "slug": "manchester-united", "cor": "#da291c", "sigla": "MUN" },
+        { "nome": "Juventus", "slug": "juventus", "cor": "#111827", "sigla": "JUV" },
+        { "nome": "Manchester United", "slug": "manchester-united", "cor": "#da291c", "sigla": "MUN" },
+        { "nome": "Juventus", "slug": "juventus", "cor": "#111827", "sigla": "JUV" }
+      ]
+    },
+    {
+      "id": 127,
+      "nome": "N'Golo Kanté",
+      "apelido": "O Motorzinho Francês",
+      "nacionalidade": "França",
+      "posicao": "Volante",
+      "dica": "Campeão da zebra do Leicester, da Champions pelo Chelsea e da Copa de 2018",
+      "clubes": [
+        { "nome": "Caen", "slug": "caen", "cor": "#1d4ed8", "sigla": "CAE" },
+        { "nome": "Leicester City", "slug": "leicester", "cor": "#1d4ed8", "sigla": "LEI" },
+        { "nome": "Chelsea", "slug": "chelsea", "cor": "#1d4ed8", "sigla": "CHE" },
+        { "nome": "Al-Ittihad", "slug": "al-ittihad", "cor": "#facc15", "sigla": "ITT" }
+      ]
+    },
+    {
+      "id": 128,
+      "nome": "Riyad Mahrez",
+      "apelido": "O Mago Argelino",
+      "nacionalidade": "Argélia",
+      "posicao": "Ponta-Direita",
+      "dica": "Craque do título histórico do Leicester e pentacampeão inglês",
+      "clubes": [
+        { "nome": "Leicester City", "slug": "leicester", "cor": "#1d4ed8", "sigla": "LEI" },
+        { "nome": "Manchester City", "slug": "manchester-city", "cor": "#38bdf8", "sigla": "MCI" },
+        { "nome": "Al-Ahli", "slug": "al-ahli", "cor": "#16a34a", "sigla": "AHL" }
+      ]
+    },
+    {
+      "id": 129,
+      "nome": "Bernardo Silva",
+      "apelido": "Camisa 20 do City",
+      "nacionalidade": "Portugal",
+      "posicao": "Meia / Ponta",
+      "dica": "Hexacampeão da Premier League e campeão da Nations League por Portugal",
+      "clubes": [
+        { "nome": "Benfica", "slug": "benfica", "cor": "#dc2626", "sigla": "BEN" },
+        { "nome": "Monaco", "slug": "monaco", "cor": "#dc2626", "sigla": "MON" },
+        { "nome": "Manchester City", "slug": "manchester-city", "cor": "#38bdf8", "sigla": "MCI" }
+      ]
+    },
+    {
+      "id": 130,
+      "nome": "Bruno Fernandes",
+      "apelido": "Capitão dos Red Devils",
+      "nacionalidade": "Portugal",
+      "posicao": "Meia",
+      "dica": "Camisa 8 e principal garçom do Manchester United",
+      "clubes": [
+        { "nome": "Udinese", "slug": "udinese", "cor": "#111827", "sigla": "UDI" },
+        { "nome": "Sampdoria", "slug": "sampdoria", "cor": "#1d4ed8", "sigla": "SAM" },
+        { "nome": "Sporting", "slug": "sporting", "cor": "#008057", "sigla": "SCP" },
+        { "nome": "Manchester United", "slug": "manchester-united", "cor": "#da291c", "sigla": "MUN" }
+      ]
+    }
+  ]
+}

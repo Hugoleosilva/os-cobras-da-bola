@@ -16,9 +16,30 @@ export interface QuestionBank {
   perguntas: Question[];
 }
 
-export type GameMode = 'menu' | 'board' | 'buzzer' | 'cards';
+export interface ClubCrestInfo {
+  nome: string;
+  slug: string;
+  cor: string;
+  sigla: string;
+}
 
-export type ControllerLayout = 'playstation' | 'xbox';
+export interface DescubraMePlayer {
+  id: number;
+  nome: string;
+  apelido: string;
+  nacionalidade: string;
+  posicao: string;
+  dica: string;
+  clubes: ClubCrestInfo[];
+}
+
+export interface DescubraMeBank {
+  jogadores: DescubraMePlayer[];
+}
+
+export type GameMode = 'menu' | 'board' | 'descubra' | 'x1' | 'cards';
+
+export type InputMode = 'joystick' | 'keyboard';
 
 export interface PlayerConfig {
   id: number;
@@ -26,12 +47,14 @@ export interface PlayerConfig {
   color: string;
   colorDark: string;
   colorLight: string;
-  gamepadIndex: number | null; // 0, 1, 2, 3 ou null (qualquer controle/teclado)
+  gamepadIndex: number | null;
+  avatarDataUrl: string | null; // Foto/avatar enviado pelo usuário
 }
 
 export interface ThemeMeta {
   id: ThemeId;
   name: string;
+  legendLabel: string;
   shortTop: string;
   shortBottom: string;
   color: string;
@@ -45,6 +68,7 @@ export const THEME_META: Record<ThemeId, ThemeMeta> = {
   1: {
     id: 1,
     name: 'Futebol Nacional',
+    legendLabel: 'Nacional',
     shortTop: 'FUTEBOL',
     shortBottom: 'NACIONAL',
     color: '#22c55e',
@@ -56,6 +80,7 @@ export const THEME_META: Record<ThemeId, ThemeMeta> = {
   2: {
     id: 2,
     name: 'Futebol Internacional',
+    legendLabel: 'Internacional',
     shortTop: 'FUTEBOL',
     shortBottom: 'INTERNACIONAL',
     color: '#ef4444',
@@ -67,6 +92,7 @@ export const THEME_META: Record<ThemeId, ThemeMeta> = {
   3: {
     id: 3,
     name: 'Futebol de Seleções',
+    legendLabel: 'Seleções',
     shortTop: 'FUTEBOL',
     shortBottom: 'DE SELEÇÕES',
     color: '#f59e0b',
@@ -78,6 +104,7 @@ export const THEME_META: Record<ThemeId, ThemeMeta> = {
   4: {
     id: 4,
     name: 'Pontos Corridos',
+    legendLabel: 'Pontos Corridos',
     shortTop: 'PONTOS',
     shortBottom: 'CORRIDOS',
     color: '#3b82f6',
@@ -88,7 +115,7 @@ export const THEME_META: Record<ThemeId, ThemeMeta> = {
   },
 };
 
-export const PLAYER_PRESETS: Omit<PlayerConfig, 'name' | 'gamepadIndex'>[] = [
+export const PLAYER_PRESETS: Omit<PlayerConfig, 'name' | 'gamepadIndex' | 'avatarDataUrl'>[] = [
   {
     id: 0,
     color: '#22c55e',
@@ -114,21 +141,3 @@ export const PLAYER_PRESETS: Omit<PlayerConfig, 'name' | 'gamepadIndex'>[] = [
     colorLight: '#fef08a',
   },
 ];
-
-export const OPTION_BUTTON_LABELS: Record<
-  ControllerLayout,
-  Record<OptionKey, { symbol: string; color: string; key: string }>
-> = {
-  playstation: {
-    A: { symbol: '□', color: '#f472b6', key: '1' },
-    B: { symbol: '△', color: '#4ade80', key: '2' },
-    C: { symbol: '○', color: '#f87171', key: '3' },
-    D: { symbol: '✕', color: '#60a5fa', key: '4' },
-  },
-  xbox: {
-    A: { symbol: 'X', color: '#60a5fa', key: '1' },
-    B: { symbol: 'Y', color: '#facc15', key: '2' },
-    C: { symbol: 'B', color: '#f87171', key: '3' },
-    D: { symbol: 'A', color: '#4ade80', key: '4' },
-  },
-};

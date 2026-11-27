@@ -4,6 +4,9 @@ import {
   Check,
   Copy,
   Download,
+  Eye,
+  EyeOff,
+  Lock,
   RotateCcw,
   Upload,
   Volume2,
@@ -54,6 +57,11 @@ export const CardsManager: React.FC<CardsManagerProps> = ({
   const [jsonInput, setJsonInput] = useState('');
   const [statusMsg, setStatusMsg] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
+
+  // Modo Anti-Cola: cartas ocultas por padrão para ninguém ver as respostas na TV!
+  const [hideCardsList, setHideCardsList] = useState(true);
+  const [hideAnswersOnly, setHideAnswersOnly] = useState(true);
+  const [confirmingReset, setConfirmingReset] = useState(false);
 
   const filtered = filterTheme === 0 ? questions : questions.filter((q) => q.tema === filterTheme);
 
@@ -153,23 +161,81 @@ export const CardsManager: React.FC<CardsManagerProps> = ({
         </button>
         <h2 className="manager-title">Banco de Cartas ({questions.length} perguntas)</h2>
         <div className="topbar-right">
+          <button
+            type="button"
+            className={`icon-pill-btn ${hideCardsList ? 'pill-active-green' : ''}`}
+            onClick={() => setHideCardsList((v) => !v)}
+          >
+            {hideCardsList ? <Eye size={18} /> : <EyeOff size={18} />}
+            <span>{hideCardsList ? 'Mostrar Cartas' : 'Ocultar Cartas (Anti-Cola)'}</span>
+          </button>
+
+          {!hideCardsList && (
+            <button
+              type="button"
+              className="icon-pill-btn"
+              onClick={() => setHideAnswersOnly((v) => !v)}
+            >
+              {hideAnswersOnly ? <Eye size={18} /> : <EyeOff size={18} />}
+              <span>{hideAnswersOnly ? 'Mostrar Respostas' : 'Ocultar Respostas'}</span>
+            </button>
+          )}
+
           <button type="button" className="icon-pill-btn" onClick={handleDownloadJson}>
             <Download size={18} />
             <span>Baixar perguntas.json</span>
           </button>
-          <button type="button" className="icon-pill-btn danger" onClick={onResetDefault}>
+          <button
+            type="button"
+            className="icon-pill-btn danger"
+            onClick={() => setConfirmingReset(true)}
+            title="Desfaz cartas importadas neste navegador e volta às 60 cartas originais"
+          >
             <RotateCcw size={18} />
             <span>Restaurar Padrão</span>
           </button>
         </div>
       </header>
 
+      {confirmingReset && (
+        <div className="victory-overlay">
+          <div className="victory-card animate-pop" style={{ maxWidth: 480, padding: '28px 26px' }}>
+            <RotateCcw size={48} color="#f87171" />
+            <h2 style={{ fontSize: '1.6rem', fontWeight: 900 }}>Restaurar baralho padrão?</h2>
+            <p style={{ fontSize: '1rem' }}>
+              Isso apaga as cartas importadas neste navegador e volta para as cartas originais do arquivo{' '}
+              <strong>perguntas.json</strong>. Seus nomes e avatares não são apagados.
+            </p>
+            <div className="victory-actions">
+              <button
+                type="button"
+                className="judge-btn judge-btn-no"
+                onClick={() => {
+                  onResetDefault();
+                  setConfirmingReset(false);
+                  setStatusMsg({ type: 'ok', text: 'Baralho padrão restaurado com sucesso.' });
+                }}
+              >
+                <strong>Sim, restaurar padrão</strong>
+              </button>
+              <button
+                type="button"
+                className="icon-pill-btn large"
+                onClick={() => setConfirmingReset(false)}
+              >
+                Cancelar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <div className="cards-manager-grid">
         {/* Coluna Esquerda: Prompt + Importador */}
         <section className="manager-panel">
           <h3>1. Prompt pronto para escanear suas cartas com IA</h3>
           <p className="manager-sub">
-            Tire fotos das cartas físicas, cole no ChatGPT / Gemini junto com o prompt abaixo e cole o JSON gerado no campo ao lado.
+            Tire fotos das cartas físicas, cole no ChatGPT / Gemini junto com o prompt abaixo e importe o JSON gerado aqui.
           </p>
           <pre className="prompt-box">{AI_OCR_PROMPT}</pre>
           <button type="button" className="action-btn-secondary" onClick={handleCopyPrompt}>
@@ -219,7 +285,7 @@ export const CardsManager: React.FC<CardsManagerProps> = ({
           </div>
         </section>
 
-        {/* Coluna Direita: Lista de Cartas */}
+        {/* Coluna Direita: Lista de Cartas com Modo Anti-Cola */}
         <section className="manager-panel list-panel">
           <div className="filter-pills">
             <button
@@ -234,42 +300,68 @@ export const CardsManager: React.FC<CardsManagerProps> = ({
                 key={t}
                 type="button"
                 className={filterTheme === t ? 'active' : ''}
-                style={{ '--dot-color': THEME_META[t].color } as React.CSSProperties}
                 onClick={() => setFilterTheme(t)}
               >
                 <span className="theme-dot" style={{ background: THEME_META[t].color }} />
-                {THEME_META[t].shortBottom} ({questions.filter((q) => q.tema === t).length})
+                {THEME_META[t].legendLabel} ({questions.filter((q) => q.tema === t).length})
               </button>
             ))}
           </div>
 
-          <div className="cards-scroll-list">
-            {filtered.map((q) => (
-              <div
-                key={q.id}
-                className="card-list-item"
-                style={{ borderLeftColor: THEME_META[q.tema].color }}
-              >
-                <div className="card-list-top">
-                  <span className="card-list-theme" style={{ color: THEME_META[q.tema].badgeBg }}>
-                    #{q.id} • {THEME_META[q.tema].name}
-                  </span>
-                  <button
-                    type="button"
-                    className="mini-audio-btn"
-                    onClick={() => soundEngine.speakQuestion(q.pergunta, q.audio)}
-                    title="Testar voz desta carta"
-                  >
-                    <Volume2 size={15} /> Ouvir
-                  </button>
-                </div>
-                <p className="card-list-q">{q.pergunta}</p>
-                <div className="card-list-ans">
-                  Correta: <strong>{q.correta}) {q.opcoes[q.correta]}</strong>
-                </div>
+          {hideCardsList ? (
+            <div className="spoiler-shield-box">
+              <div className="spoiler-lock-icon">
+                <Lock size={44} color="#facc15" />
               </div>
-            ))}
-          </div>
+              <h3>Modo Anti-Cola Ativado</h3>
+              <p>
+                As <strong>{filtered.length} cartas</strong> desta seleção estão ocultas para ninguém
+                colar as respostas antes de jogar na TV!
+              </p>
+              <button
+                type="button"
+                className="action-btn-primary"
+                onClick={() => setHideCardsList(false)}
+              >
+                <Eye size={18} />
+                <span>Mostrar Cartas Mesmo Assim</span>
+              </button>
+            </div>
+          ) : (
+            <div className="cards-scroll-list">
+              {filtered.map((q) => (
+                <div
+                  key={q.id}
+                  className="card-list-item"
+                  style={{ borderLeftColor: THEME_META[q.tema].color }}
+                >
+                  <div className="card-list-top">
+                    <span className="card-list-theme" style={{ color: THEME_META[q.tema].badgeBg }}>
+                      #{q.id} • {THEME_META[q.tema].name}
+                    </span>
+                    <button
+                      type="button"
+                      className="mini-audio-btn"
+                      onClick={() => soundEngine.speakQuestion(q.pergunta, q.audio, undefined, q.opcoes)}
+                      title="Testar voz desta carta"
+                    >
+                      <Volume2 size={15} /> Ouvir
+                    </button>
+                  </div>
+                  <p className="card-list-q">{q.pergunta}</p>
+                  <div className="card-list-ans">
+                    {hideAnswersOnly ? (
+                      <span className="answer-hidden-pill">🔒 Resposta oculta (anti-cola)</span>
+                    ) : (
+                      <>
+                        Correta: <strong>{q.correta}) {q.opcoes[q.correta]}</strong>
+                      </>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </section>
       </div>
     </div>

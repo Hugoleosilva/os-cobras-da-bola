@@ -66,8 +66,8 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 12px 22px;
+  gap: 10px;
+  padding: 10px 18px;
   background: rgba(6, 15, 29, 0.88);
   border-bottom: 1px solid var(--border-subtle);
   backdrop-filter: blur(10px);
@@ -122,6 +122,9 @@ textarea {
 }
 
 .layout-toggle button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   border: none;
   background: transparent;
   color: var(--text-muted);
@@ -179,10 +182,10 @@ textarea {
   max-width: 1360px;
   width: 100%;
   margin: 0 auto;
-  padding: 20px 26px 32px;
+  padding: 14px 18px 24px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
   justify-content: center;
 }
 
@@ -275,9 +278,10 @@ textarea {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 24px;
-  border-radius: 22px;
+  gap: 12px;
+  padding: 18px;
+  min-width: 0;
+  border-radius: 20px;
   background: rgba(15, 23, 42, 0.88);
   border: 2px solid rgba(148, 163, 184, 0.25);
   cursor: pointer;
@@ -335,15 +339,15 @@ textarea {
 }
 
 .mode-card h2 {
-  font-size: 1.75rem;
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
   font-weight: 900;
   margin-top: 2px;
 }
 
 .mode-desc {
   color: #cbd5e1;
-  font-size: 1rem;
-  line-height: 1.45;
+  font-size: 0.94rem;
+  line-height: 1.42;
   flex: 1;
 }
 
@@ -510,6 +514,19 @@ textarea {
   color: #cbd5e1;
 }
 
+.player-keyboard-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(37, 99, 235, 0.2);
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  color: #bfdbfe;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
 /* ==================== BOARD MODE ==================== */
 .board-mode-shell {
   height: 100vh;
@@ -588,7 +605,10 @@ textarea {
 
 .stadium-board-wrap {
   flex: 1;
+  min-width: 0;
   min-height: 0;
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -598,7 +618,7 @@ textarea {
   width: 100%;
   height: 100%;
   max-height: 100%;
-  max-width: 1320px;
+  max-width: 100%;
   filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.6));
 }
 
@@ -695,23 +715,24 @@ textarea {
 }
 
 .dock-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: flex-end;
-  max-width: 310px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(126px, auto));
+  gap: 6px 8px;
+  align-items: center;
 }
 
 .legend-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
+  gap: 7px;
+  padding: 5px 11px;
   border-radius: 999px;
-  background: rgba(30, 41, 59, 0.85);
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: #cbd5e1;
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #e2e8f0;
+  white-space: nowrap;
 }
 
 .legend-chip i {
@@ -1021,17 +1042,20 @@ textarea {
   flex: 1;
 }
 
-.quiz-option-gamepad-pill {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 2.5px solid;
-  background: rgba(15, 23, 42, 0.85);
-  display: grid;
-  place-items: center;
-  font-size: 1.05rem;
+.quiz-option-confirm-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #facc15;
+  color: #0f172a;
+  font-size: 0.78rem;
   font-weight: 900;
+  letter-spacing: 0.8px;
   flex-shrink: 0;
+}
+
+.judge-btn-focused {
+  box-shadow: 0 0 0 4px #fde047, 0 0 26px rgba(250, 204, 21, 0.55);
+  transform: scale(1.03);
 }
 
 .quiz-answer-reveal {
@@ -1156,10 +1180,10 @@ textarea {
   max-width: 1380px;
   width: 100%;
   margin: 0 auto;
-  padding: 20px 24px 28px;
+  padding: 14px 20px 24px;
   display: grid;
-  grid-template-columns: 280px 1fr 280px;
-  gap: 24px;
+  grid-template-columns: clamp(195px, 20vw, 275px) 1fr clamp(195px, 20vw, 275px);
+  gap: 18px;
   align-items: center;
 }
 
@@ -2022,7 +2046,7 @@ textarea {
   }
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 780px) {
   .modes-grid,
   .cards-manager-grid {
     grid-template-columns: 1fr;
@@ -2039,5 +2063,662 @@ textarea {
 
   .dock-legend {
     display: none;
+  }
+}
+
+/* ==================== V2: 3 MODOS, AVATARES, PLACAR LED & DESCUBRA-ME ==================== */
+.pill-active-green {
+  border-color: rgba(34, 197, 94, 0.7) !important;
+  background: rgba(20, 83, 45, 0.55) !important;
+  color: #bbf7d0 !important;
+}
+
+.modes-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mode-descubra.mode-selected {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28), 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.descubra-icon {
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  box-shadow: 0 10px 20px rgba(14, 165, 233, 0.38);
+}
+
+.descubra-badge {
+  color: #38bdf8;
+}
+
+.btn-start-descubra {
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  box-shadow: 0 10px 26px rgba(14, 165, 233, 0.4);
+}
+
+/* ==================== PLAYER AVATAR & UPLOAD ==================== */
+.player-avatar-frame {
+  position: relative;
+  border-radius: 26px;
+  padding: 4px;
+  background: linear-gradient(145deg, #ffffff, color-mix(in srgb, var(--p-color) 65%, #ffffff));
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.55),
+    0 0 18px color-mix(in srgb, var(--p-color) 35%, transparent);
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.player-avatar-active {
+  transform: scale(1.06);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.65),
+    0 0 30px var(--p-color);
+}
+
+.player-avatar-img,
+.player-avatar-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 22px;
+  display: block;
+  background: #0b1222;
+}
+
+.avatar-clickable-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 26px;
+  flex-shrink: 0;
+  transition: transform 0.16s, filter 0.16s;
+}
+
+.avatar-clickable-btn:hover {
+  transform: scale(1.07);
+  filter: brightness(1.08);
+}
+
+.avatar-modal-card {
+  max-width: 460px;
+  padding: 28px 24px;
+}
+
+/* ==================== PLACAR ELETRÔNICO LED 7 SEGMENTOS ==================== */
+.led-display-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: #020804;
+  border: 2px solid rgba(0, 255, 60, 0.35);
+  box-shadow:
+    inset 0 0 18px rgba(0, 255, 60, 0.14),
+    0 0 16px rgba(0, 255, 60, 0.16);
+}
+
+.led-digits-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.led-digit-svg {
+  filter: drop-shadow(0 0 7px rgba(0, 255, 60, 0.8));
+}
+
+.led-display-caption {
+  margin-top: 4px;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: #4ade80;
+  opacity: 0.9;
+}
+
+/* ==================== BANNER ELETRÔNICO DE TOPO (X1 E DESCUBRA-ME) ==================== */
+.electronic-banner-wrap {
+  max-width: 1360px;
+  width: 100%;
+  margin: 10px auto 0;
+  padding: 0 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.eb-players-top-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.eb-player-side {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: rgba(8, 15, 30, 0.84);
+  border: 2px solid rgba(148, 163, 184, 0.22);
+  transition: all 0.2s;
+  min-width: 0;
+}
+
+.eb-right {
+  justify-content: flex-end;
+}
+
+.eb-side-lit {
+  border-color: var(--p-color);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--p-color) 60%, transparent);
+  background: color-mix(in srgb, var(--p-color) 16%, #080f1e);
+}
+
+.eb-player-name-block {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.eb-align-right {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.eb-arcade-name,
+.side-arcade-name {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  line-height: 1.05;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+/* Estilo game dourado/laranja à esquerda (Arthur) e azul neon à direita (Hugo) */
+.eb-name-left {
+  background: linear-gradient(180deg, #fef08a 0%, #f59e0b 55%, #b45309 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 #1e293b) drop-shadow(0 0 12px rgba(245, 158, 11, 0.55));
+}
+
+.eb-name-right {
+  color: #e0f2fe;
+  text-shadow:
+    0 0 8px #38bdf8,
+    0 0 18px #2563eb,
+    0 3px 0 #0f172a;
+}
+
+.eb-mini-bar {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.eb-mini-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.eb-stadium-screen {
+  position: relative;
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 45%, #062812 0%, #020804 70%);
+  border: 2.5px solid rgba(0, 255, 60, 0.45);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.65),
+    0 0 28px rgba(0, 255, 60, 0.18);
+  padding: 12px 22px;
+  overflow: hidden;
+}
+
+.eb-pitch-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.eb-center-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.eb-vs-emblem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.eb-vs-ball {
+  font-size: 26px;
+  line-height: 1;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5));
+}
+
+.eb-vs-text {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 2.3rem;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.9;
+  color: #ffffff;
+  text-shadow: 0 0 14px rgba(0, 255, 60, 0.75), 0 3px 0 #052e16;
+}
+
+.eb-vs-meta {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  color: #86efac;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* ==================== TABULEIRO 3 COLUNAS (AVATAR + CAMPO GIGANTE + AVATAR) ==================== */
+.board-arena-3col {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: clamp(152px, 14vw, 196px) minmax(0, 1fr) clamp(152px, 14vw, 196px);
+  gap: 12px;
+  align-items: center;
+}
+
+.board-side-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  min-height: 0;
+  min-width: 0;
+}
+
+.board-side-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 10px 12px;
+  border-radius: 20px;
+  background: rgba(8, 15, 30, 0.88);
+  border: 2.5px solid rgba(148, 163, 184, 0.24);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  transition: all 0.22s;
+  width: 100%;
+}
+
+.board-side-card.compact {
+  padding: 10px;
+  gap: 6px;
+}
+
+.board-side-card-active {
+  border-color: var(--p-color);
+  background: color-mix(in srgb, var(--p-color) 16%, #080f1e);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.55),
+    0 0 28px color-mix(in srgb, var(--p-color) 55%, transparent);
+}
+
+.side-turn-pill {
+  position: absolute;
+  top: -12px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--p-color);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.side-led-panel {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.side-stats-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.side-pin-tag {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.side-hits-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+/* ==================== DESCUBRA-ME (ESCUDOS) ==================== */
+.descubra-clues-card {
+  width: 100%;
+  padding: 24px 22px;
+  border-radius: 26px;
+  background: linear-gradient(160deg, rgba(12, 34, 68, 0.94), rgba(15, 23, 42, 0.96));
+  border: 2px solid rgba(56, 189, 248, 0.55);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.descubra-top-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.descubra-intro-text {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #e0f2fe;
+}
+
+.points-stake-pill {
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #facc15, #f59e0b);
+  color: #0f172a;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  box-shadow: 0 0 22px rgba(250, 204, 21, 0.45);
+}
+
+.crests-timeline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 6px;
+}
+
+.compact-timeline {
+  padding: 4px 0;
+  gap: 6px;
+}
+
+.crest-arrow {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: rgba(148, 163, 184, 0.35);
+}
+
+.crest-arrow.arrow-lit {
+  color: #facc15;
+}
+
+.club-crest-card,
+.club-crest-locked {
+  position: relative;
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.14), rgba(2, 6, 23, 0.85));
+  border: 2.5px solid rgba(148, 163, 184, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+}
+
+.club-crest-card.crest-lg,
+.club-crest-locked.crest-lg {
+  width: 118px;
+  min-height: 128px;
+}
+
+.club-crest-card.crest-md,
+.club-crest-locked.crest-md {
+  width: 96px;
+  min-height: 108px;
+}
+
+.club-crest-card.crest-sm {
+  width: 78px;
+  min-height: 86px;
+  padding: 6px;
+}
+
+.club-crest-card.crest-latest {
+  border-color: #facc15;
+  box-shadow: 0 0 26px rgba(250, 204, 21, 0.5);
+  background: radial-gradient(circle at 50% 35%, rgba(250, 204, 21, 0.2), rgba(2, 6, 23, 0.88));
+}
+
+.club-crest-locked {
+  border-style: dashed;
+  opacity: 0.55;
+}
+
+.locked-qmark {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 2.6rem;
+  font-weight: 900;
+  color: #64748b;
+}
+
+.crest-step-badge {
+  position: absolute;
+  top: -9px;
+  left: -9px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #0f172a;
+  border: 2px solid #38bdf8;
+  color: #e0f2fe;
+  font-size: 0.72rem;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+}
+
+.crest-image-wrap {
+  width: 78px;
+  height: 78px;
+  display: grid;
+  place-items: center;
+}
+
+.crest-md .crest-image-wrap {
+  width: 64px;
+  height: 64px;
+}
+
+.crest-sm .crest-image-wrap {
+  width: 48px;
+  height: 48px;
+}
+
+.crest-png,
+.crest-fallback-svg {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.65));
+}
+
+.crest-club-name {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #e2e8f0;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.extra-hint-banner {
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(250, 204, 21, 0.14);
+  border: 1.5px solid rgba(250, 204, 21, 0.5);
+  color: #fef08a;
+  font-size: 0.96rem;
+}
+
+.descubra-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mystery-submeta {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  color: #cbd5e1;
+  font-weight: 700;
+}
+
+/* ==================== ANTI-COLA NO BANCO DE CARTAS ==================== */
+.spoiler-shield-box {
+  flex: 1;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+  padding: 28px;
+  border-radius: 16px;
+  background: rgba(2, 6, 23, 0.65);
+  border: 2px dashed rgba(250, 204, 21, 0.35);
+}
+
+.spoiler-lock-icon {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: rgba(250, 204, 21, 0.12);
+  border: 2px solid rgba(250, 204, 21, 0.45);
+  display: grid;
+  place-items: center;
+}
+
+.spoiler-shield-box h3 {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #fde047;
+}
+
+.spoiler-shield-box p {
+  max-width: 400px;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.answer-hidden-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(250, 204, 21, 0.14);
+  color: #fde047;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* ==================== RECONHECIMENTO DE VOZ (MICROFONE) ==================== */
+.mic-live-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 2px solid rgba(56, 189, 248, 0.45);
+  color: #e0f2fe;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.mic-live-box.mic-listening {
+  border-color: #22c55e;
+  background: rgba(20, 83, 45, 0.55);
+  color: #bbf7d0;
+  box-shadow: 0 0 22px rgba(34, 197, 94, 0.45);
+  animation: pulseSoft 1s infinite ease-in-out;
+}
+
+.mic-recap-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #bae6fd;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* ==================== RESPONSIVO V2 ==================== */
+@media (max-width: 960px) {
+  .modes-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .board-arena-3col {
+    grid-template-columns: 1fr;
+  }
+
+  .board-side-column {
+    flex-direction: row;
+    flex-wrap: wrap;
   }
 }

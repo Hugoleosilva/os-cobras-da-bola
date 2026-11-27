@@ -5,33 +5,37 @@ import {
   ArrowRight,
   Crown,
   Dices,
+  MessageSquareText,
   RotateCcw,
   Volume2,
   VolumeX,
 } from 'lucide-react';
 import {
-  ControllerLayout,
+  InputMode,
   OptionKey,
   PlayerConfig,
   Question,
   THEME_META,
   ThemeId,
 } from '../types';
-import { BOARD_SPACES, FINISH_INDEX } from '../data/boardPath';
-import { QuestionDeck } from '../utils/deck';
+import { BOARD_SPACES, FINISH_INDEX, TOTAL_NUMBERED_SPACES } from '../data/boardPath';
+import { QuestionDeck, rollFairDice } from '../utils/deck';
 import { soundEngine } from '../utils/sound';
 import { GamepadPressEvent } from '../hooks/useGamepads';
 import { Dice3D } from './Dice3D';
 import { QuestionCard } from './QuestionCard';
+import { BoardSidePlayerCard } from './ElectronicScoreboard';
 
 interface BoardModeProps {
   questions: Question[];
   players: PlayerConfig[];
-  controllerLayout: ControllerLayout;
+  inputMode: InputMode;
   muted: boolean;
+  readOptionsAudio: boolean;
   lastGamepadEvent: GamepadPressEvent | null;
   gamepadEventSeq: number;
   onToggleMute: () => void;
+  onToggleReadOptions: () => void;
   onExit: () => void;
 }
 
@@ -49,15 +53,18 @@ const OPTION_KEYS: OptionKey[] = ['A', 'B', 'C', 'D'];
 export const BoardMode: React.FC<BoardModeProps> = ({
   questions,
   players,
-  controllerLayout,
+  inputMode,
   muted,
+  readOptionsAudio,
   lastGamepadEvent,
   gamepadEventSeq,
   onToggleMute,
+  onToggleReadOptions,
   onExit,
 }) => {
   const deckRef = useRef<QuestionDeck>(new QuestionDeck(questions));
   const [positions, setPositions] = useState<number[]>(() => players.map(() => 0));
+  const [correctCounts, setCorrectCounts] = useState<number[]>(() => players.map(() => 0));
   const [turnIndex, setTurnIndex] = useState(0);
   const [phase, setPhase] = useState<BoardPhase>('ready_roll');
 
@@ -95,7 +102,6 @@ export const BoardMode: React.FC<BoardModeProps> = ({
   const currentPlayer = players[turnIndex];
   const currentPos = positions[turnIndex] ?? 0;
 
-  // Verifica se um gamepad pertence ao jogador da vez (ou se jogador aceita qualquer controle)
   const isGamepadAllowedForTurn = useCallback(
     (padIndex: number) => {
       if (currentPlayer.gamepadIndex === null) return true;
@@ -104,27 +110,35 @@ export const BoardMode: React.FC<BoardModeProps> = ({
     [currentPlayer]
   );
 
-  // Abrir carta da casa destino
-  const openQuestionForSpace = useCallback((spaceIndex: number) => {
-    const space = BOARD_SPACES[spaceIndex];
-    const theme: ThemeId = space.theme ?? 1;
-    const card = deckRef.current.drawByTheme(theme);
-    if (!card) return;
+  // Abrir carta da casa destino (com narração da pergunta + opções A-D!)
+  const openQuestionForSpace = useCallback(
+    (spaceIndex: number) => {
+      const space = BOARD_SPACES[spaceIndex];
+      const theme: ThemeId = space.theme ?? 1;
+      const card = deckRef.current.drawByTheme(theme);
+      if (!card) return;
 
-    setActiveQuestion(card);
-    setSelectedOption(null);
-    setFocusedOptIndex(0);
-    setWasCorrect(null);
-    setPhase('question');
-    soundEngine.playCardFlip();
+      setActiveQuestion(card);
+      setSelectedOption(null);
+      setFocusedOptIndex(0);
+      setWasCorrect(null);
+      setPhase('question');
+      soundEngine.playCardFlip();
 
-    schedule(() => {
-      soundEngine.speakQuestion(card.pergunta, card.audio, {
-        onStart: () => setIsSpeaking(true),
-        onEnd: () => setIsSpeaking(false),
-      });
-    }, 350);
-  }, []);
+      schedule(() => {
+        soundEngine.speakQuestion(
+          card.pergunta,
+          card.audio,
+          {
+            onStart: () => setIsSpeaking(true),
+            onEnd: () => setIsSpeaking(false),
+          },
+          readOptionsAudio ? card.opcoes : null
+        );
+      }, 320);
+    },
+    [readOptionsAudio]
+  );
 
   // Rolar dado animado
   const handleRollDice = useCallback(() => {
@@ -134,14 +148,14 @@ export const BoardMode: React.FC<BoardModeProps> = ({
 
     let ticks = 0;
     const totalTicks = 13;
-    const finalRoll = Math.floor(Math.random() * 6) + 1;
+    const finalRoll = rollFairDice();
 
     const tickLoop = () => {
       ticks++;
       if (ticks < totalTicks) {
-        setDiceValue(Math.floor(Math.random() * 6) + 1);
+        setDiceValue(rollFairDice());
         soundEngine.playDiceTick();
-        schedule(tickLoop, 65 + ticks * 8);
+        schedule(tickLoop, 62 + ticks * 8);
       } else {
         setDiceValue(finalRoll);
         soundEngine.playDiceLand();
@@ -154,7 +168,7 @@ export const BoardMode: React.FC<BoardModeProps> = ({
         setStepsRemaining(actualSteps);
         setPhase('moving');
         setBannerMsg(
-          `Tirou ${finalRoll}! Use o joystick para avançar ${actualSteps} ${actualSteps === 1 ? 'casa' : 'casas'}!`
+          `Tirou ${finalRoll}! Use o joystick ou teclado para avançar ${actualSteps} ${actualSteps === 1 ? 'casa' : 'casas'}!`
         );
       }
     };
@@ -162,7 +176,7 @@ export const BoardMode: React.FC<BoardModeProps> = ({
     tickLoop();
   }, [phase, positions, turnIndex]);
 
-  // Avançar 1 casa com o joystick
+  // Avançar 1 casa com o joystick / teclado
   const handleStepForward = useCallback(() => {
     if (phase !== 'moving' || stepsRemaining <= 0) return;
 
@@ -185,15 +199,15 @@ export const BoardMode: React.FC<BoardModeProps> = ({
       );
       schedule(() => {
         openQuestionForSpace(nextPos);
-      }, 550);
+      }, 520);
     } else {
       setBannerMsg(
-        `Faltam ${nextRemaining} ${nextRemaining === 1 ? 'casa' : 'casas'}! Continue avançando no joystick`
+        `Faltam ${nextRemaining} ${nextRemaining === 1 ? 'casa' : 'casas'}! Continue avançando`
       );
     }
   }, [phase, stepsRemaining, positions, turnIndex, diceValue, openQuestionForSpace]);
 
-  // Avançar todas as casas restantes rapidamente (atalho se quiser)
+  // Confirmar resposta (A, B, C ou D)
   const handleConfirmAnswer = useCallback(
     (opt: OptionKey) => {
       if (phase !== 'question' || !activeQuestion) return;
@@ -205,8 +219,12 @@ export const BoardMode: React.FC<BoardModeProps> = ({
       setWasCorrect(ok);
       setPhase('result');
 
+      const correctAnswerText = activeQuestion.opcoes[activeQuestion.correta];
+
       if (ok) {
         soundEngine.playCorrect();
+        setCorrectCounts((prev) => prev.map((c, i) => (i === turnIndex ? c + 1 : c)));
+
         const arrivedAtFinish = positions[turnIndex] >= FINISH_INDEX;
         if (arrivedAtFinish) {
           setBannerMsg(`GOL DE TÍTULO! ${currentPlayer.name} É CAMPEÃO!`);
@@ -216,26 +234,25 @@ export const BoardMode: React.FC<BoardModeProps> = ({
             soundEngine.playVictory();
             confetti({ particleCount: 160, spread: 95, origin: { y: 0.55 } });
             schedule(() => confetti({ particleCount: 100, spread: 120, origin: { y: 0.4 } }), 650);
-          }, 1800);
+          }, 2000);
         } else {
-          setBannerMsg(`ACERTOU! ${currentPlayer.name} permanece na casa ${positions[turnIndex]}!`);
+          setBannerMsg(`ACERTOU! ${currentPlayer.name} garante a casa ${positions[turnIndex]}!`);
           schedule(() => {
             setActiveQuestion(null);
             setTurnIndex((prev) => (prev + 1) % players.length);
             setPhase('ready_roll');
             setBannerMsg('');
-          }, 2300);
+          }, 2500);
         }
       } else {
         soundEngine.playWrong();
         setBannerMsg(
-          `ERROU! ${currentPlayer.name} volta automaticamente para a casa ${originPos === 0 ? 'Largada' : originPos}!`
+          `ERROU! Resposta certa: ${correctAnswerText}. Voltando para ${originPos === 0 ? 'a Largada' : `a casa ${originPos}`}!`
         );
         schedule(() => {
           setActiveQuestion(null);
           setPhase('returning');
 
-          // Volta animada casa por casa até originPos
           let cursor = positions[turnIndex];
           const stepBackLoop = () => {
             if (cursor > originPos) {
@@ -247,28 +264,28 @@ export const BoardMode: React.FC<BoardModeProps> = ({
                 return copy;
               });
               soundEngine.playStepBack();
-              schedule(stepBackLoop, 220);
+              schedule(stepBackLoop, 200);
             } else {
               schedule(() => {
                 setTurnIndex((prev) => (prev + 1) % players.length);
                 setPhase('ready_roll');
                 setBannerMsg('');
-              }, 500);
+              }, 480);
             }
           };
           stepBackLoop();
-        }, 2500);
+        }, 2600);
       }
     },
     [phase, activeQuestion, positions, turnIndex, currentPlayer, originPos, players.length]
   );
 
-  // Reiniciar partida
   const handleRestart = () => {
     clearAllTimers();
     soundEngine.stopNarration();
     deckRef.current.reset();
     setPositions(players.map(() => 0));
+    setCorrectCounts(players.map(() => 0));
     setTurnIndex(0);
     setPhase('ready_roll');
     setDiceValue(1);
@@ -278,24 +295,20 @@ export const BoardMode: React.FC<BoardModeProps> = ({
     setBannerMsg('');
   };
 
-  // Controle por Gamepad Bluetooth
+  // Controle por Gamepad (direcional navega e qualquer botão confirma)
   useEffect(() => {
     if (!lastGamepadEvent || gamepadEventSeq === 0) return;
+    const { action } = lastGamepadEvent;
+
     if (phase === 'victory') {
-      if (lastGamepadEvent.action === 'A' || lastGamepadEvent.action === 'START') {
-        handleRestart();
-      }
+      if (action === 'BUZZ' || action === 'START') handleRestart();
       return;
     }
 
     if (!isGamepadAllowedForTurn(lastGamepadEvent.gamepadIndex)) return;
 
-    const { action } = lastGamepadEvent;
-
     if (phase === 'ready_roll') {
-      if (action === 'A' || action === 'X' || action === 'START') {
-        handleRollDice();
-      }
+      if (action === 'BUZZ' || action === 'START') handleRollDice();
       return;
     }
 
@@ -305,7 +318,7 @@ export const BoardMode: React.FC<BoardModeProps> = ({
         action === 'UP' ||
         action === 'DOWN' ||
         action === 'LEFT' ||
-        action === 'A'
+        action === 'BUZZ'
       ) {
         handleStepForward();
       }
@@ -313,14 +326,9 @@ export const BoardMode: React.FC<BoardModeProps> = ({
     }
 
     if (phase === 'question') {
-      // Mapeamento direto dos 4 botões coloridos: □/X = A, △/Y = B, ○/B = C, ✕/A = D
-      if (action === 'X') handleConfirmAnswer('A');
-      else if (action === 'Y') handleConfirmAnswer('B');
-      else if (action === 'B') handleConfirmAnswer('C');
-      else if (action === 'A') handleConfirmAnswer('D');
-      else if (action === 'UP') setFocusedOptIndex((i) => (i + 3) % 4);
-      else if (action === 'DOWN') setFocusedOptIndex((i) => (i + 1) % 4);
-      else if (action === 'START') handleConfirmAnswer(OPTION_KEYS[focusedOptIndex]);
+      if (action === 'UP' || action === 'LEFT') setFocusedOptIndex((i) => (i + 3) % 4);
+      else if (action === 'DOWN' || action === 'RIGHT') setFocusedOptIndex((i) => (i + 1) % 4);
+      else if (action === 'BUZZ' || action === 'START') handleConfirmAnswer(OPTION_KEYS[focusedOptIndex]);
     }
   }, [
     gamepadEventSeq,
@@ -333,19 +341,19 @@ export const BoardMode: React.FC<BoardModeProps> = ({
     focusedOptIndex,
   ]);
 
-  // Controle por Teclado (backup e testes rápidos no notebook)
+  // Controle por Teclado (apenas Setas + Enter)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.repeat) return;
       const key = e.key.toLowerCase();
 
-      if (phase === 'ready_roll' && (key === ' ' || key === 'enter')) {
+      if (phase === 'ready_roll' && (key === 'enter' || key === ' ')) {
         e.preventDefault();
         handleRollDice();
       } else if (
         phase === 'moving' &&
-        (key === ' ' ||
-          key === 'enter' ||
+        (key === 'enter' ||
+          key === ' ' ||
           key === 'arrowright' ||
           key === 'arrowup' ||
           key === 'arrowdown' ||
@@ -354,14 +362,10 @@ export const BoardMode: React.FC<BoardModeProps> = ({
         e.preventDefault();
         handleStepForward();
       } else if (phase === 'question') {
-        if (key === '1' || key === 'a') handleConfirmAnswer('A');
-        else if (key === '2' || key === 'b') handleConfirmAnswer('B');
-        else if (key === '3' || key === 'c') handleConfirmAnswer('C');
-        else if (key === '4' || key === 'd') handleConfirmAnswer('D');
-        else if (key === 'arrowup') {
+        if (key === 'arrowup' || key === 'arrowleft') {
           e.preventDefault();
           setFocusedOptIndex((i) => (i + 3) % 4);
-        } else if (key === 'arrowdown') {
+        } else if (key === 'arrowdown' || key === 'arrowright') {
           e.preventDefault();
           setFocusedOptIndex((i) => (i + 1) % 4);
         } else if (key === 'enter') {
@@ -375,12 +379,10 @@ export const BoardMode: React.FC<BoardModeProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [phase, handleRollDice, handleStepForward, handleConfirmAnswer, focusedOptIndex]);
 
-  // Caminho SVG ligando todas as casas
   const trackPathD = useMemo(() => {
     return BOARD_SPACES.map((sp, i) => `${i === 0 ? 'M' : 'L'} ${sp.x} ${sp.y}`).join(' ');
   }, []);
 
-  // Agrupa pinos por casa para não sobrepor totalmente
   const pinsBySpace = useMemo(() => {
     const map = new Map<number, number[]>();
     positions.forEach((pos, pIdx) => {
@@ -393,39 +395,40 @@ export const BoardMode: React.FC<BoardModeProps> = ({
 
   const nextStepIndex = phase === 'moving' ? Math.min(FINISH_INDEX, currentPos + 1) : -1;
 
+  // Divide jogadores entre lado esquerdo (índices pares: J1, J3) e direito (índices ímpares: J2, J4)
+  const leftPlayers = players
+    .map((player, index) => ({ player, index }))
+    .filter(({ index }) => index % 2 === 0);
+  const rightPlayers = players
+    .map((player, index) => ({ player, index }))
+    .filter(({ index }) => index % 2 === 1);
+
   return (
     <div className="board-mode-shell">
-      {/* Barra superior com placar dos jogadores */}
+      {/* Barra superior limpa */}
       <header className="board-hud-bar">
         <button type="button" className="icon-pill-btn" onClick={onExit}>
           <ArrowLeft size={18} />
           <span>Menu</span>
         </button>
 
-        <div className="board-players-strip">
-          {players.map((p, idx) => {
-            const active = idx === turnIndex && phase !== 'victory';
-            const pos = positions[idx];
-            return (
-              <div
-                key={p.id}
-                className={`hud-player-pill ${active ? 'hud-player-active' : ''}`}
-                style={{ '--p-color': p.color } as React.CSSProperties}
-              >
-                <span className="hud-pin-dot" style={{ background: p.color }} />
-                <div className="hud-player-info">
-                  <span className="hud-player-name">{p.name}</span>
-                  <span className="hud-player-pos">
-                    {pos === 0 ? 'Largada' : pos >= FINISH_INDEX ? 'CHEGADA!' : `Casa ${pos}/${FINISH_INDEX}`}
-                  </span>
-                </div>
-                {active && <span className="turn-tag">SUA VEZ</span>}
-              </div>
-            );
-          })}
+        <div className="buzzer-show-badge">
+          <Dices size={18} color="#4ade80" />
+          <span>TABULEIRO</span>
+          <span className="target-pill">{TOTAL_NUMBERED_SPACES} CASAS</span>
+          <span className="round-pill">VEZ: {currentPlayer.name.toUpperCase()}</span>
         </div>
 
         <div className="topbar-right">
+          <button
+            type="button"
+            className={`icon-pill-btn ${readOptionsAudio ? 'pill-active-green' : ''}`}
+            onClick={onToggleReadOptions}
+            title="Ler opções A, B, C, D em áudio"
+          >
+            <MessageSquareText size={17} />
+            <span>Áudio Opções: {readOptionsAudio ? 'ON' : 'OFF'}</span>
+          </button>
           <button type="button" className="icon-pill-btn" onClick={handleRestart} title="Reiniciar partida">
             <RotateCcw size={18} />
           </button>
@@ -435,226 +438,251 @@ export const BoardMode: React.FC<BoardModeProps> = ({
         </div>
       </header>
 
-      {/* Área principal: Tabuleiro + Painel de Ação lateral/inferior */}
+      {/* Palco principal: Avatar/LED Esquerda + Tabuleiro 60 Casas + Avatar/LED Direita */}
       <div className="board-stage">
-        <div className="stadium-board-wrap">
-          <svg
-            viewBox="0 0 1000 560"
-            className="stadium-svg"
-            role="img"
-            aria-label="Tabuleiro de Futebol Os Cobras da Bola"
-          >
-            <defs>
-              <linearGradient id="pitchBase" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#14532d" />
-                <stop offset="50%" stopColor="#166534" />
-                <stop offset="100%" stopColor="#14532d" />
-              </linearGradient>
-              <radialGradient id="stadiumGlow" cx="50%" cy="50%" r="55%">
-                <stop offset="0%" stopColor="#22c55e" stopOpacity="0.22" />
-                <stop offset="100%" stopColor="#052e16" stopOpacity="0" />
-              </radialGradient>
-              <filter id="pinShadow" x="-40%" y="-40%" width="180%" height="180%">
-                <feDropShadow dx="0" dy="4" stdDeviation="3" floodColor="#000" floodOpacity="0.55" />
-              </filter>
-            </defs>
-
-            {/* Arquibancada escura ao redor */}
-            <rect x="0" y="0" width="1000" height="560" rx="26" fill="#0f172a" />
-            <rect x="14" y="14" width="972" height="532" rx="22" fill="#1e293b" stroke="#334155" strokeWidth="3" />
-
-            {/* Pontinhos estilizados de torcida na borda */}
-            {Array.from({ length: 46 }).map((_, i) => (
-              <g key={`crowd-${i}`} opacity="0.65">
-                <circle cx={34 + i * 20.5} cy={24} r={3.2} fill={['#facc15', '#ef4444', '#38bdf8', '#4ade80', '#fff'][i % 5]} />
-                <circle cx={34 + i * 20.5} cy={536} r={3.2} fill={['#4ade80', '#fff', '#facc15', '#38bdf8', '#ef4444'][i % 5]} />
-              </g>
-            ))}
-
-            {/* Gramado principal com listras de campo */}
-            <rect x="38" y="38" width="924" height="484" rx="14" fill="url(#pitchBase)" />
-            {Array.from({ length: 12 }).map((_, i) => (
-              <rect
-                key={`stripe-${i}`}
-                x={38 + i * 77}
-                y={38}
-                width={38.5}
-                height={484}
-                fill="#22c55e"
-                opacity="0.11"
+        <div className="board-arena-3col">
+          {/* Coluna Esquerda (Jogador 1 / Jogador 3) */}
+          <aside className="board-side-column">
+            {leftPlayers.map(({ player, index }) => (
+              <BoardSidePlayerCard
+                key={player.id}
+                player={player}
+                playerNumber={index + 1}
+                position={positions[index]}
+                totalSpaces={FINISH_INDEX}
+                correctCount={correctCounts[index]}
+                isTurn={index === turnIndex && phase !== 'victory'}
+                side="left"
+                compact={players.length > 2}
               />
             ))}
-            <rect x="38" y="38" width="924" height="484" rx="14" fill="url(#stadiumGlow)" />
+          </aside>
 
-            {/* Marcações brancas oficiais do campo */}
-            <g stroke="#ffffff" strokeWidth="3" fill="none" opacity="0.52">
-              <rect x="54" y="54" width="892" height="452" rx="4" />
-              <line x1="500" y1="54" x2="500" y2="506" />
-              <circle cx="500" cy="280" r="68" />
-              <circle cx="500" cy="280" r="4" fill="#fff" />
-              {/* Área Esquerda (Largada) */}
-              <rect x="54" y="168" width="115" height="224" />
-              <rect x="54" y="218" width="46" height="124" />
-              {/* Área Direita (Chegada) */}
-              <rect x="831" y="168" width="115" height="224" />
-              <rect x="900" y="218" width="46" height="124" />
-            </g>
+          {/* Campo de Futebol Central com 60 Casas */}
+          <div className="stadium-board-wrap">
+            <svg
+              viewBox="0 0 1000 560"
+              className="stadium-svg"
+              role="img"
+              aria-label="Tabuleiro de Futebol Os Cobras da Bola com 60 casas"
+            >
+              <defs>
+                <linearGradient id="pitchBase" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#14532d" />
+                  <stop offset="50%" stopColor="#166534" />
+                  <stop offset="100%" stopColor="#14532d" />
+                </linearGradient>
+                <radialGradient id="stadiumGlow" cx="50%" cy="50%" r="55%">
+                  <stop offset="0%" stopColor="#22c55e" stopOpacity="0.24" />
+                  <stop offset="100%" stopColor="#052e16" stopOpacity="0" />
+                </radialGradient>
+                <filter id="pinShadow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feDropShadow dx="0" dy="4" stdDeviation="3" floodColor="#000" floodOpacity="0.6" />
+                </filter>
+              </defs>
 
-            {/* Mini Estádio decorativo central (homenagem ao tabuleiro físico!) */}
-            <g transform="translate(382, 232)">
-              <ellipse cx="0" cy="6" rx="74" ry="42" fill="#020617" opacity="0.45" />
-              <ellipse cx="0" cy="0" rx="70" ry="38" fill="#cbd5e1" stroke="#475569" strokeWidth="3" />
-              <ellipse cx="0" cy="-2" rx="58" ry="30" fill="#64748b" />
-              <ellipse cx="0" cy="-2" rx="44" ry="21" fill="#16a34a" stroke="#e2e8f0" strokeWidth="1.5" />
-              <line x1="0" y1="-23" x2="0" y2="19" stroke="#fff" strokeWidth="1.2" opacity="0.8" />
-              <circle cx="0" cy="-2" r="7" fill="none" stroke="#fff" strokeWidth="1.2" opacity="0.8" />
-            </g>
+              {/* Arquibancada escura ao redor */}
+              <rect x="0" y="0" width="1000" height="560" rx="26" fill="#0f172a" />
+              <rect x="14" y="14" width="972" height="532" rx="22" fill="#1e293b" stroke="#334155" strokeWidth="3" />
 
-            {/* Trilha escura ligando as casas */}
-            <path
-              d={trackPathD}
-              fill="none"
-              stroke="#020617"
-              strokeWidth="22"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              opacity="0.72"
-            />
-            <path
-              d={trackPathD}
-              fill="none"
-              stroke="#ffffff"
-              strokeWidth="2"
-              strokeDasharray="6 8"
-              opacity="0.35"
-            />
+              {/* Torcida nas arquibancadas */}
+              {Array.from({ length: 46 }).map((_, i) => (
+                <g key={`crowd-${i}`} opacity="0.72">
+                  <circle cx={34 + i * 20.5} cy={24} r={3.2} fill={['#facc15', '#ef4444', '#38bdf8', '#4ade80', '#fff'][i % 5]} />
+                  <circle cx={34 + i * 20.5} cy={536} r={3.2} fill={['#4ade80', '#fff', '#facc15', '#38bdf8', '#ef4444'][i % 5]} />
+                </g>
+              ))}
 
-            {/* Casas do tabuleiro */}
-            {BOARD_SPACES.map((space) => {
-              const isStart = space.type === 'start';
-              const isFinish = space.type === 'finish';
-              const isNextStep = space.index === nextStepIndex;
-              const isInMoveRange =
-                phase === 'moving' && space.index > currentPos && space.index <= targetPos;
-              const fill = isStart
-                ? '#0f172a'
-                : isFinish
-                  ? '#facc15'
-                  : space.theme
-                    ? THEME_META[space.theme].color
-                    : '#64748b';
+              {/* Gramado com listras */}
+              <rect x="34" y="36" width="932" height="488" rx="14" fill="url(#pitchBase)" />
+              {Array.from({ length: 12 }).map((_, i) => (
+                <rect
+                  key={`stripe-${i}`}
+                  x={34 + i * 77.6}
+                  y={36}
+                  width={38.8}
+                  height={488}
+                  fill="#22c55e"
+                  opacity="0.11"
+                />
+              ))}
+              <rect x="34" y="36" width="932" height="488" rx="14" fill="url(#stadiumGlow)" />
 
-              if (isStart || isFinish) {
+              {/* Marcações do campo */}
+              <g stroke="#ffffff" strokeWidth="2.8" fill="none" opacity="0.48">
+                <rect x="48" y="48" width="904" height="464" rx="4" />
+                <line x1="500" y1="48" x2="500" y2="512" />
+                <circle cx="500" cy="280" r="68" />
+                <circle cx="500" cy="280" r="4" fill="#fff" />
+                <rect x="48" y="168" width="110" height="224" />
+                <rect x="48" y="218" width="42" height="124" />
+                <rect x="842" y="168" width="110" height="224" />
+                <rect x="910" y="218" width="42" height="124" />
+              </g>
+
+              {/* Mini Estádio central (livre entre os corredores 182 e 486!) */}
+              <g transform="translate(500, 326)">
+                <ellipse cx="0" cy="7" rx="92" ry="50" fill="#020617" opacity="0.46" />
+                <ellipse cx="0" cy="0" rx="88" ry="46" fill="#cbd5e1" stroke="#475569" strokeWidth="3.5" />
+                <ellipse cx="0" cy="-2" rx="72" ry="36" fill="#64748b" />
+                <ellipse cx="0" cy="-2" rx="54" ry="25" fill="#16a34a" stroke="#e2e8f0" strokeWidth="1.6" />
+                <line x1="0" y1="-27" x2="0" y2="23" stroke="#fff" strokeWidth="1.3" opacity="0.82" />
+                <circle cx="0" cy="-2" r="8" fill="none" stroke="#fff" strokeWidth="1.3" opacity="0.82" />
+              </g>
+
+              {/* Trilha escura ligando as 60 casas */}
+              <path
+                d={trackPathD}
+                fill="none"
+                stroke="#020617"
+                strokeWidth="19"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                opacity="0.72"
+              />
+              <path
+                d={trackPathD}
+                fill="none"
+                stroke="#ffffff"
+                strokeWidth="1.8"
+                strokeDasharray="6 8"
+                opacity="0.34"
+              />
+
+              {/* Casas 1..60 + LARGADA + CHEGADA */}
+              {BOARD_SPACES.map((space) => {
+                const isStart = space.type === 'start';
+                const isFinish = space.type === 'finish';
+                const isNextStep = space.index === nextStepIndex;
+                const isInMoveRange =
+                  phase === 'moving' && space.index > currentPos && space.index <= targetPos;
+                const fill = isStart
+                  ? '#0f172a'
+                  : isFinish
+                    ? '#facc15'
+                    : space.theme
+                      ? THEME_META[space.theme].color
+                      : '#64748b';
+
+                if (isStart || isFinish) {
+                  return (
+                    <g key={space.index} transform={`translate(${space.x}, ${space.y})`}>
+                      {isNextStep && (
+                        <circle r="34" fill="none" stroke="#fde047" strokeWidth="5" className="svg-pulse-ring" />
+                      )}
+                      <rect
+                        x="-22"
+                        y="-46"
+                        width="44"
+                        height="92"
+                        rx="9"
+                        fill={isStart ? '#0f172a' : '#f59e0b'}
+                        stroke="#ffffff"
+                        strokeWidth="3.2"
+                      />
+                      <text
+                        x="0"
+                        y="4"
+                        textAnchor="middle"
+                        fill={isStart ? '#f8fafc' : '#111827'}
+                        fontSize="11.5"
+                        fontWeight="900"
+                        transform={`rotate(${isStart ? -90 : 90})`}
+                        letterSpacing="1.3"
+                      >
+                        {isStart ? 'LARGADA' : 'CHEGADA'}
+                      </text>
+                    </g>
+                  );
+                }
+
                 return (
                   <g key={space.index} transform={`translate(${space.x}, ${space.y})`}>
+                    {isInMoveRange && <circle r="21" fill="#fde047" opacity="0.3" />}
                     {isNextStep && (
-                      <circle r="36" fill="none" stroke="#fde047" strokeWidth="5" className="svg-pulse-ring" />
+                      <circle r="23" fill="none" stroke="#fde047" strokeWidth="4.2" className="svg-pulse-ring" />
                     )}
-                    <rect
-                      x="-26"
-                      y="-46"
-                      width="52"
-                      height="92"
-                      rx="10"
-                      fill={isStart ? '#0f172a' : '#f59e0b'}
-                      stroke="#ffffff"
-                      strokeWidth="3.5"
+                    <circle
+                      r="14.5"
+                      fill={fill}
+                      stroke={isNextStep ? '#fde047' : '#ffffff'}
+                      strokeWidth={isNextStep ? '3.5' : '2.4'}
                     />
                     <text
                       x="0"
                       y="4"
                       textAnchor="middle"
-                      fill={isStart ? '#f8fafc' : '#111827'}
-                      fontSize="12"
+                      fill="#ffffff"
+                      fontSize="9.8"
                       fontWeight="900"
-                      transform={`rotate(${isStart ? -90 : 90})`}
-                      letterSpacing="1.4"
+                      opacity="0.95"
                     >
-                      {isStart ? 'LARGADA' : 'CHEGADA'}
+                      {space.index}
                     </text>
                   </g>
                 );
-              }
+              })}
 
-              return (
-                <g key={space.index} transform={`translate(${space.x}, ${space.y})`}>
-                  {isInMoveRange && (
-                    <circle r="24" fill="#fde047" opacity="0.28" />
-                  )}
-                  {isNextStep && (
-                    <circle r="27" fill="none" stroke="#fde047" strokeWidth="4.5" className="svg-pulse-ring" />
-                  )}
-                  <circle
-                    r="16.5"
-                    fill={fill}
-                    stroke={isNextStep ? '#fde047' : '#ffffff'}
-                    strokeWidth={isNextStep ? '4' : '3'}
-                  />
-                  <text
-                    x="0"
-                    y="4.5"
-                    textAnchor="middle"
-                    fill="#ffffff"
-                    fontSize="10.5"
-                    fontWeight="800"
-                    opacity="0.92"
+              {/* Pinos dos jogadores */}
+              {players.map((p, pIdx) => {
+                const pos = positions[pIdx];
+                const space = BOARD_SPACES[pos] || BOARD_SPACES[0];
+                const siblings = pinsBySpace.get(pos) || [pIdx];
+                const slot = siblings.indexOf(pIdx);
+                const totalSiblings = siblings.length;
+                const offsetAngle = (slot / Math.max(1, totalSiblings)) * Math.PI * 2;
+                const spread = totalSiblings > 1 ? 11 : 0;
+                const px = space.x + Math.cos(offsetAngle) * spread;
+                const py = space.y + Math.sin(offsetAngle) * spread - 9;
+                const isTurn = pIdx === turnIndex;
+
+                return (
+                  <g
+                    key={`pin-${p.id}`}
+                    style={{
+                      transform: `translate(${px}px, ${py}px)`,
+                      transition: 'transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1)',
+                    }}
+                    filter="url(#pinShadow)"
                   >
-                    {space.index}
-                  </text>
-                </g>
-              );
-            })}
+                    {isTurn && (
+                      <circle cx="0" cy="7" r="16" fill="none" stroke="#ffffff" strokeWidth="2.8" opacity="0.88" />
+                    )}
+                    <path
+                      d="M -10 11 L -4.5 -11 Q 0 -16 4.5 -11 L 10 11 Q 0 16 -10 11 Z"
+                      fill={p.color}
+                      stroke="#ffffff"
+                      strokeWidth="2.2"
+                    />
+                    <circle cx="0" cy="-11" r="5.8" fill={p.color} stroke="#ffffff" strokeWidth="2" />
+                    <text x="0" y="6" textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="900">
+                      {pIdx + 1}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
 
-            {/* Pinos dos jogadores */}
-            {players.map((p, pIdx) => {
-              const pos = positions[pIdx];
-              const space = BOARD_SPACES[pos] || BOARD_SPACES[0];
-              const siblings = pinsBySpace.get(pos) || [pIdx];
-              const slot = siblings.indexOf(pIdx);
-              const totalSiblings = siblings.length;
-              const offsetAngle = (slot / Math.max(1, totalSiblings)) * Math.PI * 2;
-              const spread = totalSiblings > 1 ? 13 : 0;
-              const px = space.x + Math.cos(offsetAngle) * spread;
-              const py = space.y + Math.sin(offsetAngle) * spread - 10;
-              const isTurn = pIdx === turnIndex;
-
-              return (
-                <g
-                  key={`pin-${p.id}`}
-                  style={{
-                    transform: `translate(${px}px, ${py}px)`,
-                    transition: 'transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1)',
-                  }}
-                  filter="url(#pinShadow)"
-                >
-                  {isTurn && (
-                    <circle cx="0" cy="8" r="18" fill="none" stroke="#ffffff" strokeWidth="3" opacity="0.85" />
-                  )}
-                  {/* Cone / Pino estilo tabuleiro */}
-                  <path
-                    d="M -11 12 L -5 -12 Q 0 -18 5 -12 L 11 12 Q 0 18 -11 12 Z"
-                    fill={p.color}
-                    stroke="#ffffff"
-                    strokeWidth="2.4"
-                  />
-                  <circle cx="0" cy="-12" r="6.5" fill={p.color} stroke="#ffffff" strokeWidth="2.2" />
-                  <text
-                    x="0"
-                    y="7"
-                    textAnchor="middle"
-                    fill="#ffffff"
-                    fontSize="9.5"
-                    fontWeight="900"
-                  >
-                    {pIdx + 1}
-                  </text>
-                </g>
-              );
-            })}
-          </svg>
+          {/* Coluna Direita (Jogador 2 / Jogador 4) */}
+          <aside className="board-side-column">
+            {rightPlayers.map(({ player, index }) => (
+              <BoardSidePlayerCard
+                key={player.id}
+                player={player}
+                playerNumber={index + 1}
+                position={positions[index]}
+                totalSpaces={FINISH_INDEX}
+                correctCount={correctCounts[index]}
+                isTurn={index === turnIndex && phase !== 'victory'}
+                side="right"
+                compact={players.length > 2}
+              />
+            ))}
+          </aside>
         </div>
 
-        {/* Barra de controle inferior fixa para a TV */}
+        {/* Dock inferior do Dado e Avanço */}
         <div className="board-action-dock" style={{ '--p-color': currentPlayer.color } as React.CSSProperties}>
           <div className="dock-left">
             <div className="dock-turn-avatar" style={{ background: currentPlayer.color }}>
@@ -665,7 +693,9 @@ export const BoardMode: React.FC<BoardModeProps> = ({
               <div className="dock-turn-hint">
                 {bannerMsg ||
                   (phase === 'ready_roll'
-                    ? 'Aperte o botão no joystick (ou Espaço) para jogar o dado!'
+                    ? inputMode === 'keyboard'
+                      ? 'Aperte Enter para jogar o dado!'
+                      : 'Aperte qualquer botão no joystick para jogar o dado!'
                     : 'Acompanhe a jogada!')}
               </div>
             </div>
@@ -703,7 +733,7 @@ export const BoardMode: React.FC<BoardModeProps> = ({
             {([1, 2, 3, 4] as ThemeId[]).map((t) => (
               <span key={t} className="legend-chip">
                 <i style={{ background: THEME_META[t].color }} />
-                {THEME_META[t].shortBottom}
+                {THEME_META[t].legendLabel}
               </span>
             ))}
           </div>
@@ -720,7 +750,9 @@ export const BoardMode: React.FC<BoardModeProps> = ({
               </span>
               {phase === 'question' ? (
                 <span>
-                  Escolha <strong>A, B, C ou D</strong> no joystick para garantir a casa {positions[turnIndex]}!
+                  {inputMode === 'keyboard'
+                    ? `Use as Setas ↑↓ e Enter para responder e garantir a casa ${positions[turnIndex]}!`
+                    : `Use o direcional e qualquer botão para responder e garantir a casa ${positions[turnIndex]}!`}
                 </span>
               ) : (
                 <span className={wasCorrect ? 'banner-correct-text' : 'banner-wrong-text'}>
@@ -731,17 +763,21 @@ export const BoardMode: React.FC<BoardModeProps> = ({
 
             <QuestionCard
               question={activeQuestion}
-              controllerLayout={controllerLayout}
               selectedOption={selectedOption}
               focusedIndex={focusedOptIndex}
               revealed={phase === 'result'}
               isSpeaking={isSpeaking}
               onSelectOption={handleConfirmAnswer}
               onReplayAudio={() =>
-                soundEngine.speakQuestion(activeQuestion.pergunta, activeQuestion.audio, {
-                  onStart: () => setIsSpeaking(true),
-                  onEnd: () => setIsSpeaking(false),
-                })
+                soundEngine.speakQuestion(
+                  activeQuestion.pergunta,
+                  activeQuestion.audio,
+                  {
+                    onStart: () => setIsSpeaking(true),
+                    onEnd: () => setIsSpeaking(false),
+                  },
+                  readOptionsAudio ? activeQuestion.opcoes : null
+                )
               }
             />
           </div>
@@ -755,7 +791,7 @@ export const BoardMode: React.FC<BoardModeProps> = ({
             <Crown size={76} color="#facc15" fill="#fde047" />
             <span className="victory-eyebrow">CAMPEÃO DO TABULEIRO</span>
             <h1 style={{ color: players[winnerIndex].color }}>{players[winnerIndex].name}</h1>
-            <p>Chegou ao gol final e provou que entende tudo de futebol!</p>
+            <p>Chegou ao gol final após {TOTAL_NUMBERED_SPACES} casas e provou que é Cobra da Bola!</p>
             <div className="victory-actions">
               <button type="button" className="btn-start-mode btn-start-board" onClick={handleRestart}>
                 JOGAR NOVAMENTE

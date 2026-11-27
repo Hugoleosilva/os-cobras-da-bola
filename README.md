@@ -1,62 +1,50 @@
 # ⚽ Os Cobras da Bola — Quiz de Futebol para TV
 
-Jogo interativo de perguntas e respostas de futebol feito para jogar na **TV via cabo HDMI** usando **joysticks Bluetooth** (PlayStation, Xbox ou genéricos) ou teclado, com **2 modos completos**:
+Jogo interativo de perguntas e respostas de futebol feito para jogar na **TV via cabo HDMI** usando **joysticks Bluetooth** (PlayStation, Xbox ou genéricos) e/ou **teclado**, com **3 modos completos**, **Placar Eletrônico LED**, **Avatares personalizados**, **torcida aplaudindo no acerto** e **vaias no erro**:
 
-1. **🎲 Modo Tabuleiro (2 a 4 jogadores):**
-   - Campo de futebol com 40 casas alternando os **4 temas oficiais**:
-     - 🟢 **Futebol Nacional** (Verde)
-     - 🔴 **Futebol Internacional** (Vermelho)
-     - 🟡 **Futebol de Seleções** (Amarelo)
-     - 🔵 **Pontos Corridos** (Azul)
-   - O jogador da vez aperta o botão para **girar o dado animado na tela** e **avança o pino casa por casa usando o joystick**.
-   - Ao chegar na casa destino, abre a carta do tema com áudio da pergunta e opções **A, B, C, D**.
-   - **Acertou:** permanece na casa nova (ou vence ao acertar na CHEGADA). **Errou:** volta automaticamente casa por casa para o lugar de antes!
+1. **🎲 TABULEIRO (2 a 4 jogadores • 60 casas):**
+   - Campo de futebol completo com **60 casas** + LARGADA + CHEGADA alternando os **4 temas oficiais** (🟢 Futebol Nacional, 🔴 Futebol Internacional, 🟡 Futebol de Seleções, 🔵 Pontos Corridos).
+   - Avatares grandes + Nomes estilizados + **Placar Eletrônico LED verde** nas laterais do campo.
+   - Gire o dado animado na tela, avance o pino casa por casa pelo joystick ou teclado e responda cartas A–D com **áudio da pergunta e das opções**.
+   - **Acertou:** torcida aplaude e o pino fica na casa. **Errou:** vaias da torcida e o pino volta automaticamente para onde estava!
 
-2. **🚨 Modo Torta na Cara / Passa ou Repassa (X1 — 1 contra 1):**
-   - Escolha a meta da partida: **10, 15 ou 20 pontos** (de 1 em 1).
+2. **🛡️ DESCUBRA-ME (X1 • Carreira pelos Escudos):**
+   - **130 craques** famosos (nacionais e internacionais) com os **escudos reais dos clubes** (armazenados localmente em `public/escudos/`).
+   - Os escudos aparecem um a um (*"Eu iniciei no..."*). **Quanto menos escudos precisarem, mais pontos você ganha!**
+   - Bata a sirene no joystick ou teclado para responder em 5 segundos. Meta configurável (**15, 25 ou 40 pontos**).
+
+3. **🚨 X1 (Passa ou Repassa / Torta na Cara):**
+   - Meta configurável (**10, 15 ou 20 pontos**), de 1 em 1.
    - A pergunta toca em **áudio sem mostrar as alternativas**.
-   - **Sirenes luminosas estilo game show:** quem apertar o botão do controle primeiro acende sua sirene, **pausa imediatamente o áudio** e trava o adversário.
-   - Dispara o cronômetro sonoro de **5 segundos** para responder falando em voz alta.
-   - Quando a resposta certa aparece na tela, o **outro jogador confirma** pelo joystick:
-     - **Acertou:** `+1 ponto`
-     - **Errou ou estourou os 5s:** `-1 ponto` (Torta na Cara! 🥧)
+   - **Sirenes luminosas estilo game show** + **Placar Eletrônico LED**: quem bater primeiro pausa o áudio e tem **5 segundos** para responder; o adversário confirma **Acertou (+1)** ou **Errou / Estourou (-1)**.
 
 ---
 
 ## Como rodar na TV Samsung (via HDMI)
 
-1. Conecte o notebook à TV com o cabo HDMI e pareie os **2 joysticks Bluetooth** no Windows.
-2. Dê dois cliques em **`jogar.bat`** (ou rode no terminal):
-   ```bash
-   npm install
-   npm run dev
-   ```
-3. Abra `http://localhost:5173` no Chrome ou Edge e clique em **Tela Cheia TV** (ou aperte `F11`).
-4. Aperte qualquer botão nos controles Bluetooth para o navegador reconhecê-los automaticamente!
+1. Conecte o notebook à TV com o cabo HDMI e pareie os **joysticks Bluetooth** no Windows.
+2. Dê dois cliques em **`jogar.bat`** (ou rode `npm run dev` no terminal).
+3. Abra `http://localhost:5173` no navegador e clique em **Tela Cheia TV** (ou aperte `F11`).
 
 ---
 
-## Controles
+## Controles simples (Joystick ou Teclado)
 
-| Ação | PlayStation | Xbox | Teclado |
-| --- | --- | --- | --- |
-| Jogar Dado / Avançar Casa | `✕` ou Direcional | `A` ou Direcional | `Espaço` / `Enter` / Setas |
-| Responder A / B / C / D | `□` `△` `○` `✕` | `X` `Y` `B` `A` | `1` `2` `3` `4` ou `A` `B` `C` `D` |
-| Bater Sirene (X1) | Qualquer botão / L1 / R1 | Qualquer botão / LB / RB | `Q` (J1) e `P` (J2) |
-| Confirmar Acertou / Errou (X1) | `✕` (Sim) / `○` (Não) | `A` (Sim) / `B` (Não) | `1` (Sim) / `2` (Não) |
+- **Joystick (qualquer modelo Bluetooth ou 2.4 GHz):** use o **Direcional** para navegar e **qualquer botão** para jogar o dado, bater a sirene ou confirmar!
+- **Teclado (apenas Setas + Enter):**
+  - **TABULEIRO:** `Enter` joga o dado → `Setas` ou `Enter` avança as casas → `↑ ↓` escolhe A/B/C/D → `Enter` confirma.
+  - **X1 e DESCUBRA-ME:** `←` bate a sirene do Jogador 1, `→` bate a sirene do Jogador 2, `Enter` inicia / mostra próximo escudo / revela resposta, e `← →` + `Enter` confirma Acertou ou Errou.
 
 ---
 
-## Como adicionar suas cartas físicas escaneadas
+## Recursos extras
 
-1. No menu do jogo, clique em **Cartas** no canto superior direito.
-2. Clique em **Copiar Prompt para IA**, envie as fotos das cartas físicas no ChatGPT ou Gemini junto com o prompt.
-3. Cole o JSON gerado no campo de importação e clique em **Adicionar ao Baralho** (você também pode clicar em **Baixar perguntas.json** e substituir `public/perguntas.json`).
-
-### Áudios das perguntas (opcional)
-O jogo já narra automaticamente todas as cartas em português do Brasil usando a voz do sistema. Se quiser gerar arquivos `.mp3` com voz neural em lote para todas as cartas do `public/perguntas.json`:
-
-```bash
-npm install -D msedge-tts
-npm run gerar-audios
-```
+- **Resposta por Voz (Microfone):** Nos modos **X1** e **DESCUBRA-ME**, ative **Voz (Mic): ON** no topo (funciona no Chrome e Edge) para o jogo ouvir sua resposta nos 5 segundos e validar automaticamente!
+- **Upload de Avatar:** No menu inicial, clique direto na foto de cada jogador para enviar, trocar ou remover o avatar personalizado (salvo automaticamente no navegador).
+- **Modo Anti-Cola no Banco de Cartas:** Em **Cartas**, a lista começa oculta por padrão para evitar spoilers antes da partida, com botões para ocultar/mostrar cartas e respostas separadamente.
+- **Áudio nas Opções A–D:** Toggle **Áudio Opções: ON/OFF** no menu e no topo do Tabuleiro.
+- **Gerador de Áudios com Voz de Apresentador (opcional):**
+  ```bash
+  npm install -D msedge-tts
+  npm run gerar-audios
+  ```

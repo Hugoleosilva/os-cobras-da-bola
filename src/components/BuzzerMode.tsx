@@ -5,6 +5,8 @@ import {
   CheckCircle2,
   Crown,
   Eye,
+  Mic,
+  MicOff,
   Play,
   RotateCcw,
   Volume2,
@@ -12,20 +14,24 @@ import {
   XCircle,
   Zap,
 } from 'lucide-react';
-import {
-  PlayerConfig,
-  Question,
-  THEME_META,
-} from '../types';
+import { InputMode, PlayerConfig, Question, THEME_META } from '../types';
 import { QuestionDeck } from '../utils/deck';
 import { soundEngine } from '../utils/sound';
+import {
+  isVoiceRecognitionSupported,
+  matchesSpokenAnswer,
+  requestMicrophonePermission,
+  voiceRecognizer,
+} from '../utils/voiceRecognition';
 import { GamepadPressEvent } from '../hooks/useGamepads';
 import { ThemeBadgeIcon } from './QuestionCard';
+import { X1ElectronicBanner } from './ElectronicScoreboard';
 
 interface BuzzerModeProps {
   questions: Question[];
   players: [PlayerConfig, PlayerConfig];
   targetScore: 10 | 15 | 20;
+  inputMode: InputMode;
   muted: boolean;
   lastGamepadEvent: GamepadPressEvent | null;
   gamepadEventSeq: number;
@@ -33,13 +39,7 @@ interface BuzzerModeProps {
   onExit: () => void;
 }
 
-type BuzzerPhase =
-  | 'ready' // Aguardando iniciar próxima pergunta
-  | 'listening' // Áudio tocando, sirenes armadas!
-  | 'answering' // Um jogador bateu a sirene: áudio pausado + 5s na tela
-  | 'judging' // Resposta certa revelada na tela: outro jogador confirma Acertou/Errou
-  | 'feedback' // Animação de +1 ponto ou Torta na Cara (-1 ponto)
-  | 'victory';
+type BuzzerPhase = 'ready' | 'listening' | 'answering' | 'judging' | 'feedback' | 'victory';
 
 const ANSWER_SECONDS = 5;
 
@@ -47,6 +47,7 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
   questions,
   players,
   targetScore,
+  inputMode,
   muted,
   lastGamepadEvent,
   gamepadEventSeq,
@@ -64,6 +65,11 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
   const [buzzedPlayer, setBuzzedPlayer] = useState<0 | 1 | null>(null);
   const [secondsLeft, setSecondsLeft] = useState<number>(ANSWER_SECONDS);
   const [timeExpired, setTimeExpired] = useState(false);
+  const [judgeFocus, setJudgeFocus] = useState<'yes' | 'no'>('yes');
+  const [voiceEnabled, setVoiceEnabled] = useState<boolean>(false);
+  const [heardText, setHeardText] = useState<string>('');
+  const [micActive, setMicActive] = useState<boolean>(false);
+  const [micError, setMicError] = useState<string>('');
   const [feedbackState, setFeedbackState] = useState<{
     player: 0 | 1;
     correct: boolean;
@@ -71,8 +77,11 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
   } | null>(null);
   const [winner, setWinner] = useState<0 | 1 | null>(null);
 
+  const voiceSupported = isVoiceRecognitionSupported();
   const countdownRef = useRef<number | null>(null);
   const nextTimerRef = useRef<number | null>(null);
+  const scoresRef = useRef(scores);
+  scoresRef.current = scores;
 
   const clearTimers = () => {
     if (countdownRef.current) {
@@ -83,6 +92,8 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
       window.clearTimeout(nextTimerRef.current);
       nextTimerRef.current = null;
     }
+    voiceRecognizer.stop();
+    setMicActive(false);
   };
 
   useEffect(() => {
@@ -92,12 +103,10 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
     };
   }, []);
 
-  // Identifica qual jogador (0 ou 1) pertence ao gamepadIndex
   const resolvePlayerForGamepad = useCallback(
     (padIndex: number): 0 | 1 | null => {
       if (players[0].gamepadIndex === padIndex) return 0;
       if (players[1].gamepadIndex === padIndex) return 1;
-      // Fallback automático: Joystick 0 -> Jogador 1, Joystick 1 -> Jogador 2
       if (players[0].gamepadIndex === null && padIndex === 0) return 0;
       if (players[1].gamepadIndex === null && padIndex === 1) return 1;
       return padIndex % 2 === 0 ? 0 : 1;
@@ -105,7 +114,6 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
     [players]
   );
 
-  // Iniciar rodada (sorteia carta e toca o áudio!)
   const startRound = useCallback(() => {
     clearTimers();
     const card = deckRef.current.drawAny();
@@ -128,17 +136,18 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
     }, 300);
   }, []);
 
-  // Revelar resposta certa para o outro jogador confirmar
   const openJudgeScreen = useCallback((expired = false) => {
     if (countdownRef.current) {
       window.clearInterval(countdownRef.current);
       countdownRef.current = null;
     }
+    voiceRecognizer.stop();
+    setMicActive(false);
     setTimeExpired(expired);
+    setJudgeFocus(expired ? 'no' : 'yes');
     setPhase('judging');
   }, []);
 
-  // Bater a sirene!
   const triggerBuzzer = useCallback(
     (playerIdx: 0 | 1) => {
       if (phase !== 'listening') return;
@@ -146,17 +155,60 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
       // PAUSA IMEDIATAMENTE O ÁUDIO DA PERGUNTA!
       soundEngine.stopNarration();
       setIsSpeaking(false);
-
-      // Toca sirene estilo Passa ou Repassa
       soundEngine.playSiren(playerIdx);
 
       setBuzzedPlayer(playerIdx);
       setSecondsLeft(ANSWER_SECONDS);
       setTimeExpired(false);
+      setHeardText('');
+      setMicError('');
       setPhase('answering');
+
+      let resolvedByVoice = false;
+
+      if (voiceEnabled && currentQuestion) {
+        const expected = [currentQuestion.opcoes[currentQuestion.correta]];
+        const started = voiceRecognizer.start({
+          onTranscript: (primary, allAlternatives) => {
+            setHeardText(primary);
+            const matched = allAlternatives.some((alt) => matchesSpokenAnswer(alt, expected));
+            if (!resolvedByVoice && matched) {
+              resolvedByVoice = true;
+              clearTimers();
+              const updated: [number, number] = [...scoresRef.current] as [number, number];
+              updated[playerIdx] = updated[playerIdx] + 1;
+              setScores(updated);
+              soundEngine.playCorrect();
+              setFeedbackState({
+                player: playerIdx,
+                correct: true,
+                reason: `🎙️ ACERTOU POR VOZ ("${primary}")! +1 PONTO!`,
+              });
+              setPhase('feedback');
+
+              if (updated[playerIdx] >= targetScore) {
+                nextTimerRef.current = window.setTimeout(() => {
+                  setWinner(playerIdx);
+                  setPhase('victory');
+                  soundEngine.playVictory();
+                  confetti({ particleCount: 170, spread: 100, origin: { y: 0.55 } });
+                }, 1900);
+              } else {
+                nextTimerRef.current = window.setTimeout(() => {
+                  startRound();
+                }, 2400);
+              }
+            }
+          },
+          onError: (msg) => setMicError(msg),
+          onEnd: () => setMicActive(false),
+        });
+        setMicActive(started);
+      }
 
       let remaining = ANSWER_SECONDS;
       countdownRef.current = window.setInterval(() => {
+        if (resolvedByVoice) return;
         remaining -= 1;
         setSecondsLeft(remaining);
         if (remaining > 0) {
@@ -171,10 +223,9 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
         }
       }, 1000);
     },
-    [phase, openJudgeScreen]
+    [phase, voiceEnabled, currentQuestion, targetScore, openJudgeScreen, startRound]
   );
 
-  // Outro jogador confirma: Acertou (+1) ou Errou (-1)
   const submitJudgement = useCallback(
     (correct: boolean) => {
       if (phase !== 'judging' || buzzedPlayer === null) return;
@@ -193,7 +244,7 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
         player: buzzedPlayer,
         correct,
         reason: correct
-          ? '+1 PONTO!'
+          ? '+1 PONTO! A TORCIDA VAI AO DELÍRIO!'
           : timeExpired
             ? 'TEMPO ESGOTADO! -1 PONTO!'
             : 'TORTA NA CARA! -1 PONTO!',
@@ -209,7 +260,7 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
           nextTimerRef.current = window.setTimeout(() => {
             confetti({ particleCount: 110, spread: 120, origin: { y: 0.35 } });
           }, 600);
-        }, 1800);
+        }, 1900);
       } else {
         nextTimerRef.current = window.setTimeout(() => {
           startRound();
@@ -219,7 +270,6 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
     [phase, buzzedPlayer, scores, targetScore, timeExpired, startRound]
   );
 
-  // Pular pergunta se ninguém souber
   const handleSkipQuestion = useCallback(() => {
     if (phase !== 'listening') return;
     soundEngine.stopNarration();
@@ -227,7 +277,6 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
     startRound();
   }, [phase, startRound]);
 
-  // Reiniciar partida
   const handleRestart = () => {
     clearTimers();
     soundEngine.stopNarration();
@@ -241,7 +290,7 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
     setPhase('ready');
   };
 
-  // Eventos dos 2 joysticks Bluetooth
+  // Joysticks (qualquer botão bate a sirene; direcional + qualquer botão confirma)
   useEffect(() => {
     if (!lastGamepadEvent || gamepadEventSeq === 0) return;
 
@@ -249,52 +298,42 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
     const owner = resolvePlayerForGamepad(gamepadIndex);
 
     if (phase === 'ready') {
-      if (action === 'BUZZ' || action === 'START' || action === 'A') {
-        startRound();
-      }
+      if (action === 'BUZZ' || action === 'START') startRound();
       return;
     }
 
     if (phase === 'listening') {
-      if (action === 'BUZZ' && owner !== null) {
-        triggerBuzzer(owner);
-      } else if (action === 'START') {
-        handleSkipQuestion();
-      }
+      if (action === 'BUZZ' && owner !== null) triggerBuzzer(owner);
+      else if (action === 'START') handleSkipQuestion();
       return;
     }
 
     if (phase === 'answering') {
-      // Ao terminar de falar a resposta em voz alta, aperta START ou o adversário aperta para revelar resposta
-      if (action === 'START' || (buzzedPlayer !== null && owner !== null && owner !== buzzedPlayer && action === 'A')) {
+      if (action === 'START' || (buzzedPlayer !== null && owner !== null && owner !== buzzedPlayer && action === 'BUZZ')) {
         openJudgeScreen(false);
       }
       return;
     }
 
     if (phase === 'judging' && buzzedPlayer !== null) {
-      // O OUTRO jogador confirma se acertou ou errou!
       const judgePlayer: 0 | 1 = buzzedPlayer === 0 ? 1 : 0;
       if (owner === judgePlayer) {
-        if (action === 'A' || action === 'Y' || action === 'UP') {
-          submitJudgement(true);
-        } else if (action === 'B' || action === 'X' || action === 'DOWN') {
-          submitJudgement(false);
-        }
+        if (action === 'LEFT' || action === 'UP') setJudgeFocus('yes');
+        else if (action === 'RIGHT' || action === 'DOWN') setJudgeFocus('no');
+        else if (action === 'BUZZ' || action === 'START') submitJudgement(judgeFocus === 'yes');
       }
       return;
     }
 
     if (phase === 'victory') {
-      if (action === 'A' || action === 'START') {
-        handleRestart();
-      }
+      if (action === 'BUZZ' || action === 'START') handleRestart();
     }
   }, [
     gamepadEventSeq,
     lastGamepadEvent,
     phase,
     buzzedPlayer,
+    judgeFocus,
     resolvePlayerForGamepad,
     startRound,
     triggerBuzzer,
@@ -303,51 +342,54 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
     submitJudgement,
   ]);
 
-  // Eventos de Teclado (Q/ShiftEsq = Sirene J1 | P/ShiftDir = Sirene J2 | 1 = Acertou | 2 = Errou)
+  // Teclado (apenas Setas + Enter: ← = Sirene J1 | → = Sirene J2 | ←/→ + Enter confirma)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.repeat) return;
       const key = e.key.toLowerCase();
 
-      if (phase === 'ready' && (key === ' ' || key === 'enter')) {
+      if (phase === 'ready' && (key === 'enter' || key === ' ')) {
         e.preventDefault();
         startRound();
       } else if (phase === 'listening') {
-        if (key === 'q' || key === 'a' || e.code === 'ShiftLeft') {
+        if (key === 'arrowleft') {
           e.preventDefault();
           triggerBuzzer(0);
-        } else if (key === 'p' || key === 'l' || e.code === 'ShiftRight') {
+        } else if (key === 'arrowright') {
           e.preventDefault();
           triggerBuzzer(1);
-        } else if (key === 'n') {
+        } else if (key === 'arrowdown') {
+          e.preventDefault();
           handleSkipQuestion();
         }
       } else if (phase === 'answering') {
-        if (key === ' ' || key === 'enter') {
+        if (key === 'enter' || key === ' ') {
           e.preventDefault();
           openJudgeScreen(false);
         }
       } else if (phase === 'judging') {
-        if (key === '1' || key === 'arrowup' || key === 'enter') {
+        if (key === 'arrowleft' || key === 'arrowup') {
           e.preventDefault();
-          submitJudgement(true);
-        } else if (key === '2' || key === 'arrowdown' || key === 'backspace') {
+          setJudgeFocus('yes');
+        } else if (key === 'arrowright' || key === 'arrowdown') {
           e.preventDefault();
-          submitJudgement(false);
+          setJudgeFocus('no');
+        } else if (key === 'enter') {
+          e.preventDefault();
+          submitJudgement(judgeFocus === 'yes');
         }
       }
     };
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [phase, startRound, triggerBuzzer, handleSkipQuestion, openJudgeScreen, submitJudgement]);
+  }, [phase, judgeFocus, startRound, triggerBuzzer, handleSkipQuestion, openJudgeScreen, submitJudgement]);
 
   const judgePlayerIndex: 0 | 1 | null = buzzedPlayer === null ? null : buzzedPlayer === 0 ? 1 : 0;
   const themeMeta = currentQuestion ? THEME_META[currentQuestion.tema] : null;
 
   return (
     <div className="buzzer-mode-shell">
-      {/* Barra superior estilo programa de TV */}
       <header className="board-hud-bar buzzer-hud">
         <button type="button" className="icon-pill-btn" onClick={onExit}>
           <ArrowLeft size={18} />
@@ -356,12 +398,37 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
 
         <div className="buzzer-show-badge">
           <Zap size={18} fill="#facc15" color="#facc15" />
-          <span>TORTA NA CARA • X1</span>
+          <span>MODO X1 • PASSA OU REPASSA</span>
           <span className="target-pill">META: {targetScore} PONTOS</span>
           {roundNum > 0 && <span className="round-pill">RODADA {roundNum}</span>}
         </div>
 
         <div className="topbar-right">
+          {voiceSupported && (
+            <button
+              type="button"
+              className={`icon-pill-btn ${voiceEnabled ? 'pill-active-green' : ''}`}
+              onClick={async () => {
+                if (voiceEnabled) {
+                  setVoiceEnabled(false);
+                  setMicError('');
+                  voiceRecognizer.stop();
+                  return;
+                }
+                const perm = await requestMicrophonePermission();
+                if (perm.ok) {
+                  setMicError('');
+                  setVoiceEnabled(true);
+                } else {
+                  setMicError(perm.error || 'Erro ao liberar microfone.');
+                }
+              }}
+              title="Ativar reconhecimento de voz pelo microfone nos 5 segundos"
+            >
+              {voiceEnabled ? <Mic size={17} /> : <MicOff size={17} />}
+              <span>Voz (Mic): {voiceEnabled ? 'ON' : 'OFF'}</span>
+            </button>
+          )}
           <button type="button" className="icon-pill-btn" onClick={handleRestart} title="Reiniciar placar">
             <RotateCcw size={18} />
           </button>
@@ -371,31 +438,16 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
         </div>
       </header>
 
-      {/* Placar Gigante X1 */}
-      <section className="buzzer-scoreboard">
-        {([0, 1] as const).map((idx) => {
-          const p = players[idx];
-          const isLit = buzzedPlayer === idx;
-          const pct = Math.min(100, (scores[idx] / targetScore) * 100);
-          return (
-            <div
-              key={p.id}
-              className={`x1-score-card ${isLit ? 'x1-score-lit' : ''}`}
-              style={{ '--p-color': p.color } as React.CSSProperties}
-            >
-              <div className="x1-score-top">
-                <span className="x1-player-name">{p.name}</span>
-                <span className="x1-score-value">{scores[idx]}</span>
-              </div>
-              <div className="x1-progress-track">
-                <div className="x1-progress-fill" style={{ width: `${pct}%`, background: p.color }} />
-              </div>
-            </div>
-          );
-        })}
-      </section>
+      {/* Placar Eletrônico LED Neon com Avatares dos 2 jogadores */}
+      <X1ElectronicBanner
+        players={players}
+        scores={scores}
+        targetScore={targetScore}
+        litPlayer={buzzedPlayer}
+        modeSubtitle={`X1 • ATÉ ${targetScore}`}
+      />
 
-      {/* Palco principal com as 2 SIRENES DE GAME SHOW + Centro */}
+      {/* Arena com 2 Sirenes + Painel Central */}
       <main className="buzzer-arena">
         {/* SIRENE JOGADOR 1 */}
         <div
@@ -432,7 +484,7 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
             </div>
             <div className="siren-base-ring" />
           </button>
-          <div className="siren-control-hint">Joystick 1 • Tecla Q</div>
+          <div className="siren-control-hint">{inputMode === 'keyboard' ? 'Seta ←' : 'Joystick 1'}</div>
 
           {phase === 'feedback' && feedbackState?.player === 0 && !feedbackState.correct && (
             <div className="pie-splat-badge animate-pop">🥧 TORTA NA CARA! -1</div>
@@ -442,14 +494,14 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
           )}
         </div>
 
-        {/* PAINEL CENTRAL (Áudio / Cronômetro 5s / Conferência) */}
+        {/* CENTRO */}
         <div className="buzzer-center-stage">
           {phase === 'ready' && (
             <div className="center-ready-card animate-pop">
               <div className="ready-emoji">🎙️</div>
               <h2>Preparados para o X1?</h2>
               <p>
-                A pergunta vai tocar no áudio <strong>sem mostrar as opções</strong>.
+                A pergunta toca no áudio <strong>sem mostrar as opções</strong>.
                 <br />
                 Quem bater a sirene primeiro pausa o áudio e tem <strong>5 segundos</strong> para responder!
               </p>
@@ -457,7 +509,11 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
                 <Play size={22} fill="currentColor" />
                 SOLTAR PERGUNTA NO ÁUDIO
               </button>
-              <span className="tiny-hint">Aperte qualquer botão no controle ou Espaço para começar</span>
+              <span className="tiny-hint">
+                {inputMode === 'keyboard'
+                  ? 'Aperte Enter para começar • Setas ← e → batem as sirenes'
+                  : 'Aperte qualquer botão no controle para começar'}
+              </span>
             </div>
           )}
 
@@ -481,7 +537,9 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
               </div>
 
               <div className="listening-cta">
-                {isSpeaking ? '🔊 OUVINDO A PERGUNTA... BATA A SIRENE!' : '⚡ SIRENES LIBERADAS! QUEM SABE BATE PRIMEIRO!'}
+                {isSpeaking
+                  ? '🔊 OUVINDO A PERGUNTA... BATA A SIRENE!'
+                  : '⚡ SIRENES LIBERADAS! QUEM SABE BATE PRIMEIRO!'}
               </div>
 
               <div className="listening-sub-actions">
@@ -518,9 +576,27 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
                 <span className="countdown-unit">SEGUNDOS</span>
               </div>
 
-              <p className="countdown-instruction">
-                Áudio pausado! Responda em voz alta agora!
-              </p>
+              <p className="countdown-instruction">Áudio pausado! Responda em voz alta agora!</p>
+
+              {voiceEnabled && (
+                <div className={`mic-live-box ${micActive ? 'mic-listening' : ''}`}>
+                  <Mic size={18} />
+                  <span>
+                    {micError
+                      ? `⚠️ ${micError}`
+                      : heardText
+                        ? `Ouvido: "${heardText}"`
+                        : micActive
+                          ? 'Microfone ouvindo sua resposta...'
+                          : 'Aguardando microfone...'}
+                  </span>
+                </div>
+              )}
+              {!voiceEnabled && voiceSupported && (
+                <div className="mic-recap-pill">
+                  Dica: ative <strong>Voz (Mic): ON</strong> no topo para validar automaticamente pelo microfone
+                </div>
+              )}
 
               <button
                 type="button"
@@ -535,8 +611,9 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
 
           {phase === 'judging' && currentQuestion && buzzedPlayer !== null && judgePlayerIndex !== null && (
             <div className="center-judge-card animate-pop">
-              {timeExpired && (
-                <div className="time-expired-banner">⏰ TEMPO ESGOTADO (5s)!</div>
+              {timeExpired && <div className="time-expired-banner">⏰ TEMPO ESGOTADO (5s)!</div>}
+              {heardText && (
+                <div className="mic-recap-pill">🎙️ Microfone ouviu: "{heardText}"</div>
               )}
 
               <div className="judge-question-recap">
@@ -552,10 +629,7 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
               </div>
 
               <div className="judge-prompt">
-                <span
-                  className="judge-ref-badge"
-                  style={{ background: players[judgePlayerIndex].color }}
-                >
+                <span className="judge-ref-badge" style={{ background: players[judgePlayerIndex].color }}>
                   {players[judgePlayerIndex].name} CONFIRMA:
                 </span>
                 <strong>{players[buzzedPlayer].name} acertou a resposta?</strong>
@@ -564,25 +638,25 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
               <div className="judge-buttons-row">
                 <button
                   type="button"
-                  className="judge-btn judge-btn-yes"
+                  className={`judge-btn judge-btn-yes ${judgeFocus === 'yes' ? 'judge-btn-focused' : ''}`}
                   onClick={() => submitJudgement(true)}
                 >
                   <CheckCircle2 size={28} />
                   <div>
                     <strong>ACERTOU</strong>
-                    <span>+1 ponto (Botão Verde / ✕ / A / Tecla 1)</span>
+                    <span>+1 ponto</span>
                   </div>
                 </button>
 
                 <button
                   type="button"
-                  className="judge-btn judge-btn-no"
+                  className={`judge-btn judge-btn-no ${judgeFocus === 'no' ? 'judge-btn-focused' : ''}`}
                   onClick={() => submitJudgement(false)}
                 >
                   <XCircle size={28} />
                   <div>
                     <strong>ERROU / ESTOUROU</strong>
-                    <span>-1 ponto (Botão Vermelho / ○ / B / Tecla 2)</span>
+                    <span>-1 ponto</span>
                   </div>
                 </button>
               </div>
@@ -595,7 +669,7 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
                 feedbackState.correct ? 'fb-correct' : 'fb-wrong'
               }`}
             >
-              <div className="fb-emoji">{feedbackState.correct ? '🎉⚽' : '🥧💥'}</div>
+              <div className="fb-emoji">{feedbackState.correct ? '👏⚽' : '🥧👎'}</div>
               <h2>{players[feedbackState.player].name}</h2>
               <div className="fb-reason">{feedbackState.reason}</div>
               <p>Preparando próxima pergunta...</p>
@@ -638,7 +712,7 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
             </div>
             <div className="siren-base-ring" />
           </button>
-          <div className="siren-control-hint">Joystick 2 • Tecla P</div>
+          <div className="siren-control-hint">{inputMode === 'keyboard' ? 'Seta →' : 'Joystick 2'}</div>
 
           {phase === 'feedback' && feedbackState?.player === 1 && !feedbackState.correct && (
             <div className="pie-splat-badge animate-pop">🥧 TORTA NA CARA! -1</div>
@@ -649,12 +723,11 @@ export const BuzzerMode: React.FC<BuzzerModeProps> = ({
         </div>
       </main>
 
-      {/* Modal de Vitória */}
       {phase === 'victory' && winner !== null && (
         <div className="victory-overlay">
           <div className="victory-card animate-pop">
             <Crown size={76} color="#facc15" fill="#fde047" />
-            <span className="victory-eyebrow">CAMPEÃO DO TORTA NA CARA!</span>
+            <span className="victory-eyebrow">CAMPEÃO DO X1!</span>
             <h1 style={{ color: players[winner].color }}>{players[winner].name}</h1>
             <p>
               Placar Final: <strong>{scores[0]}</strong> x <strong>{scores[1]}</strong> (Meta: {targetScore} pts)
